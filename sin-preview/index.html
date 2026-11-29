@@ -709,13 +709,16 @@ function loop(ts){
  wis.forEach((i,n)=>{i.style.backgroundPosition=(t*(n?-5:6))+"px "+(t*(n?1:-.8))+"px"});
 }
 requestAnimationFrame(loop);
+const fontLoad=(()=>{const L=document.querySelector('link[href*="fonts.googleapis"]');
+ const sheet=new Promise(r=>{if(!L||L.sheet&&L.sheet.cssRules)return r();L.addEventListener("load",r,{once:true});L.addEventListener("error",r,{once:true});setTimeout(r,5000)});
+ const F=['500 12px "Shippori Mincho"','700 12px "Shippori Mincho"','500 12px "Cormorant Garamond"','600 12px "Cormorant Garamond"'];
+ return t=>sheet.then(()=>document.fonts?Promise.all(F.map(f=>document.fonts.load(f,t).catch(()=>{}))):0)})();
 (function(){const v=$("veil");let done=false;const go=()=>{if(done)return;done=true;v.classList.add("clr");setTimeout(()=>v.remove(),3600)};
  const T=document.body.innerText+"（見出し）（あらすじが入る）"+Object.values(SN).map(d=>Object.values(d).filter(x=>typeof x==="string"&&x.length<600&&!/^(blob|data):/.test(x)).join("")).join("");
- const F=['500 12px "Shippori Mincho"','700 12px "Shippori Mincho"','500 12px "Cormorant Garamond"','600 12px "Cormorant Garamond"','italic 500 12px "Cormorant Garamond"'];
- const w=[...F.map(f=>document.fonts?document.fonts.load(f,T).catch(()=>{}):0)];
+ const w=[fontLoad(T)];
  const im=new Image();im.src=FRMU;if(im.decode)w.push(im.decode().catch(()=>{}));
  document.querySelectorAll(".card img").forEach(e=>{if(e.decode)w.push(e.decode().catch(()=>{}))});
- Promise.all(w).then(()=>setTimeout(go,250));setTimeout(go,4000)})();
+ Promise.all(w).then(()=>setTimeout(go,250));setTimeout(go,4500)})();
 if(location.hash==="#tune"){
  const T=$("tune");T.hidden=false;
  const defs=[["scale","霧の模様の大きさ",120,600,10],["speed","霧の速さ",0,3,.05],["clear","晴れる量",.25,.6,.01],["dense","霧の濃さ",.3,1,.02],["art","絵にかかる霧",0,.8,.02],["rattle","揺れる頻度",0,1,.05]];
@@ -754,8 +757,9 @@ function openZ(k){if(!cards[k]._own){rock(cards[k],false);return}
  z.classList.add("closing");z.classList.add("on");matchPersp();fitLines();
  // 棚の本が霧の向こうを通って手元まで出てくる
  hiImgs(c,true);c.classList.remove("mv");cardTr(c,true,.6);void c.offsetWidth;bigPose(c,c._R);
- setTimeout(()=>{if(zk!==k)return;z.classList.remove("closing");book.classList.remove("fade");
-  setTimeout(()=>{if(zk!==k)return;c.style.visibility="hidden";cardTr(c,false);homePose(c,c._R);hiImgs(c,false);if(!zd)book.style.transition=""},380)},600);
+ const ready=Promise.race([Promise.all([fontLoad(book.textContent),...[...book.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0)]),new Promise(r=>setTimeout(r,1500))]);
+ setTimeout(()=>ready.then(()=>{if(zk!==k)return;z.classList.remove("closing");book.classList.remove("fade");
+  setTimeout(()=>{if(zk!==k)return;c.style.visibility="hidden";cardTr(c,false);homePose(c,c._R);hiImgs(c,false);if(!zd)book.style.transition=""},380)}),600);
  const r0=zR,cl0=()=>$("zoom").classList.contains("closing");setTimeout(()=>{if(zk===k&&zR===r0&&!zd&&!cl0()){book.style.transform="rotateY("+(zR-22)+"deg)";setTimeout(()=>{if(zk===k&&zR===r0&&!zd&&!cl0())book.style.transform="rotateY("+zR+"deg)"},650)}},1550);
 }
 function closeZ(){
