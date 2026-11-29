@@ -350,15 +350,23 @@ body:not(.manual) .mon{display:none}
 .fogwrap{position:absolute;z-index:11;pointer-events:none}
 .f3>.age{display:block;position:absolute;inset:0;pointer-events:none;z-index:5;background:var(--age) var(--ax) var(--ay)/var(--as);opacity:var(--ao);box-shadow:inset 0 0 10px 2px rgba(20,10,4,.55),inset 0 0 2px 1px rgba(214,196,150,.12)}
 .f3.cv>.age,.f3.cs>.age{background:var(--age) var(--ax) var(--ay)/var(--as),radial-gradient(140% 100% at 50% 50%,transparent 62%,rgba(30,16,6,.4));box-shadow:inset 0 0 18px 3px rgba(20,10,4,.6)}
-.feat{display:flex;align-items:center;gap:9px;margin:2px auto 8px;padding:4px 4px 4px 15px;border-radius:30px;background:rgba(20,14,12,.55);box-shadow:inset 0 0 0 1px rgba(169,141,85,.45);color:#d6c493;font-family:var(--serif);position:relative;z-index:12}
+.feat{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:9px;margin:0;padding:4px 4px 4px 15px;border-radius:30px;background:rgba(20,14,12,.55);box-shadow:inset 0 0 0 1px rgba(169,141,85,.45);color:#d6c493;font-family:var(--serif);z-index:12;white-space:nowrap}
 .feat .ft{font-size:12px;font-style:italic;opacity:.75;letter-spacing:.06em}
 .feat .fn{font-family:var(--mincho);font-size:15px;font-weight:700;letter-spacing:.12em}
 .feat .av{text-decoration:none;width:30px;height:30px;border-radius:50%;background:#0b0809;color:#d6c493;font-weight:900;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(169,141,85,.7)}
+#veil{position:fixed;inset:0;z-index:60;background:#0d0a0b;pointer-events:none;overflow:hidden;transition:background-color 1.8s ease .3s}
+#veil i{position:absolute;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(176,170,180,.62),rgba(150,144,156,.34) 50%,rgba(120,114,126,0) 100%);transition:opacity 2.6s ease,transform 3.2s cubic-bezier(.2,.6,.2,1)}
+#veil i:nth-child(1){left:20%;top:25%;--tx:-30vw;--ty:-10vh}#veil i:nth-child(2){left:80%;top:20%;--tx:30vw;--ty:-15vh;transition-delay:.15s}
+#veil i:nth-child(3){left:50%;top:55%;--tx:0;--ty:25vh;transition-delay:.3s}#veil i:nth-child(4){left:15%;top:80%;--tx:-25vw;--ty:20vh;transition-delay:.1s}
+#veil i:nth-child(5){left:85%;top:75%;--tx:30vw;--ty:15vh;transition-delay:.25s}#veil i:nth-child(6){left:50%;top:10%;--tx:0;--ty:-30vh;transition-delay:.4s}
+#veil.clr{background-color:rgba(13,10,11,0)}#veil.clr i{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.35)}
+#book .f3{will-change:transform}
 .book3d .f3{transition:opacity .35s ease;clip-path:var(--cp)}
-.book3d.fade .f3{opacity:0}
+.book3d.fade .f3{opacity:.01}
 </style></head><body>
-<div class="feat"><span class="ft">feat.</span><span class="fn">ピノン</span><a class="av" href="https://x.com/pinon_ai" target="_blank" rel="noopener" aria-label="ピノン on X">𝕏</a></div>
+<div id="veil"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="case">
+<div class="feat"><span class="ft">feat.</span><span class="fn">ピノン</span><a class="av" href="https://x.com/pinon_ai" target="_blank" rel="noopener" aria-label="ピノン on X">𝕏</a></div>
  <div class="wds" id="wds"></div>
  <div class="stage" id="stage"><div class="lights" id="lights"></div></div>
  <div class="fogwrap" id="fogwrap"><div class="fog" id="fog"><i></i><i></i><i></i></div></div>
@@ -433,7 +441,7 @@ function barcode(k,side){return '<div class="bc" style="--bars:'+bars(k*7+(side=
 function cover(k,side){
  const d=SN[k],isV=side==="v",src=isV?(HI?d.vimg:d.vimgS||d.vimg):(HI?d.simg:d.simgS||d.simg),pos=isV?d.vpos:d.spos,nm=isV?d.v:d.s,sy=PLN[k]+V,no=["","I","II","III","IV","V","VI","VII"][k];
  const dk=!isV&&d.sdk;
- const hi=isV?d.vimg:d.simg,img=dk?(HI?'<div class="art"><img class="pout" decoding="async" src="'+dk.bg+'" alt=""><div class="ov"><img class="pbg" decoding="async" src="'+dk.bg+'" alt=""><img class="pbg b2" decoding="async" src="'+dk.bg+'" alt=""><img class="plt" decoding="async" src="'+dk.lt+'" alt=""></div><img class="pfr" src="'+FRMU+'" alt=""></div>':'<div class="art"><img class="pfl" decoding="async" src="'+dk.fuS+'" data-hi="'+dk.fu+'" alt=""></div>'):src?'<img decoding="async" src="'+src+'" data-hi="'+hi+'" alt="" style="object-position:'+(pos||"50% 20%")+'">':'<div class="ph">絵は未着</div>';
+ const hi=isV?d.vimg:d.simg,img=dk?(HI?'<div class="art"><img class="pout" src="'+dk.bg+'" alt=""><div class="ov"><img class="pbg" src="'+dk.bg+'" alt=""><img class="pbg b2" src="'+dk.bg+'" alt=""><img class="plt" src="'+dk.lt+'" alt=""></div><img class="pfr" src="'+FRMU+'" alt=""></div>':'<div class="art"><img class="pfl" src="'+dk.fuS+'" data-hi="'+dk.fu+'" alt=""></div>'):src?'<img src="'+src+'" data-hi="'+hi+'" alt="" style="object-position:'+(pos||"50% 20%")+'">':'<div class="ph">絵は未着</div>';
  const name=esc(known(nm)?nm:"――");
  if(isV){
   const hd=d.vhead||"（見出し）",ex=d.vex||"（ストーリーの抜粋が二、三行入る）";
@@ -701,6 +709,13 @@ function loop(ts){
  wis.forEach((i,n)=>{i.style.backgroundPosition=(t*(n?-5:6))+"px "+(t*(n?1:-.8))+"px"});
 }
 requestAnimationFrame(loop);
+(function(){const v=$("veil");let done=false;const go=()=>{if(done)return;done=true;v.classList.add("clr");setTimeout(()=>v.remove(),3600)};
+ const T=document.body.innerText+"（見出し）（あらすじが入る）"+Object.values(SN).map(d=>Object.values(d).filter(x=>typeof x==="string"&&x.length<600&&!/^(blob|data):/.test(x)).join("")).join("");
+ const F=['500 12px "Shippori Mincho"','700 12px "Shippori Mincho"','500 12px "Cormorant Garamond"','600 12px "Cormorant Garamond"','italic 500 12px "Cormorant Garamond"'];
+ const w=[...F.map(f=>document.fonts?document.fonts.load(f,T).catch(()=>{}):0)];
+ const im=new Image();im.src=FRMU;if(im.decode)w.push(im.decode().catch(()=>{}));
+ document.querySelectorAll(".card img").forEach(e=>{if(e.decode)w.push(e.decode().catch(()=>{}))});
+ Promise.all(w).then(()=>setTimeout(go,250));setTimeout(go,4000)})();
 if(location.hash==="#tune"){
  const T=$("tune");T.hidden=false;
  const defs=[["scale","霧の模様の大きさ",120,600,10],["speed","霧の速さ",0,3,.05],["clear","晴れる量",.25,.6,.01],["dense","霧の濃さ",.3,1,.02],["art","絵にかかる霧",0,.8,.02],["rattle","揺れる頻度",0,1,.05]];
