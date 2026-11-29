@@ -781,7 +781,7 @@ function closeZ(){
  const z=$("zoom");if(!z.classList.contains("on")||!zk||z.classList.contains("closing"))return;const k=zk,c=cards[k];zd=null;
  // 今見えている向き（回転の途中でも）をそのまま引き継ぐ
  const m=getComputedStyle(book).transform;let th=zR;
- if(m&&m!=="none"){const v=m.match(/-?[\d.e]+/g).map(Number),is3=m.startsWith("matrix3d"),a0=v[0],s0=is3?v[2]:0;th=Math.atan2(-s0,a0)*180/Math.PI;th+=Math.round((zR-th)/360)*360}
+ if(m&&m!=="none"){const v=m.slice(m.indexOf("(")+1).match(/-?[\d.]+(?:e-?\d+)?/g).map(Number),is3=m.startsWith("matrix3d"),a0=v[0],s0=is3?v[2]:0;th=Math.atan2(-s0,a0)*180/Math.PI;th+=Math.round((zR-th)/360)*360}
  const a=((th%360)+360)%360,fr=a<90||a>=270,base=fr?0:180,zT=Math.round((th-base)/360)*360+base;
  book.style.transition="none";book.style.transform="rotateY("+th+"deg)";void book.offsetWidth;
  // 同じ姿勢の棚の本を霧の向こうに置き、手元の本を消しながら暗幕を上げる
