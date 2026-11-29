@@ -292,8 +292,9 @@ body:not(.manual) .mon{display:none}
 .bk.s .bs-plate.dk .pfg{z-index:2}
 .bk.s .bs-plate.dk .pbg{z-index:0}
 .bk.s .bs-plate.dk img{position:absolute;inset:0}
-.bk.s .bs-plate.dk .pbg{opacity:.62;transform:scale(1.4)}
-.bk.s .bs-plate.dk .pbg.b2{opacity:.28;transform:scale(1.4) scaleX(-1);mix-blend-mode:screen}
+.bk.s .bs-plate.dk .pbg{opacity:.62}
+.bk.s .bs-plate.dk .pbg.b2{display:none}
+.zoom.on .bk.s .bs-plate.dk .pbg.b2{display:block;opacity:.24}
 .zoom.on .bk.s .bs-plate.dk .pbg{will-change:transform;animation:var(--a1) infinite}
 .zoom.on .bk.s .bs-plate.dk .pbg.b2{animation:var(--a2) infinite}
 /* 傲慢: 斜めの光の帯がゆっくり行き交う */
@@ -309,7 +310,6 @@ body:not(.manual) .mon{display:none}
 .m3{--a1:eA 11s linear;--a2:eA 11s linear -5.5s}
 @keyframes eA{0%{transform:scale(1.15);opacity:0}25%{opacity:.6}75%{opacity:.6}100%{transform:scale(2.1);opacity:0}}
 /* 憤怒: 渦が回り続ける */
-.bk.s .bs-plate.m4 .pbg{transform:scale(1.85)}
 .m4{--a1:rA 80s linear;--a2:rB 55s linear}
 @keyframes rA{from{transform:scale(1.85) rotate(0)}to{transform:scale(1.85) rotate(360deg)}}
 @keyframes rB{from{transform:scale(1.9) scaleX(-1) rotate(0)}to{transform:scale(1.9) scaleX(-1) rotate(-360deg)}}
@@ -318,7 +318,6 @@ body:not(.manual) .mon{display:none}
 @keyframes lA{from{transform:scale(1.4) rotate(-4deg) translateX(-5%) skewX(-3deg)}to{transform:scale(1.42) rotate(4deg) translateX(5%) skewX(3deg)}}
 @keyframes lB{from{transform:scale(1.42) scaleX(-1) rotate(5deg) translateX(4%)}to{transform:scale(1.4) scaleX(-1) rotate(-3deg) translateX(-4%)}}
 /* 暴食: 下へ呑み込むように攪拌 */
-.bk.s .bs-plate.m6 .pbg{transform:scale(1.5)}
 .m6{--a1:fA 16s ease-in-out alternate;--a2:fB 21s ease-in-out alternate}
 @keyframes fA{0%{transform:scale(1.5) translateY(-8%) rotate(-3deg)}50%{transform:scale(1.6) translateY(0) rotate(3deg)}100%{transform:scale(1.5) translateY(8%) rotate(-3deg)}}
 @keyframes fB{from{transform:scale(1.55) scaleX(-1) rotate(10deg) translateY(6%)}to{transform:scale(1.5) scaleX(-1) rotate(-10deg) translateY(-6%)}}
@@ -338,7 +337,7 @@ body:not(.manual) .mon{display:none}
 .feat .ft{font-size:12px;font-style:italic;opacity:.75;letter-spacing:.06em}
 .feat .fn{font-family:var(--mincho);font-size:15px;font-weight:700;letter-spacing:.12em}
 .feat .av{text-decoration:none;width:30px;height:30px;border-radius:50%;background:#0b0809;color:#d6c493;font-weight:900;font-size:15px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(169,141,85,.7)}
-.book3d .f3{transition:opacity .35s ease}
+.book3d .f3{transition:opacity .35s ease;clip-path:var(--cp)}
 .book3d.fade .f3{opacity:0}
 </style></head><body>
 <div class="feat"><span class="ft">feat.</span><span class="fn">ピノン</span><a class="av" href="https://x.com/pinon_ai" target="_blank" rel="noopener" aria-label="ピノン on X">𝕏</a></div>
@@ -437,7 +436,7 @@ const rough=(r,n)=>{const p=[],e=(a,b)=>a+(b-a)*r(),j=()=>e(0,1.6).toFixed(2)+"p
  for(let i=1;i<n*1.4;i++)p.push("calc(100% - "+j()+") "+(i/(n*1.4)*100).toFixed(1)+"%");p.push("100% calc(100% - "+c[2]+"px)","calc(100% - "+c[2]+"px) 100%");
  for(let i=Math.ceil(n)-1;i>0;i--)p.push((i/n*100).toFixed(1)+"% calc(100% - "+j()+")");p.push(c[3]+"px 100%","0 calc(100% - "+c[3]+"px)");
  for(let i=Math.ceil(n*1.4)-1;i>0;i--)p.push(j()+" "+(i/(n*1.4)*100).toFixed(1)+"%");p.push("0 "+c[0]+"px");return "polygon("+p.join(",")+")"};
-const wear=(k,f)=>{const r=rnd(k*31+f*7+3);return 'style="--ax:'+(r()*400|0)+'px;--ay:'+(r()*400|0)+'px;--as:'+(150+r()*160|0)+'px;--ao:'+(.55+r()*.35).toFixed(2)+';clip-path:'+rough(r,f<2?3:6)+'"'};
+const wear=(k,f)=>{const r=rnd(k*31+f*7+3);return 'style="--ax:'+(r()*400|0)+'px;--ay:'+(r()*400|0)+'px;--as:'+(150+r()*160|0)+'px;--ao:'+(.55+r()*.35).toFixed(2)+';--cp:'+rough(r,f<2?3:6)+'"'};
 const AG='<i class="age"></i>';
 const faces=k=>'<div class="f3 spv" '+wear(k,0)+'>'+spine(k,"v")+AG+'</div><div class="f3 sps" '+wear(k,1)+'>'+spine(k,"s")+AG+'</div><div class="f3 cv" '+wear(k,2)+'>'+cover(k,"v")+AG+'</div><div class="f3 cs" '+wear(k,3)+'>'+cover(k,"s")+AG+'</div>';
 const fs=(t,w,rh)=>Math.max(7,Math.min(w*.3,rh*.72,w*.8/((t.length||1)*.56)));
