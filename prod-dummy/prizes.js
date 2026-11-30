@@ -15,7 +15,7 @@ collabs: {
 thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"🌙", title:"ピロートーク賞（未定）", collab:"", img:"../assets/logo.png", comment:"箱を空にした人だけがもらえる、専用の景品（未定）。" },
 
 prizes: [
-  { id:"O1", tier:"A", count:2, type:"music", title:"キャンディ・ガール", collab:"ogu", img:"p/O1.webp", comment:"", exp:"../music-preview/" },
+  { id:"O1", tier:"A", count:1, type:"music", title:"キャンディ・ガール", collab:"ogu", img:"p/O1.webp", comment:"", exp:"../music-preview/" },
 
   { id:"P1", tier:"E", count:3, type:"art", title:"I 傲慢　私に届かぬ王座",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
   { id:"P2", tier:"E", count:3, type:"art", title:"II 強欲　これはわたくしのもの", collab:"pinon", img:"p/P2.webp", comment:"", exp:"exp/sin/" },
