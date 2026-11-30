@@ -41,10 +41,16 @@ body.edit #cap{display:none}
 #dots{margin-top:8px;display:flex;gap:6px;justify-content:center}#dots i{width:6px;height:6px;border-radius:50%;background:rgba(232,220,196,.25)}#dots i.on{background:#e8dcc4}
 #empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#8f8070;font-size:13px;text-align:center;line-height:1.8;padding:0 24px}
 body.none #empty{display:flex}
-.feat{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;text-shadow:0 1px 3px rgba(60,40,20,.55);white-space:nowrap;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif}
+.feat{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;text-shadow:0 1px 3px rgba(60,40,20,.55);white-space:nowrap;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif}
 .feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}.feat .fn{font-size:17px;font-weight:900}
 .feat .av{text-decoration:none;width:38px;height:38px;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
-#view{top:64px}
+#view{top:146px}
+.top{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:rgba(36,26,30,.9);border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;color:#f3e6ea}
+.top .back{width:44px;height:44px;border-radius:50%;border:none;background:#3d2c33;color:#f5b8cf;font:900 20px/1 inherit;display:grid;place-items:center;padding:0}
+.top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
+.top h1 .t2{font-size:12px;font-weight:700;color:#b9a3ad;letter-spacing:.08em}
+.top .cnt{font-weight:900;font-size:16px;color:#b9a3ad}
 #nav{position:fixed;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none;z-index:6}
 #nav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e8dcc4;font-size:16px;padding:0}
 body.one #nav{display:none}
@@ -54,7 +60,7 @@ body.one #nav{display:none}
 #modal textarea{width:100%;height:180px;box-sizing:border-box;background:#0f0b0d;color:#e8dcc4;border:1px solid #4a3a2c;border-radius:6px;font:12px/1.5 monospace}
 </style></head><body>
 <div id="view"><div id="empty">まだフィギュアを持っていません。</div><div id="wrap"><canvas id="cv"></canvas><div id="zones"></div></div></div>
-<div class="feat"><span class="ft">feat.</span><span class="fn">ダニエル</span><a class="av" id="xlink" href="#" target="_blank" rel="noopener" aria-label="ダニエル on X">𝕏</a></div>
+<div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">ぷにフィギュア</span><span class="t2">つついて、ひっぱって</span></h1><span class="cnt" id="cnt"></span></div><div class="feat"><span class="ft">feat.</span><span class="fn">ダニエル</span><a class="av" id="xlink" href="#" target="_blank" rel="noopener" aria-label="ダニエル on X">𝕏</a></div>
 <div hidden><div id="panel"></div><div id="figbar"></div><button id="bEdit"></button><button id="bTest"></button><button id="bDel"></button><div id="chips"></div><input id="file" type="file"><button id="oNone"></button><button id="oWeak"></button><input id="thr" type="range"><span id="thrv"></span><input id="zan" type="range"><span id="zanv"></span><input id="zbo" type="range"><div id="zedit"></div><input id="zrx" type="range"><input id="zry" type="range"><input id="zst" type="range"></div><div id="hint">さわってみて</div><div id="nav"><button id="pv" aria-label="前へ">‹</button><button id="nx" aria-label="次へ">›</button></div><div id="cap"><b id="capn"></b><div id="dots"></div></div>
 
 <script>
@@ -241,7 +247,7 @@ addEventListener("pointerup",e=>{if(!swipe||editing())return;const dx=e.clientX-
 const DATA={"figs": [{"id": "fmx38fq4w", "name": "ミラン", "outside": "none", "zones": [{"bo": 0, "rx": 0.23, "ry": 0.15, "st": 0.2, "u": 0.715644329302068, "v": 0.8374988967992468}, {"bo": 0, "rx": 0.235, "ry": 0.15, "st": 0.2, "u": 0.32646653938697623, "v": 0.8314741336196751}, {"a": 0.7330382858376184, "bo": 0.1, "rx": 0.085, "ry": 0.035, "st": 0.4, "u": 0.4020246350961131, "v": 0.4187652149770536}, {"a": 0.4363323129985824, "bo": 0.1, "rx": 0.06, "ry": 0.055, "st": 0.3, "u": 0.6102330907364826, "v": 0.3886405257119322}, {"a": -0.7853981633974483, "bo": 0.3, "rx": 0.08, "ry": 0.08, "st": 0.6, "u": 0.10672786975411881, "v": 0.49608538406095554}, {"a": -0.29670597283903605, "bo": 0.3, "rx": 0.11, "ry": 0.055, "st": 0.6, "u": 0.9336148975460624, "v": 0.5543265235202401}]}, {"id": "fmx3encol", "name": "ベル", "outside": "weak", "zones": [{"a": 0.8377580409572781, "bo": 0.8, "rx": 0.195, "ry": 0.155, "st": 1.6, "u": 0.7289897471701713, "v": 0.7979001492998351}, {"a": -0.5934119456780721, "bo": 0.8, "rx": 0.195, "ry": 0.155, "st": 1.6, "u": 0.3745566248374881, "v": 0.8104497933337256}, {"bo": 0, "rx": 0.06, "ry": 0.045, "st": 0.2, "u": 0.5892638625395682, "v": 0.43382758259296306}, {"a": -1.064650843716541, "bo": 0.5, "rx": 0.04, "ry": 0.045, "st": 1, "u": 0.44335170204835794, "v": 0.4739938349464579}, {"a": 0.15707963267948966, "bo": 0.3, "rx": 0.065, "ry": 0.18, "st": 0.7, "u": 0.8256175456446782, "v": 0.35249079746705103}, {"a": 1.064650843716541, "bo": 0.3, "rx": 0.15, "ry": 0.06, "st": 0.7, "u": 0.2262920974559804, "v": 0.47801049695516584}]}]};const IMG={"fmx38fq4w": "fig1.png", "fmx3encol": "fig2.png"};const XURL="";
 let OWNED=[];try{const c=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll)||{};OWNED=DATA.figs.map((f,i)=>!!c["D"+(i+1)])}catch(e){}
 FIGS=DATA.figs.filter((f,i)=>OWNED[i]).map(f=>({...f,img:IMG[f.id]||f.img,zones:(f.zones||[]).map(z=>({...z}))}));
-document.body.classList.toggle("one",FIGS.length<2);
+document.body.classList.toggle("one",FIGS.length<2);$("cnt").textContent=FIGS.length+"/"+DATA.figs.length;
 $("pv").onclick=()=>show(cur-1);$("nx").onclick=()=>show(cur+1);
 if(XURL)$("xlink").href=XURL;else $("xlink").removeAttribute("href");
 show(0);
