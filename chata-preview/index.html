@@ -23,7 +23,7 @@ html,body{margin:0;background:#1c1512;font-family:"Hiragino Mincho ProN","Yu Min
 .dark{position:absolute;inset:0;background:rgba(18,10,6,.0);transition:background .6s;pointer-events:none;z-index:2}
 .room.night .dark{background:rgba(18,10,6,.62)}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.art{position:absolute;z-index:4;touch-action:none;transform-origin:50% -9%;cursor:grab}
+.art{position:absolute;z-index:4;touch-action:none;transform-origin:50% -9%;cursor:grab;will-change:rotate,translate}
 .art.fallen{pointer-events:none;z-index:30!important}
 .art.drag{cursor:grabbing;z-index:20;transition:none}
 @keyframes swing{0%{rotate:var(--tilt0)}18%{rotate:calc(var(--tilt) * -1 + var(--rest))}38%{rotate:calc(var(--tilt) * .55 + var(--rest))}58%{rotate:calc(var(--tilt) * -.28 + var(--rest))}78%{rotate:calc(var(--tilt) * .1 + var(--rest))}100%{rotate:var(--rest)}}
@@ -35,7 +35,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-eve
 .fr::before{content:"";position:absolute;inset:0;pointer-events:none;
  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.45),inset -1.5px -1.5px 0 rgba(0,0,0,.45),inset 0 0 0 calc(var(--t)*.32) rgba(0,0,0,.0),inset 0 0 0 calc(var(--t)*.34) rgba(255,255,255,.18),inset 0 0 0 calc(var(--t)*.62) rgba(0,0,0,.0),inset 0 0 0 calc(var(--t)*.64) rgba(0,0,0,.28),inset 0 0 0 calc(var(--t)) rgba(0,0,0,.0)}
 .fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 30%,transparent 70%,rgba(0,0,0,.25))}
-.bd{display:none;position:absolute;inset:calc(var(--t)*.5);padding:calc(var(--t)*.2);pointer-events:none;background:radial-gradient(circle at 40% 38%,#fff6cf 0 18%,#d9b264 32%,#7a5a20 62%,transparent 66%) 0 0/calc(var(--t)*.2) calc(var(--t)*.2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.bd{display:none;position:absolute;inset:calc(var(--t)*.5);padding:calc(var(--t)*.2);pointer-events:none;background:radial-gradient(circle at 40% 38%,#fff6cf 0 18%,#d9b264 32%,#7a5a20 62%,transparent 66%) 0 0/calc(var(--t)*.2) calc(var(--t)*.2) round;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .slip{position:absolute;inset:var(--t);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 1px 1px 2px rgba(0,0,0,.5)}
 .mat{position:absolute;inset:var(--sl);background:#f5efe2;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
 .mat .bev{position:absolute;inset:var(--mt);background:#fffdf7;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),1px 1px 0 rgba(255,255,255,.9)}
@@ -142,7 +142,7 @@ function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelec
  const end=e=>{const had=pts.delete(e.pointerId);if(!had)return;
   if(pin){if(pts.size===0){pin=null;settle(k,.6)}return}
   if(!p)return;const mv=p.mv,pinned=p.pin,lev=p.lev,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
-  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>500){om[k]=Math.max(-32,Math.min(32,om[k]-vx/plen(k)*1.7*lev))}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
+  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>380){om[k]=Math.max(-32,Math.min(32,om[k]-vx/plen(k)*1.9*lev))}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
  a.addEventListener("pointerup",end);a.addEventListener("pointercancel",end)}
 const pal=document.getElementById("pal");
 const SW=["linear-gradient(135deg,#3b302a,#141010 55%,#2b231f)","linear-gradient(135deg,#fffdf6,#e5ddcd 50%,#fbf6ea)","linear-gradient(90deg,#b88b5b,#8a6038 40%,#ad8253 70%,#7f5732)","linear-gradient(135deg,#f6e3a6,#c19a4a 14%,#7d5b22 27%,#e9cb7f 41%,#a67d33 55%,#f3d995 68%,#8a6526 82%,#d7b468)","linear-gradient(90deg,#6d4a34,#3e291c 45%,#5f402c 70%,#36231a)"];
@@ -162,13 +162,13 @@ lb.onclick=()=>lb.classList.remove("on");
 
 const th=IM.map(()=>0),om=IM.map(()=>0),spin=IM.map(()=>false),turns=IM.map(()=>0),fall=IM.map(()=>null);
 // てこ：ピンから遠い所（額の下の方）を弾くほどよく回る。上の方は揺れるだけ
-function lever(k,e){const n=ar[k].querySelector(".nail").getBoundingClientRect(),fr=ar[k].querySelector(".fr").getBoundingClientRect(),cx=n.x+n.width/2,cy=n.y+n.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),L=Math.max(40,Math.hypot(fr.width,fr.height)*.9),r=Math.min(1,d/L);return r*r*r}
+function lever(k,e){const n=ar[k].querySelector(".nail").getBoundingClientRect(),fr=ar[k].querySelector(".fr").getBoundingClientRect(),cx=n.x+n.width/2,cy=n.y+n.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),L=Math.max(40,Math.hypot(fr.width,fr.height)*.9),r=Math.min(1,d/L);return .15+.85*r*r}
 function plen(k){const d=dims(k);return Math.max(60,d.h*.6*wall.clientWidth/W)}
 let lt=0;function tick(ts){const dt=Math.min(.04,(ts-(lt||ts))/1000);lt=ts;
  ar.forEach((a,k)=>{
   if(fall[k]){const f=fall[k];if(f.gone)return;f.vy+=2600*dt;f.y+=f.vy*dt;th[k]+=om[k]*dt;a.style.translate="0 "+f.y.toFixed(1)+"px";
    a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg";if(f.y>wall.clientHeight+200){f.gone=true;a.style.display="none"}return}
-  if(!spin[k]&&Math.abs(om[k])>7){spin[k]=true;turns[k]=0}   // 勢いがついたら回転モード
+  if(!spin[k]&&Math.abs(om[k])>6.2){spin[k]=true;turns[k]=0}   // 勢いがついたら回転モード
   const En=om[k]*om[k]/2+27*(1-Math.cos(th[k])),r0=Math.floor((th[k]+Math.PI)/(2*Math.PI));
   om[k]+=(-27*Math.sin(th[k])-(spin[k]&&En>54?.38:1.1)*om[k])*dt;th[k]+=om[k]*dt;   // 上を越えられる勢いの間は減速を弱く
   if(spin[k]){if(Math.floor((th[k]+Math.PI)/(2*Math.PI))!==r0)turns[k]++;   // 真上を越えた回数＝回った数
