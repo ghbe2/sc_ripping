@@ -73,11 +73,11 @@ try{const o=JSON.parse(localStorage.getItem('dancerOrder3'));if(o&&o.length==6)o
 const save=()=>{try{localStorage.setItem('dancerOrder3',JSON.stringify(order))}catch(e){}};
 const stage=document.getElementById('stage'),svg=document.getElementById('base'),tris=document.getElementById('tris');
 let G={},spots=[],els={};
-const SQ=.42,TH=8,SC=[.8,.9,1];
+const SQ=.42,TH=8,SC=[1,1,1];
 function geo(){
   const W=stage.clientWidth,H=stage.clientHeight;
   const fb=(document.querySelector('.feat')||{getBoundingClientRect:()=>({bottom:140})}).getBoundingClientRect().bottom-stage.getBoundingClientRect().top+12;
-  const h=Math.min(260,(H-40-fb)/2.6);
+  const h=Math.min(240,(H-40-fb)/2.95);
   const r2=H-40, r1=r2-h*.86, r0=r1-h*.9*.86;
   const rows=[r0,r1,r2];
   spots=[];for(let k=0;k<6;k++){const row=Math.floor(k/2),col=k%2,sc=SC[row];

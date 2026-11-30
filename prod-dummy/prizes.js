@@ -1,9 +1,9 @@
 /* ダミー本番用の景品データ（2026-11-30）
-   内部の tier（A〜D）は演出の強さの順。表示はコラボ相手の頭文字（tierLabel）
+   内部の tier は演出の強さ（A＝最強、E〜G＝通常）。表示はコラボ相手の頭文字（tierLabel）
    exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
-tierLabel: { A:"O", B:"P", C:"S", D:"C" },
+tierLabel: { A:"O", E:"P", F:"S", G:"C" },
 
 collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
@@ -17,23 +17,23 @@ thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"
 prizes: [
   { id:"O1", tier:"A", count:2, type:"music", title:"キャンディ・ガール", collab:"ogu", img:"p/O1.webp", comment:"", exp:"../music-preview/" },
 
-  { id:"P1", tier:"B", count:3, type:"art", title:"I 傲慢　私に届かぬ王座",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
-  { id:"P2", tier:"B", count:3, type:"art", title:"II 強欲　これはわたくしのもの", collab:"pinon", img:"p/P2.webp", comment:"", exp:"exp/sin/" },
-  { id:"P3", tier:"B", count:3, type:"art", title:"III 嫉妬　光の鋒",             collab:"pinon", img:"p/P3.webp", comment:"", exp:"exp/sin/" },
-  { id:"P4", tier:"B", count:3, type:"art", title:"IV 憤怒　炎が灼く判決",        collab:"pinon", img:"p/P4.webp", comment:"", exp:"exp/sin/" },
-  { id:"P5", tier:"B", count:3, type:"art", title:"V 色欲　カーテンの奥から薫る",  collab:"pinon", img:"p/P5.webp", comment:"", exp:"exp/sin/" },
-  { id:"P6", tier:"B", count:3, type:"art", title:"VI 暴食　世界を浚う前に",      collab:"pinon", img:"p/P6.webp", comment:"", exp:"exp/sin/" },
-  { id:"P7", tier:"B", count:3, type:"art", title:"VII 怠惰　わたしになにもしないで", collab:"pinon", img:"p/P7.webp", comment:"", exp:"exp/sin/" },
+  { id:"P1", tier:"E", count:3, type:"art", title:"I 傲慢　私に届かぬ王座",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
+  { id:"P2", tier:"E", count:3, type:"art", title:"II 強欲　これはわたくしのもの", collab:"pinon", img:"p/P2.webp", comment:"", exp:"exp/sin/" },
+  { id:"P3", tier:"E", count:3, type:"art", title:"III 嫉妬　光の鋒",             collab:"pinon", img:"p/P3.webp", comment:"", exp:"exp/sin/" },
+  { id:"P4", tier:"E", count:3, type:"art", title:"IV 憤怒　炎が灼く判決",        collab:"pinon", img:"p/P4.webp", comment:"", exp:"exp/sin/" },
+  { id:"P5", tier:"E", count:3, type:"art", title:"V 色欲　カーテンの奥から薫る",  collab:"pinon", img:"p/P5.webp", comment:"", exp:"exp/sin/" },
+  { id:"P6", tier:"E", count:3, type:"art", title:"VI 暴食　世界を浚う前に",      collab:"pinon", img:"p/P6.webp", comment:"", exp:"exp/sin/" },
+  { id:"P7", tier:"E", count:3, type:"art", title:"VII 怠惰　わたしになにもしないで", collab:"pinon", img:"p/P7.webp", comment:"", exp:"exp/sin/" },
 
-  { id:"S1", tier:"C", count:3, type:"art", title:"ユキヒョウ × ユゥナリナ",   collab:"shirogoma", img:"p/S1.webp", comment:"", exp:"exp/stage/" },
-  { id:"S2", tier:"C", count:3, type:"art", title:"フェネック × バーニ",       collab:"shirogoma", img:"p/S2.webp", comment:"", exp:"exp/stage/" },
-  { id:"S3", tier:"C", count:3, type:"art", title:"イワトビペンギン × mAAn",  collab:"shirogoma", img:"p/S3.webp", comment:"", exp:"exp/stage/" },
+  { id:"S1", tier:"F", count:3, type:"art", title:"ユキヒョウ × ユゥナリナ",   collab:"shirogoma", img:"p/S1.webp", comment:"", exp:"exp/stage/" },
+  { id:"S2", tier:"F", count:3, type:"art", title:"フェネック × バーニ",       collab:"shirogoma", img:"p/S2.webp", comment:"", exp:"exp/stage/" },
+  { id:"S3", tier:"F", count:3, type:"art", title:"イワトビペンギン × mAAn",  collab:"shirogoma", img:"p/S3.webp", comment:"", exp:"exp/stage/" },
 
-  { id:"C1", tier:"D", count:3, type:"art", title:"ちゃた 01（仮）", collab:"chata", img:"p/C1.webp", comment:"", exp:"exp/chata/" },
-  { id:"C2", tier:"D", count:3, type:"art", title:"ちゃた 02（仮）", collab:"chata", img:"p/C2.webp", comment:"", exp:"exp/chata/" },
-  { id:"C3", tier:"D", count:3, type:"art", title:"ちゃた 03（仮）", collab:"chata", img:"p/C3.webp", comment:"", exp:"exp/chata/" },
-  { id:"C4", tier:"D", count:3, type:"art", title:"ちゃた 04（仮）", collab:"chata", img:"p/C4.webp", comment:"", exp:"exp/chata/" },
-  { id:"C5", tier:"D", count:3, type:"art", title:"ちゃた 05（仮）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
+  { id:"C1", tier:"G", count:3, type:"art", title:"ちゃた 01（仮）", collab:"chata", img:"p/C1.webp", comment:"", exp:"exp/chata/" },
+  { id:"C2", tier:"G", count:3, type:"art", title:"ちゃた 02（仮）", collab:"chata", img:"p/C2.webp", comment:"", exp:"exp/chata/" },
+  { id:"C3", tier:"G", count:3, type:"art", title:"ちゃた 03（仮）", collab:"chata", img:"p/C3.webp", comment:"", exp:"exp/chata/" },
+  { id:"C4", tier:"G", count:3, type:"art", title:"ちゃた 04（仮）", collab:"chata", img:"p/C4.webp", comment:"", exp:"exp/chata/" },
+  { id:"C5", tier:"G", count:3, type:"art", title:"ちゃた 05（仮）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
 ],
 
 mine: [

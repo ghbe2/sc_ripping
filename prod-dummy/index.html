@@ -1079,7 +1079,7 @@ function renderColl(){
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
     el.innerHTML=`<div class="gstrip"><span><i class="coin g"></i><b>${me.gold}</b></span><span><i class="coin s"></i><b>${me.silver}</b><small>/10</small></span></div><div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
       return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div></div>`;}).join("")+`</div>`;
-    el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>collGo("tier",d.dataset.t));$("tcTile").onclick=()=>collGo("prize","TC");
+    el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ex=(WORKS.find(w=>w.tier===d.dataset.t)||{}).exp;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>collGo("prize","TC");
 }
   if(view==="tier"){const t=arg,ws=WORKS.filter(w=>w.tier===t);$("zTitle").innerHTML=`${TL(t)}<small></small>`;$("cRight").textContent=`${ws.filter(owned).length} / ${ws.length}`;
     const pockets=[...ws];while(pockets.length%3||pockets.length<3)pockets.push(null);
@@ -1099,7 +1099,6 @@ function renderColl(){
       ${c?`<div class="cc" id="cCollab">${avatar(c,44)}<div><small>${CL.by}</small><b>${c.name}</b><span>@${c.handle}</span></div><i>↗</i></div>`:""}</div>`;
     if(c)$("cCollab").onclick=()=>collGo("artist",w.collab);
     if(ok){const btns=mu?Object.entries(w.full||{}).filter(([k,u])=>u).slice(0,2).map(([k,u])=>[CL.listen(SVC[k]||k),u]):(c?[[CL.artist,mainLink(c)]]:[]);
-      if(w.exp)btns.push(["OPEN","exp:"+w.exp]);
       $("cBar").innerHTML=btns.map(([l,u],i)=>`<button class="btn${i===btns.length-1?" main":""}" data-u="${u}">${l} ↗</button>`).join("");
       $("cBar").querySelectorAll("button").forEach(b=>b.onclick=()=>b.dataset.u.startsWith("exp:")?openExp(b.dataset.u.slice(4)):visit(b.dataset.u,"c_"+w.collab));}
     const pb=$("cPlay");if(pb)pb.onclick=e=>{e.stopPropagation();if(cAudio){stopAudio();pb.textContent="▶";$("cProg").style.width="0";return;}
