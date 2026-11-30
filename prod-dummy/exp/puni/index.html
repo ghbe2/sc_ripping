@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>D賞 ぷにフィギュア</title>
+<title>D賞 大怪獣マウスパッド</title>
 <style>
 html,body{margin:0;height:100%;background:#0e0b0d;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#e8dcc4}
@@ -51,7 +51,7 @@ body.none #empty{display:flex}
 .top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
 .top h1 .t2{font-size:12px;font-weight:700;color:#b9a3ad;letter-spacing:.08em}
 .top .cnt{font-weight:900;font-size:16px;color:#b9a3ad}
-#nav{position:fixed;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none;z-index:6}
+#nav{position:fixed;left:50%;width:min(260px,70vw);transform:translateX(-50%);bottom:max(44px,calc(env(safe-area-inset-bottom) + 34px));display:flex;justify-content:space-between;pointer-events:none;z-index:6}
 #nav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e8dcc4;font-size:16px;padding:0}
 body.one #nav{display:none}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
@@ -60,7 +60,7 @@ body.one #nav{display:none}
 #modal textarea{width:100%;height:180px;box-sizing:border-box;background:#0f0b0d;color:#e8dcc4;border:1px solid #4a3a2c;border-radius:6px;font:12px/1.5 monospace}
 </style></head><body>
 <div id="view"><div id="empty">まだフィギュアを持っていません。</div><div id="wrap"><canvas id="cv"></canvas><div id="zones"></div></div></div>
-<div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">ぷにフィギュア</span><span class="t2">つついて、ひっぱって</span></h1><span class="cnt" id="cnt"></span></div><div class="feat"><span class="ft">feat.</span><span class="fn">ダニエル</span><a class="av" id="xlink" href="#" target="_blank" rel="noopener" aria-label="ダニエル on X">𝕏</a></div>
+<div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">大怪獣マウスパッド</span><span class="t2">好き放題して</span></h1><span class="cnt" id="cnt"></span></div><div class="feat"><span class="ft">feat.</span><span class="fn">ダニエル</span><a class="av" id="xlink" href="#" target="_blank" rel="noopener" aria-label="ダニエル on X">𝕏</a></div>
 <div hidden><div id="panel"></div><div id="figbar"></div><button id="bEdit"></button><button id="bTest"></button><button id="bDel"></button><div id="chips"></div><input id="file" type="file"><button id="oNone"></button><button id="oWeak"></button><input id="thr" type="range"><span id="thrv"></span><input id="zan" type="range"><span id="zanv"></span><input id="zbo" type="range"><div id="zedit"></div><input id="zrx" type="range"><input id="zry" type="range"><input id="zst" type="range"></div><div id="hint">さわってみて</div><div id="nav"><button id="pv" aria-label="前へ">‹</button><button id="nx" aria-label="次へ">›</button></div><div id="cap"><b id="capn"></b><div id="dots"></div></div>
 
 <script>
