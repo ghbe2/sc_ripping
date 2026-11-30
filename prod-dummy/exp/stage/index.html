@@ -18,9 +18,13 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 @keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #stage{position:absolute;inset:0}
 #base{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.tri .side{fill:rgba(220,200,255,.22);stroke:none}
+.tri .sh{fill:rgba(10,4,24,.55);filter:url(#sb)}
+.tri .side{fill:url(#acs);stroke:rgba(255,255,255,.35);stroke-width:.6}
+.tri .lip{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.2;stroke-linecap:round}
+.tri .bev{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1}
+.tri .spec{fill:url(#asp);clip-path:var(--cp)}
 .tri .face{fill:url(#acr);stroke:rgba(255,255,255,.85);stroke-width:1.5}
-.tri.empty .side{opacity:0}
+.tri.empty .side,.tri.empty .sh,.tri.empty .lip,.tri.empty .bev,.tri.empty .spec{opacity:0}
 .tri.empty .face{fill:rgba(255,255,255,.04);stroke:rgba(255,214,250,.7);stroke-dasharray:6 6;animation:pl 2.4s ease-in-out infinite}
 @keyframes pl{50%{stroke:rgba(255,255,255,1);fill:rgba(255,214,250,.12)}}
 .tri.hot .face{stroke:#fff;stroke-width:3;fill:rgba(255,214,250,.3)}
@@ -56,7 +60,7 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 <div id="app">
  <div class="spot l"></div><div class="spot r"></div>
  <div class="top"><button class="back">‹</button><h1><span class="t1">ダンシングモンスター</span><span class="t2">アクリルスタンド</span></h1><span class="cnt" id="cnt"></span></div>
- <div id="stage"><svg id="base"><defs><linearGradient id="acr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.42)"/><stop offset=".55" stop-color="rgba(255,255,255,.16)"/><stop offset="1" stop-color="rgba(255,255,255,.32)"/></linearGradient></defs><g id="tris"></g></svg></div>
+ <div id="stage"><svg id="base"><defs><linearGradient id="acr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.34)"/><stop offset=".45" stop-color="rgba(235,220,255,.10)"/><stop offset="1" stop-color="rgba(255,240,255,.26)"/></linearGradient><linearGradient id="acs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".35" stop-color="rgba(210,190,255,.28)"/><stop offset="1" stop-color="rgba(120,90,200,.35)"/></linearGradient><linearGradient id="asp" x1="0" y1="0" x2="1" y2=".35"><stop offset=".18" stop-color="rgba(255,255,255,0)"/><stop offset=".3" stop-color="rgba(255,255,255,.45)"/><stop offset=".36" stop-color="rgba(255,255,255,0)"/><stop offset=".62" stop-color="rgba(255,255,255,0)"/><stop offset=".66" stop-color="rgba(255,255,255,.18)"/><stop offset=".7" stop-color="rgba(255,255,255,0)"/></linearGradient><filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs><g id="tris"></g></svg></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">しろごましお</span><a class="av" href="https://x.com/a_sihrogoma_i" target="_blank" rel="noopener" aria-label="しろごましお on X">𝕏</a></div>
  <div id="zoom"><div class="zw"><img id="zimg" alt=""><div class="gl" id="zgl"></div></div><div class="zc" id="zcap"></div></div>
 
@@ -73,7 +77,7 @@ try{const o=JSON.parse(localStorage.getItem('dancerOrder3'));if(o&&o.length==6)o
 const save=()=>{try{localStorage.setItem('dancerOrder3',JSON.stringify(order))}catch(e){}};
 const stage=document.getElementById('stage'),svg=document.getElementById('base'),tris=document.getElementById('tris');
 let G={},spots=[],els={};
-const SQ=.42,TH=8,SC=[1,1,1];
+const SQ=.42,TH=13,SC=[1,1,1];
 function geo(){
   const W=stage.clientWidth,H=stage.clientHeight;
   const fb=(document.querySelector('.feat')||{getBoundingClientRect:()=>({bottom:140})}).getBoundingClientRect().bottom-stage.getBoundingClientRect().top+12;
@@ -93,8 +97,13 @@ function drawBase(){
   [...spots].sort((a,b)=>a.ctr[1]-b.ctr[1]).forEach(s=>{
     const id=order[s.k],g=document.createElementNS('http://www.w3.org/2000/svg','g');
     g.setAttribute('class','tri'+(owned.has(id)?'':' empty'));
-    const down=s.pts.map(p=>[p[0],p[1]+TH]);
-    g.innerHTML='<polygon class="side" points="'+pstr(down)+'"/><polygon class="face" points="'+pstr(s.pts)+'"/>';
+    // 厚みのある透明アクリルの台座：影 → 手前の側面（辺ごと） → 天面 → 面取りの線 → 光の筋 → 手前の縁の光
+    const P=s.pts,c=s.ctr,cid='cp'+s.k;let sides='',lip='';
+    for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6];if((a[1]+b[1])/2<c[1]+.5)continue;
+      sides+='<polygon class="side" points="'+pstr([a,b,[b[0],b[1]+TH],[a[0],a[1]+TH]])+'"/>';lip+='<polyline class="lip" points="'+pstr([[a[0],a[1]+TH],[b[0],b[1]+TH]])+'"/>'}
+    const inner=P.map(p=>[c[0]+(p[0]-c[0])*.86,c[1]+(p[1]-c[1])*.86]);
+    const shp=P.map(p=>[c[0]+(p[0]-c[0])*1.05,c[1]+TH+10+(p[1]-c[1])*1.1]);
+    g.innerHTML='<clipPath id="'+cid+'"><polygon points="'+pstr(P)+'"/></clipPath><polygon class="sh" points="'+pstr(shp)+'"/>'+sides+lip+'<polygon class="face" points="'+pstr(P)+'"/><polygon class="bev" points="'+pstr(inner)+'"/><polygon class="spec" style="--cp:url(#'+cid+')" points="'+pstr(P)+'"/>';
     tris.appendChild(g);s.g=g;});
   svg.classList.toggle('done',owned.size==6);
 }
