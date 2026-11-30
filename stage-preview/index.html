@@ -30,8 +30,8 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 .tri.hot .face{stroke:#fff;stroke-width:3;fill:rgba(255,214,250,.3)}
 #base.done .tri .face{animation:hg 1.6s ease-out forwards}
 @keyframes hg{0%{stroke-width:1.5}40%{stroke:#fff;stroke-width:6}100%{stroke:#ffe7ff;stroke-width:2.5;filter:drop-shadow(0 0 6px #f6c8ff)}}
-.stand{position:absolute;left:0;top:0;transform-origin:50% 100%;cursor:grab;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));touch-action:none}
-.stand .rot{position:relative;height:100%;transform-origin:50% 100%;transform:perspective(700px) rotateY(var(--ry,0deg));filter:drop-shadow(var(--ex,0px) 0 0 rgba(236,226,255,.55)) drop-shadow(calc(var(--ex,0px)*.5) 0 0 rgba(180,160,230,.45))}
+.stand{position:absolute;left:0;top:0;transform-origin:50% 100%;cursor:grab;filter:drop-shadow(var(--ex,0px) 0 0 rgba(236,226,255,.6)) drop-shadow(0 8px 8px rgba(0,0,0,.35));touch-action:none}
+.stand .rot{position:relative;height:100%;transform-origin:50% 100%;transform:scaleX(var(--sx,1)) skewY(var(--sk,0deg))}
 .stand img{display:block;height:100%;width:auto;pointer-events:none}
 .stand .slot{position:absolute;bottom:-5px;height:8px;border-radius:2px;pointer-events:none;background:linear-gradient(rgba(40,20,80,.55),rgba(40,20,80,.55) 1.5px,rgba(255,255,255,.30) 1.5px,rgba(235,220,255,.16) 70%,rgba(255,255,255,.35));box-shadow:0 0 0 .5px rgba(255,255,255,.4)}
 .stand.lift .slot{display:none}
@@ -82,22 +82,28 @@ const save=()=>{try{localStorage.setItem('dancerOrder3',JSON.stringify(order))}c
 const stage=document.getElementById('stage'),svg=document.getElementById('base'),tris=document.getElementById('tris');
 let G={},spots=[],els={};
 // 台座の並び方：段ごとの数（奥→手前）。hc＝ハニカム（2つずつ、右を少し奥に）
-const PATS=[{name:'ハニカム',n:[2,2,2],hc:1},{name:'ピラミッド',n:[1,2,3]},{name:'2列',n:[0,3,3]},{name:'逆ピラミッド',n:[3,2,1]}];
+const PATS=[
+ {name:'ハニカム',c:[[0,0],[1,-1],[0,1],[1,0],[0,2],[1,1]]},
+ {name:'ブロック',c:[[0,0],[1,-1],[2,-1],[0,1],[1,0],[2,0]]},
+ {name:'三角',c:[[0,-1],[-1,0],[1,-1],[-2,1],[0,0],[2,-1]]},
+ {name:'逆三角',c:[[-2,1],[0,0],[2,-1],[-1,1],[1,0],[0,1]]},
+ {name:'輪',c:[[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1]]}];
+const HMAX=260;
 let pat=0;try{const v=+localStorage.getItem('dancerPat');if(v>=0&&v<PATS.length)pat=v}catch(e){}
-const SQ=.42,TH=8,SC=[.8,.9,1];
+const SQ=.6,TH=8,SC=[.8,.9,1];
 function geo(){
   const W=stage.clientWidth,H=stage.clientHeight;
   const fb=(document.querySelector('.feat')||{getBoundingClientRect:()=>({bottom:140})}).getBoundingClientRect().bottom-stage.getBoundingClientRect().top+12;
-  const h=Math.min(260,(H-72-fb)/2.6);
-  const r2=H-72, r1=r2-h*.86, r0=r1-h*.9*.86;
-  const rows=[r0,r1,r2];
-  const PT=PATS[pat],slots=[];PT.n.forEach((n,row)=>{for(let c=0;c<n;c++)slots.push([row,c,n])});
-  spots=[];for(let k=0;k<6;k++){const [row,col,n]=slots[k],sc=SC[row];
-    const step=n==3?W*.30*sc:W*.37*sc, R=n==3?step/2.08:step/1.5;
-    const ctr=[W/2+(col-(n-1)/2)*step, rows[row]-(PT.hc&&n==2&&col==1?Math.sqrt(3)/2*R*SQ:0)];
-    const pts=[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return [ctr[0]+Math.cos(a)*R,ctr[1]+Math.sin(a)*R*SQ]});
-    spots.push({k,row,ctr,pts,sc:sc*(n==3?.8:1)});}
-  G={W,H,h};
+  // 六角形の格子（平らな辺が上下）に、辺どうしがぴったり合うように並べる
+  const C=PATS[pat].c,S3=Math.sqrt(3),raw=C.map(([q,r])=>[1.5*q,S3*(r+q/2)*SQ]);
+  const xs=raw.map(p=>p[0]),ys=raw.map(p=>p[1]),x0=Math.min(...xs)-1,x1=Math.max(...xs)+1,y0=Math.min(...ys),y1=Math.max(...ys);
+  const K=2.15,bot=H-74,avail=bot-fb;
+  const R=Math.min(W*.94/(x1-x0),avail/((y1-y0)+K+S3/2*SQ),HMAX/K);
+  const cx=W/2-(x0+x1)/2*R,by=bot-y1*R-S3/2*SQ*R;
+  spots=[];for(let k=0;k<6;k++){const ctr=[cx+raw[k][0]*R,by+raw[k][1]*R];
+    const pts=[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return [ctr[0]+Math.cos(a)*R*.985,ctr[1]+Math.sin(a)*R*SQ*.985]});
+    spots.push({k,row:0,ctr,pts,sc:1});}
+  G={W,H,h:K*R};
 }
 const pstr=a=>a.map(p=>p.join(',')).join(' ');
 function drawBase(){
@@ -180,5 +186,5 @@ function ask(){D.tap++;upd();if(granted||!needsPerm)return;
 D.api=needsPerm?'ios':(window.DeviceOrientationEvent?'std':'none');upd();
 if(!needsPerm)listen();
 addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();tgt=-10+(e.clientX-r.left)/r.width*120});
-(function loop(){cur+=(tgt-cur)*.12;const A=document.getElementById('app'),t=(cur-50)/75;A.style.setProperty('--p',cur.toFixed(2)+'%');A.style.setProperty('--ry',(t*16).toFixed(2)+'deg');A.style.setProperty('--ex',(-t*2.6).toFixed(2)+'px');requestAnimationFrame(loop)})();
+(function loop(){cur+=(tgt-cur)*.12;const A=document.getElementById('app'),t=(cur-50)/75;A.style.setProperty('--p',cur.toFixed(2)+'%');A.style.setProperty('--sx',Math.cos(t*.28).toFixed(4));A.style.setProperty('--sk',(t*-2.2).toFixed(2)+'deg');A.style.setProperty('--ex',(-t*2.6).toFixed(2)+'px');requestAnimationFrame(loop)})();
 </script></body></html>
