@@ -137,12 +137,12 @@ function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelec
   if(!p.mv&&Math.hypot(dx,dy)>8){p.mv=true;if(p.pin){a.classList.add("drag");setSel(k,true)}p.lx=e.clientX;p.lt=e.timeStamp;p.vx=0}
   if(p.mv){const dt=Math.max(8,e.timeStamp-p.lt)/1000,vx=(e.clientX-p.lx)/dt;
    if(p.pin){om[k]-=(vx-p.vx)/plen(k)*.6;st[k].x=p.ox+dx;st[k].y=p.oy+dy;clampPos(k);place(k)}
-   else if(!fall[k]&&!spin[k]){om[k]-=(e.clientX-p.lx)/plen(k)*.9;}
+   else if(!fall[k]){om[k]=Math.max(-32,Math.min(32,om[k]-(e.clientX-p.lx)/plen(k)*1.5));}
    p.vx=vx;p.lx=e.clientX;p.lt=e.timeStamp}});
  const end=e=>{const had=pts.delete(e.pointerId);if(!had)return;
   if(pin){if(pts.size===0){pin=null;settle(k,.6)}return}
   if(!p)return;const mv=p.mv,pinned=p.pin,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
-  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>900){om[k]=Math.max(-24,Math.min(24,om[k]-vx/plen(k)*.9));if(Math.abs(om[k])>7){if(!spin[k])turns[k]=0;spin[k]=true}}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
+  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>350){om[k]=Math.max(-32,Math.min(32,om[k]-vx/plen(k)*1.6))}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
  a.addEventListener("pointerup",end);a.addEventListener("pointercancel",end)}
 const pal=document.getElementById("pal");
 const SW=["linear-gradient(135deg,#3b302a,#141010 55%,#2b231f)","linear-gradient(135deg,#fffdf6,#e5ddcd 50%,#fbf6ea)","linear-gradient(90deg,#b88b5b,#8a6038 40%,#ad8253 70%,#7f5732)","linear-gradient(135deg,#f6e3a6,#c19a4a 14%,#7d5b22 27%,#e9cb7f 41%,#a67d33 55%,#f3d995 68%,#8a6526 82%,#d7b468)","linear-gradient(90deg,#6d4a34,#3e291c 45%,#5f402c 70%,#36231a)"];
@@ -166,9 +166,11 @@ let lt=0;function tick(ts){const dt=Math.min(.04,(ts-(lt||ts))/1000);lt=ts;
  ar.forEach((a,k)=>{
   if(fall[k]){const f=fall[k];if(f.gone)return;f.vy+=2600*dt;f.y+=f.vy*dt;th[k]+=om[k]*dt;a.style.translate="0 "+f.y.toFixed(1)+"px";
    a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg";if(f.y>wall.clientHeight+200){f.gone=true;a.style.display="none"}return}
-  om[k]+=(-27*Math.sin(th[k])-1.1*om[k])*dt;th[k]+=om[k]*dt;
-  if(spin[k]){turns[k]+=Math.abs(om[k])*dt/(2*Math.PI);
-   if(turns[k]>5){spin[k]=false;fall[k]={y:0,vy:-180};a.classList.add("fallen");if(sel===k)setSel(-1);if(navigator.vibrate)navigator.vibrate(30)}   // 回しすぎ → 釘から外れて落ちる
+  if(!spin[k]&&Math.abs(om[k])>5.5){spin[k]=true;turns[k]=0}   // 勢いがついたら回転モード
+  const En=om[k]*om[k]/2+27*(1-Math.cos(th[k])),r0=Math.floor((th[k]+Math.PI)/(2*Math.PI));
+  om[k]+=(-27*Math.sin(th[k])-(spin[k]&&En>54?.38:1.1)*om[k])*dt;th[k]+=om[k]*dt;   // 上を越えられる勢いの間は減速を弱く
+  if(spin[k]){if(Math.floor((th[k]+Math.PI)/(2*Math.PI))!==r0)turns[k]++;   // 真上を越えた回数＝回った数
+   if(turns[k]>9){spin[k]=false;fall[k]={y:0,vy:-180};a.classList.add("fallen");if(sel===k)setSel(-1);if(navigator.vibrate)navigator.vibrate(30)}   // 回しすぎ → 釘から外れて落ちる
    else if(om[k]*om[k]/2+27*(1-Math.cos(th[k]))<4.5){spin[k]=false;th[k]=Math.atan2(Math.sin(th[k]),Math.cos(th[k]))}}
   else th[k]=Math.max(-.6,Math.min(.6,th[k]));
   a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg"});requestAnimationFrame(tick)}
