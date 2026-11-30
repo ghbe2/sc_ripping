@@ -1118,9 +1118,9 @@ function renderColl(){
 }
 $("cBack").onclick=collBack;
 // 体験ページ（各賞の部屋）を全面で開く
-function openExp(u){stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:fixed;inset:0;z-index:99999;background:#000;display:flex";
+function openExp(u){stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
-  document.body.appendChild(v);v.querySelector("button").onclick=()=>{v.querySelector("iframe").src="about:blank";v.style.display="none";};}
+  DEV.appendChild(v);v.querySelector("button").onclick=()=>{v.querySelector("iframe").src="about:blank";v.style.display="none";};}
  const fr=v.querySelector("iframe"),xb=v.querySelector("button"),close=()=>{fr.src="about:blank";v.style.display="none";};
  fr.onload=()=>{try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
  fr.src=u;v.style.display="flex";}
