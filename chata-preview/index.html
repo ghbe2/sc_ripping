@@ -28,7 +28,8 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-eve
 .art.drag{cursor:grabbing;z-index:20;transition:none}
 @keyframes swing{0%{rotate:var(--tilt0)}18%{rotate:calc(var(--tilt) * -1 + var(--rest))}38%{rotate:calc(var(--tilt) * .55 + var(--rest))}58%{rotate:calc(var(--tilt) * -.28 + var(--rest))}78%{rotate:calc(var(--tilt) * .1 + var(--rest))}100%{rotate:var(--rest)}}
 .wire{position:absolute;left:0;top:-9.5%;width:100%;height:20%;overflow:visible;pointer-events:none}
-.nail{position:absolute;left:50%;top:-9%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dca4,#9c7a3e 60%,#5a4220);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.nail{position:absolute;left:50%;top:-9%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dca4,#9c7a3e 60%,#5a4220);box-shadow:0 1px 2px rgba(0,0,0,.5);cursor:move;z-index:3}
+.nail::before{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%}
 /* 額（外枠→面取り→スリップ→マット→絵→ガラス） */
 .fr{position:absolute;inset:0;border-radius:1px;box-shadow:0 14px 22px rgba(40,25,10,.38),0 3px 5px rgba(40,25,10,.35)}
 .fr::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -91,7 +92,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-eve
 .lbf .fr{box-shadow:0 20px 50px rgba(0,0,0,.7)}
 </style></head><body>
 <div class="room" id="room"><div class="feat"><span class="ft">feat.</span><span class="fn">ちゃた</span><a class="av" href="https://x.com/chata_AIart" target="_blank" rel="noopener" aria-label="ちゃた on X">𝕏</a></div><div class="wall" id="wall"><div class="dark"></div><div class="pal" id="pal"></div><svg class="wires" id="wires" viewBox="0 0 1000 1450" preserveAspectRatio="none"></svg></div></div>
-<div class="bar"><div class="hint" id="hint">額をつかんで動かす・角の金具で大きさを変える</div>
+<div class="bar"><div class="hint" id="hint">ピンをつかんで動かす・額を弾いて揺らす・角の金具で大きさを変える</div>
 </div>
 <div class="lb" id="lb"><div class="lbf" id="lbf"></div></div>
 <script>
@@ -129,16 +130,19 @@ function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelec
  const hend=()=>{if(p&&p.rz){p=null;settle(k,.6)}};hd.addEventListener("pointerup",hend);hd.addEventListener("pointercancel",hend);
  a.addEventListener("pointerdown",e=>{if(e.target===hd||e.target===fb)return;closePal();e.preventDefault();a.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===2){const [u,v]=[...pts.values()];pin={d0:Math.hypot(u.x-v.x,u.y-v.y),L0:st[k].L};p=null;setSel(k,true);return}
-  p={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:st[k].x,oy:st[k].y,sc:sc(),mv:false}});
+  p={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:st[k].x,oy:st[k].y,sc:sc(),mv:false,pin:!!(e.target.closest&&e.target.closest(".nail"))}});
  a.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pin&&pts.size===2){const [u,v]=[...pts.values()];resizeTo(k,pin.L0*Math.hypot(u.x-v.x,u.y-v.y)/pin.d0);return}
   if(!p||e.pointerId!==p.id)return;const dx=(e.clientX-p.sx)*p.sc,dy=(e.clientY-p.sy)*p.sc;
-  if(!p.mv&&Math.hypot(dx,dy)>8){p.mv=true;a.classList.add("drag");setSel(k,true);p.lx=e.clientX;p.lt=e.timeStamp;p.vx=0}
-  if(p.mv){const dt=Math.max(8,e.timeStamp-p.lt)/1000,vx=(e.clientX-p.lx)/dt;om[k]-=(vx-p.vx)/plen(k)*.6;p.vx=vx;p.lx=e.clientX;p.lt=e.timeStamp;st[k].x=p.ox+dx;st[k].y=p.oy+dy;clampPos(k);place(k)}});
+  if(!p.mv&&Math.hypot(dx,dy)>8){p.mv=true;if(p.pin){a.classList.add("drag");setSel(k,true)}p.lx=e.clientX;p.lt=e.timeStamp;p.vx=0}
+  if(p.mv){const dt=Math.max(8,e.timeStamp-p.lt)/1000,vx=(e.clientX-p.lx)/dt;
+   if(p.pin){om[k]-=(vx-p.vx)/plen(k)*.6;st[k].x=p.ox+dx;st[k].y=p.oy+dy;clampPos(k);place(k)}
+   else if(!fall[k]&&!spin[k]){om[k]-=(e.clientX-p.lx)/plen(k)*.9;}
+   p.vx=vx;p.lx=e.clientX;p.lt=e.timeStamp}});
  const end=e=>{const had=pts.delete(e.pointerId);if(!had)return;
   if(pin){if(pts.size===0){pin=null;settle(k,.6)}return}
-  if(!p)return;const mv=p.mv,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
-  if(mv){const vx=lastVx;settle(k,0);if(Math.abs(vx)>900){om[k]=Math.max(-24,Math.min(24,om[k]-vx/plen(k)*.9));if(Math.abs(om[k])>7){if(!spin[k])turns[k]=0;spin[k]=true}}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
+  if(!p)return;const mv=p.mv,pinned=p.pin,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
+  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>900){om[k]=Math.max(-24,Math.min(24,om[k]-vx/plen(k)*.9));if(Math.abs(om[k])>7){if(!spin[k])turns[k]=0;spin[k]=true}}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
  a.addEventListener("pointerup",end);a.addEventListener("pointercancel",end)}
 const pal=document.getElementById("pal");
 const SW=["linear-gradient(135deg,#3b302a,#141010 55%,#2b231f)","linear-gradient(135deg,#fffdf6,#e5ddcd 50%,#fbf6ea)","linear-gradient(90deg,#b88b5b,#8a6038 40%,#ad8253 70%,#7f5732)","linear-gradient(135deg,#f6e3a6,#c19a4a 14%,#7d5b22 27%,#e9cb7f 41%,#a67d33 55%,#f3d995 68%,#8a6526 82%,#d7b468)","linear-gradient(90deg,#6d4a34,#3e291c 45%,#5f402c 70%,#36231a)"];
@@ -149,7 +153,7 @@ function openPal(k){const d=dims(k),s=st[k],pw=5*44+16,ph=52,sc=wall.clientWidth
  let x=s.x*sc-pw/2,y=(s.y+d.h/2)*sc+22;if(y+ph>wall.clientHeight*.9)y=(s.y-d.h/2)*sc-ph-30;
  x=Math.max(6,Math.min(wall.clientWidth-pw-6,x));pal.style.left=x+"px";pal.style.top=y+"px";syncPal();pal.classList.add("on")}
 function closePal(){pal.classList.remove("on")}
-function setSel(k){sel=k;closePal();all();hint.textContent=k<0?"額をつかんで動かす・角の金具で大きさを変える":"左下の金具で額を替える・右下の金具で大きさを変える"}
+function setSel(k){sel=k;closePal();all();hint.textContent=k<0?"ピンをつかんで動かす・額を弾いて揺らす・角の金具で大きさを変える":"左下の金具で額を替える・右下の金具で大きさを変える"}
 wall.addEventListener("pointerdown",e=>{if(e.target===wall||e.target.classList.contains("dark"))setSel(-1)});
 const lb=document.getElementById("lb"),lbf=document.getElementById("lbf");
 function openLB(k){if(!own[k])return;const a=ar[k],w0=a.offsetWidth,h0=a.offsetHeight,r=w0/h0;let w=innerWidth*.9,h=w/r;if(h>innerHeight*.86){h=innerHeight*.86;w=h*r}const z=w/w0,cs=getComputedStyle(a);
