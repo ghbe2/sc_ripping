@@ -130,19 +130,19 @@ function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelec
  const hend=()=>{if(p&&p.rz){p=null;settle(k,.6)}};hd.addEventListener("pointerup",hend);hd.addEventListener("pointercancel",hend);
  a.addEventListener("pointerdown",e=>{if(e.target===hd||e.target===fb)return;closePal();e.preventDefault();a.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===2){const [u,v]=[...pts.values()];pin={d0:Math.hypot(u.x-v.x,u.y-v.y),L0:st[k].L};p=null;setSel(k,true);return}
-  p={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:st[k].x,oy:st[k].y,sc:sc(),mv:false,pin:!!(e.target.closest&&e.target.closest(".nail"))}});
+  p={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:st[k].x,oy:st[k].y,sc:sc(),mv:false,pin:!!(e.target.closest&&e.target.closest(".nail")),lev:lever(k,e)}});
  a.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pin&&pts.size===2){const [u,v]=[...pts.values()];resizeTo(k,pin.L0*Math.hypot(u.x-v.x,u.y-v.y)/pin.d0);return}
   if(!p||e.pointerId!==p.id)return;const dx=(e.clientX-p.sx)*p.sc,dy=(e.clientY-p.sy)*p.sc;
   if(!p.mv&&Math.hypot(dx,dy)>8){p.mv=true;if(p.pin){a.classList.add("drag");setSel(k,true)}p.lx=e.clientX;p.lt=e.timeStamp;p.vx=0}
   if(p.mv){const dt=Math.max(8,e.timeStamp-p.lt)/1000,vx=(e.clientX-p.lx)/dt;
    if(p.pin){om[k]-=(vx-p.vx)/plen(k)*.6;st[k].x=p.ox+dx;st[k].y=p.oy+dy;clampPos(k);place(k)}
-   else if(!fall[k]){om[k]=Math.max(-32,Math.min(32,om[k]-(e.clientX-p.lx)/plen(k)*1.5));}
+   else if(!fall[k]){om[k]=Math.max(-32,Math.min(32,om[k]-(e.clientX-p.lx)/plen(k)*.9*p.lev));}
    p.vx=vx;p.lx=e.clientX;p.lt=e.timeStamp}});
  const end=e=>{const had=pts.delete(e.pointerId);if(!had)return;
   if(pin){if(pts.size===0){pin=null;settle(k,.6)}return}
-  if(!p)return;const mv=p.mv,pinned=p.pin,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
-  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>350){om[k]=Math.max(-32,Math.min(32,om[k]-vx/plen(k)*1.6))}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
+  if(!p)return;const mv=p.mv,pinned=p.pin,lev=p.lev,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
+  if(mv){const vx=lastVx;if(pinned)settle(k,0);if(!pinned&&Math.abs(vx)>500){om[k]=Math.max(-32,Math.min(32,om[k]-vx/plen(k)*1.7*lev))}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
  a.addEventListener("pointerup",end);a.addEventListener("pointercancel",end)}
 const pal=document.getElementById("pal");
 const SW=["linear-gradient(135deg,#3b302a,#141010 55%,#2b231f)","linear-gradient(135deg,#fffdf6,#e5ddcd 50%,#fbf6ea)","linear-gradient(90deg,#b88b5b,#8a6038 40%,#ad8253 70%,#7f5732)","linear-gradient(135deg,#f6e3a6,#c19a4a 14%,#7d5b22 27%,#e9cb7f 41%,#a67d33 55%,#f3d995 68%,#8a6526 82%,#d7b468)","linear-gradient(90deg,#6d4a34,#3e291c 45%,#5f402c 70%,#36231a)"];
@@ -161,12 +161,14 @@ function openLB(k){if(!own[k])return;const a=ar[k],w0=a.offsetWidth,h0=a.offsetH
 lb.onclick=()=>lb.classList.remove("on");
 
 const th=IM.map(()=>0),om=IM.map(()=>0),spin=IM.map(()=>false),turns=IM.map(()=>0),fall=IM.map(()=>null);
+// てこ：ピンから遠い所（額の下の方）を弾くほどよく回る。上の方は揺れるだけ
+function lever(k,e){const n=ar[k].querySelector(".nail").getBoundingClientRect(),fr=ar[k].querySelector(".fr").getBoundingClientRect(),cx=n.x+n.width/2,cy=n.y+n.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),L=Math.max(40,Math.hypot(fr.width,fr.height)*.9),r=Math.min(1,d/L);return r*r*r}
 function plen(k){const d=dims(k);return Math.max(60,d.h*.6*wall.clientWidth/W)}
 let lt=0;function tick(ts){const dt=Math.min(.04,(ts-(lt||ts))/1000);lt=ts;
  ar.forEach((a,k)=>{
   if(fall[k]){const f=fall[k];if(f.gone)return;f.vy+=2600*dt;f.y+=f.vy*dt;th[k]+=om[k]*dt;a.style.translate="0 "+f.y.toFixed(1)+"px";
    a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg";if(f.y>wall.clientHeight+200){f.gone=true;a.style.display="none"}return}
-  if(!spin[k]&&Math.abs(om[k])>5.5){spin[k]=true;turns[k]=0}   // 勢いがついたら回転モード
+  if(!spin[k]&&Math.abs(om[k])>7){spin[k]=true;turns[k]=0}   // 勢いがついたら回転モード
   const En=om[k]*om[k]/2+27*(1-Math.cos(th[k])),r0=Math.floor((th[k]+Math.PI)/(2*Math.PI));
   om[k]+=(-27*Math.sin(th[k])-(spin[k]&&En>54?.38:1.1)*om[k])*dt;th[k]+=om[k]*dt;   // 上を越えられる勢いの間は減速を弱く
   if(spin[k]){if(Math.floor((th[k]+Math.PI)/(2*Math.PI))!==r0)turns[k]++;   // 真上を越えた回数＝回った数
