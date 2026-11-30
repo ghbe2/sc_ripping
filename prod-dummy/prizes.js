@@ -17,12 +17,12 @@ thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"
 prizes: [
   { id:"O1", tier:"A", count:1, type:"music", title:"キャンディ・ガール", collab:"ogu", img:"p/O1.webp", comment:"", exp:"../music-preview/" },
 
-  { id:"P1", tier:"E", count:3, type:"art", title:"I 傲慢　私に届かぬ王座",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
+  { id:"P1", tier:"E", count:3, type:"art", title:"I 傲慢　王座が私に届くまで",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
   { id:"P2", tier:"E", count:3, type:"art", title:"II 強欲　これはわたくしのもの", collab:"pinon", img:"p/P2.webp", comment:"", exp:"exp/sin/" },
   { id:"P3", tier:"E", count:3, type:"art", title:"III 嫉妬　光の鋒",             collab:"pinon", img:"p/P3.webp", comment:"", exp:"exp/sin/" },
-  { id:"P4", tier:"E", count:3, type:"art", title:"IV 憤怒　炎が灼く判決",        collab:"pinon", img:"p/P4.webp", comment:"", exp:"exp/sin/" },
-  { id:"P5", tier:"E", count:3, type:"art", title:"V 色欲　カーテンの奥から薫る",  collab:"pinon", img:"p/P5.webp", comment:"", exp:"exp/sin/" },
-  { id:"P6", tier:"E", count:3, type:"art", title:"VI 暴食　世界を浚う前に",      collab:"pinon", img:"p/P6.webp", comment:"", exp:"exp/sin/" },
+  { id:"P4", tier:"E", count:3, type:"art", title:"IV 憤怒　赦しは死んだ",        collab:"pinon", img:"p/P4.webp", comment:"", exp:"exp/sin/" },
+  { id:"P5", tier:"E", count:3, type:"art", title:"V 色欲　カーテンの奥に薫る毒",  collab:"pinon", img:"p/P5.webp", comment:"", exp:"exp/sin/" },
+  { id:"P6", tier:"E", count:3, type:"art", title:"VI 暴食　世界を喰らい尽くす前に",      collab:"pinon", img:"p/P6.webp", comment:"", exp:"exp/sin/" },
   { id:"P7", tier:"E", count:3, type:"art", title:"VII 怠惰　わたしになにもしないで", collab:"pinon", img:"p/P7.webp", comment:"", exp:"exp/sin/" },
 
   { id:"S1", tier:"F", count:3, type:"art", title:"ユキヒョウ × ユゥナリナ",   collab:"shirogoma", img:"p/S1.webp", comment:"", exp:"exp/stage/" },
