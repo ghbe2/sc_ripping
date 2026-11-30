@@ -31,7 +31,11 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 #base.done .tri .face{animation:hg 1.6s ease-out forwards}
 @keyframes hg{0%{stroke-width:1.5}40%{stroke:#fff;stroke-width:6}100%{stroke:#ffe7ff;stroke-width:2.5;filter:drop-shadow(0 0 6px #f6c8ff)}}
 .stand{position:absolute;left:0;top:0;transform-origin:50% 100%;cursor:grab;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));touch-action:none}
+.stand .rot{position:relative;height:100%;transform-origin:50% 100%;transform:perspective(700px) rotateY(var(--ry,0deg));filter:drop-shadow(var(--ex,0px) 0 0 rgba(236,226,255,.55)) drop-shadow(calc(var(--ex,0px)*.5) 0 0 rgba(180,160,230,.45))}
 .stand img{display:block;height:100%;width:auto;pointer-events:none}
+.stand .slot{position:absolute;bottom:-5px;height:8px;border-radius:2px;pointer-events:none;background:linear-gradient(rgba(40,20,80,.55),rgba(40,20,80,.55) 1.5px,rgba(255,255,255,.30) 1.5px,rgba(235,220,255,.16) 70%,rgba(255,255,255,.35));box-shadow:0 0 0 .5px rgba(255,255,255,.4)}
+.stand.lift .slot{display:none}
+#pat{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4800;border:none;border-radius:22px;padding:10px 18px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;font:800 13px/1 inherit;letter-spacing:.06em}
 .stand .gl,#zoom .gl{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;
  background:linear-gradient(115deg,transparent 0%,transparent calc(var(--p) + var(--o) - 16%),rgba(255,255,255,.26) calc(var(--p) + var(--o) - 10%),transparent calc(var(--p) + var(--o) - 5%),transparent calc(var(--p) + var(--o) - 1.5%),rgba(255,255,255,.42) calc(var(--p) + var(--o)),transparent calc(var(--p) + var(--o) + 1.5%),transparent calc(var(--p) + var(--o) + 30%),rgba(255,255,255,.14) calc(var(--p) + var(--o) + 36%),transparent calc(var(--p) + var(--o) + 42%),transparent 100%)}
 #app{--p:40%}
@@ -77,18 +81,22 @@ try{const o=JSON.parse(localStorage.getItem('dancerOrder3'));if(o&&o.length==6)o
 const save=()=>{try{localStorage.setItem('dancerOrder3',JSON.stringify(order))}catch(e){}};
 const stage=document.getElementById('stage'),svg=document.getElementById('base'),tris=document.getElementById('tris');
 let G={},spots=[],els={};
-const SQ=.42,TH=13,SC=[1,1,1];
+// 台座の並び方：段ごとの数（奥→手前）。hc＝ハニカム（2つずつ、右を少し奥に）
+const PATS=[{name:'ハニカム',n:[2,2,2],hc:1},{name:'ピラミッド',n:[1,2,3]},{name:'2列',n:[0,3,3]},{name:'逆ピラミッド',n:[3,2,1]}];
+let pat=0;try{const v=+localStorage.getItem('dancerPat');if(v>=0&&v<PATS.length)pat=v}catch(e){}
+const SQ=.42,TH=8,SC=[1,1,1];
 function geo(){
   const W=stage.clientWidth,H=stage.clientHeight;
   const fb=(document.querySelector('.feat')||{getBoundingClientRect:()=>({bottom:140})}).getBoundingClientRect().bottom-stage.getBoundingClientRect().top+12;
-  const h=Math.min(240,(H-40-fb)/2.95);
-  const r2=H-40, r1=r2-h*.86, r0=r1-h*.9*.86;
+  const h=Math.min(240,(H-72-fb)/2.95);
+  const r2=H-72, r1=r2-h*.86, r0=r1-h*.9*.86;
   const rows=[r0,r1,r2];
-  spots=[];for(let k=0;k<6;k++){const row=Math.floor(k/2),col=k%2,sc=SC[row];
-    const step=W*.37*sc, R=step/1.5;
-    const ctr=[W/2+(col-.5)*step, rows[row]-(col==1?Math.sqrt(3)/2*R*SQ:0)];
+  const PT=PATS[pat],slots=[];PT.n.forEach((n,row)=>{for(let c=0;c<n;c++)slots.push([row,c,n])});
+  spots=[];for(let k=0;k<6;k++){const [row,col,n]=slots[k],sc=SC[row];
+    const step=n==3?W*.30*sc:W*.37*sc, R=n==3?step/2.08:step/1.5;
+    const ctr=[W/2+(col-(n-1)/2)*step, rows[row]-(PT.hc&&n==2&&col==1?Math.sqrt(3)/2*R*SQ:0)];
     const pts=[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return [ctr[0]+Math.cos(a)*R,ctr[1]+Math.sin(a)*R*SQ]});
-    spots.push({k,row,ctr,pts,sc});}
+    spots.push({k,row,ctr,pts,sc:sc*(n==3?.8:1)});}
   G={W,H,h};
 }
 const pstr=a=>a.map(p=>p.join(',')).join(' ');
@@ -109,13 +117,18 @@ function drawBase(){
 }
 function posStand(id,k){
   const s=spots[k],d=els[id];if(!d)return;
-  d.style.height=(G.h*s.sc)+'px';d._x=s.ctr[0];d._y=s.ctr[1]+3;
+  d.style.height=(G.h*s.sc)+'px';d._x=s.ctr[0];d._y=s.ctr[1]+5;
   d.style.transform=`translate(${d._x}px,${d._y}px) translate(-50%,-100%)`;
   d.style.zIndex=Math.round(s.ctr[1]);
 }
 function layout(){geo();drawBase();order.forEach((id,k)=>posStand(id,k));}
+// 足のタブの幅を絵の一番下の列から測って、差し込み口をその幅に合わせる
+const TAB={};
+function slotFit(d,id){const sl=d.querySelector('.slot');const set=()=>{const t=TAB[id];if(!t)return;sl.style.left=(t[0]*100-3)+'%';sl.style.width=((t[1]-t[0])*100+6)+'%'};
+ if(TAB[id])return set();const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=c.width=200,h=c.height=Math.round(200*im.height/im.width);const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+  for(let y=h-1;y>h*.9;y--){const a=x.getImageData(0,y,w,1).data;let l=-1,r=-1;for(let i=0;i<w;i++)if(a[i*4+3]>120){if(l<0)l=i;r=i}if(l>=0){TAB[id]=[l/w,(r+1)/w];break}}set()};im.src=MASK[id]}
 function place(id,delay){
-  const d=document.createElement('div');d.className='stand';d.innerHTML='<img src="'+IMG[id]+'" alt=""><div class="gl"></div>';const gl=d.querySelector('.gl');gl.style.webkitMaskImage=gl.style.maskImage='url('+MASK[id]+')';d.style.setProperty('--o',(order.indexOf(id)%2?6:-4)+(Math.floor(order.indexOf(id)/2)*3)+'%');
+  const d=document.createElement('div');d.className='stand';d.innerHTML='<div class="rot"><img src="'+IMG[id]+'" alt=""><div class="gl"></div></div><div class="slot"></div>';slotFit(d,id);const gl=d.querySelector('.gl');gl.style.webkitMaskImage=gl.style.maskImage='url('+MASK[id]+')';d.style.setProperty('--o',(order.indexOf(id)%2?6:-4)+(Math.floor(order.indexOf(id)/2)*3)+'%');
   els[id]=d;stage.appendChild(d);bindDrag(d,id);posStand(id,order.indexOf(id));
   const t=d.style.transform;
   d.animate([{transform:t.replace('-100%)','-150%)'),opacity:0},{transform:t,opacity:1}],{duration:600,delay,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'});
@@ -131,13 +144,13 @@ function bindDrag(d,id){
     if(!lifted){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;clearTimeout(timer)}return}
     const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     d.style.transform=`translate(${x}px,${y+40}px) translate(-50%,-100%) scale(1.06)`;
-    const from=order.indexOf(id),n=nearest(x,y+40),ok=Math.floor(n.k/2)==Math.floor(from/2)&&n.k!=from;
+    const from=order.indexOf(id),n=nearest(x,y+40),ok=n.k!=from;
     spots.forEach(s=>s.g.classList.toggle('hot',ok&&s.k==n.k));
   });
   const end=e=>{clearTimeout(timer);
     if(lifted){lifted=false;d.classList.remove('lift');d.style.transition='transform .28s cubic-bezier(.3,1.3,.5,1)';
       const r=stage.getBoundingClientRect(),n=nearest(e.clientX-r.left,e.clientY-r.top+40),from=order.indexOf(id);
-      if(Math.floor(n.k/2)==Math.floor(from/2)&&n.k!=from){[order[from],order[n.k]]=[order[n.k],order[from]];save()}
+      if(n.k!=from){[order[from],order[n.k]]=[order[n.k],order[from]];save()}
       layout();setTimeout(()=>{Object.values(els).forEach(x=>x.style.transition='')},300);
     }else if(!moved){zimg.src=IMG[id];zgl.style.webkitMaskImage=zgl.style.maskImage='url('+MASK[id]+')';zcap.textContent=NAME[id];zoom.classList.add('on')}
   };
@@ -148,6 +161,9 @@ stage.addEventListener('click',e=>{if(e.target.closest('.stand'))return;const r=
   const id=order[n.k];if(n.d<G.W*.15&&!owned.has(id)){owned.add(id);drawBase();place(id,0);count()}});
 zoom.onclick=()=>zoom.classList.remove('on');
 
+const pb=document.createElement('button');pb.id='pat';pb.textContent='台座：'+PATS[pat].name;document.getElementById('app').appendChild(pb);
+pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.onclick=e=>{e.stopPropagation();pat=(pat+1)%PATS.length;pb.textContent='台座：'+PATS[pat].name;try{localStorage.setItem('dancerPat',pat)}catch(_){}
+  Object.values(els).forEach(x=>x.style.transition='transform .45s cubic-bezier(.3,1.2,.5,1)');layout();setTimeout(()=>Object.values(els).forEach(x=>x.style.transition=''),480)};
 geo();drawBase();order.forEach((id,i)=>{if(owned.has(id))place(id,250+i*170)});count();
 addEventListener('resize',layout);
 // reflection follows device tilt (gyro) or mouse
@@ -164,5 +180,5 @@ function ask(){D.tap++;upd();if(granted||!needsPerm)return;
 D.api=needsPerm?'ios':(window.DeviceOrientationEvent?'std':'none');upd();
 if(!needsPerm)listen();
 addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();tgt=-10+(e.clientX-r.left)/r.width*120});
-(function loop(){cur+=(tgt-cur)*.12;document.getElementById('app').style.setProperty('--p',cur.toFixed(2)+'%');requestAnimationFrame(loop)})();
+(function loop(){cur+=(tgt-cur)*.12;const A=document.getElementById('app'),t=(cur-50)/75;A.style.setProperty('--p',cur.toFixed(2)+'%');A.style.setProperty('--ry',(t*16).toFixed(2)+'deg');A.style.setProperty('--ex',(-t*2.6).toFixed(2)+'px');requestAnimationFrame(loop)})();
 </script></body></html>
