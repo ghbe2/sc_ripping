@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title></title>
+<style>html,body{margin:0;height:100%;background:var(--bg,#16111a)}
+iframe{display:block;width:min(100vw,430px);height:min(100dvh - 48px,900px);margin:24px auto 0;border:0;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000}</style></head>
+<body><iframe id="f" allow="autoplay; fullscreen"></iframe>
+<script>
+// PCで開いたとき、各ページをくじ本体と同じスマホサイズの枠で見せる
+const q=new URLSearchParams(location.search),src=q.get("src")||"";
+if(/^[\w\-\/\.]+$/.test(src)){const f=document.getElementById("f");f.src=src+(src.includes("?")?"&":"?")+"inner=1";f.onload=()=>{try{document.title=f.contentDocument.title}catch(e){}}}
+if(q.get("bg"))document.documentElement.style.setProperty("--bg","#"+q.get("bg").replace(/[^0-9a-f]/gi,""));
+</script></body></html>
