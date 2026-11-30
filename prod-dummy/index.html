@@ -424,20 +424,20 @@ const TL=t=>(KD.tierLabel&&KD.tierLabel[t])||t;
 const JA=(navigator.language||"").toLowerCase().startsWith("ja");
 const L=JA?{
   lastTo:"ラストキャンディまで",prizes:"景品",refill:"回数を補充",empty:"引ける回数がなくなりました",
-  note:"景品はフォロワーさんとのコラボ作品（現在はサンプル）。箱はみんなで共有。<br>いまある賞は O・P・S・C の4つ。",
+  note:"景品はフォロワーさんとのコラボ作品（現在はサンプル）。箱はみんなで共有。<br>いまある賞は O・P・S・C・D の5つ。",
   diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",bonus:"もう1回！",bonusNote:"チャンス！ 出た目を足せる",n:n=>`${n} 回`,
   refillDesc:"30分ごとに回せます。<br>シェアすると、すぐ回せます。",shareRoll:"シェアする",lCollab:"コラボ作家さん一覧",next:t=>`次まで ${t}`,now:"いま回せます",
   pick:n=>`パックを ${n} つ選ぶ`,auto:"おまかせ",open:"開ける",more:n=>`あと ${n}`,
   stuck:"…止まった",flip:"タップでめくる",flipAll:"ぜんぶめくる",got:n=>`${n} 枚`,
   share:"SHARE 𝕏",plus1:"+1 🎲",again:n=>`AGAIN`,againS:n=>`🎲 ${n}`,
   owned:"持ってる",sum:(a,b)=>`${a} / ${b} 種類`,
-  goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（S・C賞）から1枚。<br>シルバー10枚でゴールド1枚。",
-  gInfo:(g,n)=>`ゴールド ${g}　／　候補 ${n} 作品`,useGold:"ゴールドで開ける",noneLeft:"S・C賞はすべて持っています",
+  goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（S・C・D賞）から1枚。<br>シルバー10枚でゴールド1枚。",
+  gInfo:(g,n)=>`ゴールド ${g}　／　候補 ${n} 作品`,useGold:"ゴールドで開ける",noneLeft:"S・C・D賞はすべて持っています",
   toGold:"シルバー10枚 → ゴールド",get lastCandy(){return TC_ICON+" "+TC_JA},thiefPick:"TAKE IT",thiefWait:"あとで",get thiefLost(){return "おしい！"+TC_JA+"はほかの人に…"},artistLink:"作者ページ",
   shareText:(n,line,last)=>`しゅがけ1万人記念「リップサービス」で${n}パック開けた\n${line}${last?"\n"+TC_ICON+TC_JA:""}\n#しゅがけくじ`
 }:{
   lastTo:"LAST CANDY in",prizes:"Prizes",refill:"Refill",empty:"No pulls left",
-  note:"All prizes are collab art by our followers (samples for now). One box shared by everyone.<br>Prizes: O, P, S and C.",
+  note:"All prizes are collab art by our followers (samples for now). One box shared by everyone.<br>Prizes: O, P, S, C and D.",
   diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",bonus:"ROLL AGAIN!",bonusNote:"Lucky! Add another roll",n:n=>`${n} pull${n>1?"s":""}`,
   refillDesc:"Roll every 30 minutes.<br>Share to roll right now.",shareRoll:"Share",lCollab:"Collab artists",next:t=>`Next in ${t}`,now:"Ready",
   pick:n=>`Pick ${n} pack${n>1?"s":""}`,auto:"Auto",open:"Open",more:n=>`${n} more`,
@@ -473,7 +473,7 @@ const Remote={ok:false,cache:null,fs:null,db:null,ref:null,listeners:[],
       const last=Store.total({left})===0;
       const next=last?{...Store.fresh(s.round+1),feed:[...feed,{t:"TC",at:now}].slice(-16)}:{round:s.round,left,feed};
       tx.set(this.ref,next);this.cache=next;return{res:out,last,round:s.round};});}};
-const Store={key:"dummy_box_v2",
+const Store={key:"dummy_box_v3",
   load(){if(Remote.ok&&Remote.cache)return{round:Remote.cache.round,left:{...Remote.cache.left}};try{const s=JSON.parse(localStorage.getItem(this.key));if(s&&s.left)return s;}catch(e){}return this.fresh(1);},
   fresh(round){const left={};TIERS.forEach(t=>left[t]=PLAN[t].reduce((a,b)=>a+b,0));return{round,left};},
   save(s){try{localStorage.setItem(this.key,JSON.stringify(s));}catch(e){}},
