@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レア演出 音候補</title><style>
+body{margin:0;background:#f4eefb;color:#2a1b52;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",system-ui,sans-serif;max-width:430px;margin:auto;padding:24px 16px}
+h1{font-size:18px;margin:0 0 16px}
+button{display:flex;width:100%;align-items:center;gap:12px;margin:0 0 12px;padding:16px;border:0;border-radius:16px;background:#fff;color:#2a1b52;font:inherit;text-align:left;box-shadow:0 2px 10px #5b3fa622}
+button b{font-size:22px;width:36px;text-align:center;color:#5b3fa6}button span{font-size:13px;color:#6c5a99;display:block}
+.now{background:#e9dff8}
+</style></head><body><h1>レア演出（O賞）の音・候補</h1>
+<button class="now" data-s="now"><b>今</b><div>現在の音（チーン）</div></button>
+<button data-s="s1"><b>1</b><div>キラキラ上昇<span>グロッケンの駆け上がり→和音</span></div></button>
+<button data-s="s2"><b>2</b><div>ハープ<span>グリッサンド→ふわっと和音</span></div></button>
+<button data-s="s3"><b>3</b><div>きらめきスウェル<span>膨らむ和音に星が散る</span></div></button>
+<button data-s="s4"><b>4</b><div>ドンッ＋キラーン<span>重低音のあと高音きらめき</span></div></button>
+<script>let a;document.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(a)a.pause();a=new Audio(b.dataset.s+".mp3");a.play();});</script>
+</body></html>
