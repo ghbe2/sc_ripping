@@ -329,6 +329,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .sheet p{margin:6px 0;font-size:12px;color:var(--mute);line-height:1.7}
 .close{position:absolute;right:10px;top:6px;border:none;background:none;font-size:22px;color:var(--mute);cursor:pointer}
 .die{width:120px;height:120px;margin:18px auto 14px;border-radius:32px;background:var(--t1);color:var(--ink);border:none;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}
+.dieSub{min-height:1.4em;margin:-6px 0 6px;text-align:center;font-weight:700;color:var(--accent,#5b3fa6);font-size:15px}
 .die.roll{animation:dieRoll .12s linear infinite}.die.tick{animation:dieTick .16s ease-out}@keyframes dieTick{0%{transform:scale(.88) rotate(-5deg)}100%{transform:none}}.die.land{animation:landIn .5s cubic-bezier(.2,1.6,.3,1)}
 @keyframes dieRoll{0%{transform:rotate(-8deg) translateY(-4px)}50%{transform:rotate(8deg) translateY(2px)}100%{transform:rotate(-8deg) translateY(-4px)}}
 .links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
@@ -382,7 +383,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 
 <div class="modal" id="mDice"><div class="sheet">
   <h2 data-t="diceTitle"></h2>
-  <div class="die" id="die">?</div>
+  <div class="die" id="die">?</div><div class="dieSub" id="dieSub"></div>
   
   <div style="display:flex;gap:10px;margin-top:10px"><button class="btn gold" id="bGoldGo" style="flex:1"></button><button class="btn main" id="bRoll" style="flex:1"></button></div>
 </div></div>
@@ -424,7 +425,7 @@ const JA=(navigator.language||"").toLowerCase().startsWith("ja");
 const L=JA?{
   lastTo:"ラストキャンディまで",prizes:"景品",refill:"回数を補充",empty:"引ける回数がなくなりました",
   note:"景品はフォロワーさんとのコラボ作品（現在はサンプル）。箱はみんなで共有。<br>いまある賞は O・P・S・C の4つ。",
-  diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",n:n=>`${n} 回`,
+  diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",bonus:"もう1回！",bonusNote:"チャンス！ 出た目を足せる",n:n=>`${n} 回`,
   refillDesc:"30分ごとに回せます。<br>シェアすると、すぐ回せます。",shareRoll:"シェアする",lCollab:"コラボ作家さん一覧",next:t=>`次まで ${t}`,now:"いま回せます",
   pick:n=>`パックを ${n} つ選ぶ`,auto:"おまかせ",open:"開ける",more:n=>`あと ${n}`,
   stuck:"…止まった",flip:"タップでめくる",flipAll:"ぜんぶめくる",got:n=>`${n} 枚`,
@@ -437,7 +438,7 @@ const L=JA?{
 }:{
   lastTo:"LAST CANDY in",prizes:"Prizes",refill:"Refill",empty:"No pulls left",
   note:"All prizes are collab art by our followers (samples for now). One box shared by everyone.<br>Prizes: O, P, S and C.",
-  diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",n:n=>`${n} pull${n>1?"s":""}`,
+  diceTitle:"HOW MANY?",roll:"ROLL",go:"PICK PACKS",bonus:"ROLL AGAIN!",bonusNote:"Lucky! Add another roll",n:n=>`${n} pull${n>1?"s":""}`,
   refillDesc:"Roll every 30 minutes.<br>Share to roll right now.",shareRoll:"Share",lCollab:"Collab artists",next:t=>`Next in ${t}`,now:"Ready",
   pick:n=>`Pick ${n} pack${n>1?"s":""}`,auto:"Auto",open:"Open",more:n=>`${n} more`,
   stuck:"…stuck",flip:"Tap to flip",flipAll:"Flip all",got:n=>`${n} card${n>1?"s":""}`,
@@ -1019,18 +1020,29 @@ function refreshWait(){const left=me.next-Date.now(),w=!ready();
     $("sS").textContent=canSkip()?(JA?"もう一度すぐ引ける":"Play again now"):"";}}
 setInterval(refreshWait,500);
 
-let rolled=false;
+let rolled=false,dBonus=false,first=0;
 $("bGoldGo").onclick=()=>{$("mDice").classList.remove("on");goGold();};
-function openDice(){const gb=$("bGoldGo"),gn=Math.min(me.gold,MAX_PICK,goldPool().length);gb.style.display=gn>0?"":"none";gb.innerHTML=`GOLD <small>×${gn}</small>`;rolled=false;$("die").textContent="?";$("die").className="die";$("bRoll").disabled=false;$("bRoll").textContent=L.roll;$("mDice").classList.add("on");}
-$("bRoll").onclick=()=>{
-  if(rolled){$("mDice").classList.remove("on");goCarton();return;}$("bGoldGo").style.display="none";
-  ac();$("bRoll").disabled=true;const die=$("die");const cap=Math.max(1,Math.min(10,Store.total(Store.load())));const n=1+Math.floor(Math.random()*cap);sfx.dice();
+function openDice(){const gb=$("bGoldGo"),gn=Math.min(me.gold,MAX_PICK,goldPool().length);gb.style.display=gn>0?"":"none";gb.innerHTML=`GOLD <small>×${gn}</small>`;rolled=false;dBonus=false;first=0;$("die").textContent="?";$("die").className="die";$("dieSub").textContent="";$("bRoll").disabled=false;$("bRoll").textContent=L.roll;$("mDice").classList.add("on");}
+// 1回目が1〜2なら、もう1回振れる（1回だけ・2回目は1〜8・1回目に足す）
+function rollDie(lo,hi,done){const die=$("die");const n=lo+Math.floor(Math.random()*(hi-lo+1));sfx.dice();
   // 音のカチッに合わせて数字が変わる（dice.mp3 のクリック位置）
-  const TICKS=[0,.197,.398,.545,.763,.932],LAND=1.115;let prev=0;
-  TICKS.forEach(t=>setTimeout(()=>{let v;do{v=1+Math.floor(Math.random()*cap);}while(cap>2&&(v===prev||v===n));prev=v;die.textContent=v;die.className="die";die.offsetWidth;die.className="die tick";},t*1000));
-  setTimeout(()=>{die.textContent=n;die.className="die";die.offsetWidth;die.className="die land";sfx.land();rolled=true;
+  const TICKS=[0,.197,.398,.545,.763,.932],LAND=1.115;let prev=0;const span=hi-lo+1;
+  TICKS.forEach(t=>setTimeout(()=>{let v;do{v=lo+Math.floor(Math.random()*span);}while(span>2&&(v===prev||v===n));prev=v;die.textContent=v;die.className="die";die.offsetWidth;die.className="die tick";},t*1000));
+  setTimeout(()=>{die.textContent=n;die.className="die";die.offsetWidth;die.className="die land";sfx.land();done(n);},LAND*1000);}
+$("bRoll").onclick=()=>{
+  if(rolled&&!dBonus){$("mDice").classList.remove("on");goCarton();return;}
+  $("bGoldGo").style.display="none";ac();$("bRoll").disabled=true;
+  const cap=Math.max(1,Math.min(10,Store.total(Store.load())));
+  if(dBonus){dBonus=false;$("dieSub").textContent=`${first} +`;
+    rollDie(1,Math.min(8,cap-first),m=>{me.draws=Math.max(me.draws,0)+m;saveMe();renderTop();
+      setTimeout(()=>{const die=$("die");$("dieSub").textContent=`${first} + ${m}`;die.textContent=first+m;die.className="die";die.offsetWidth;die.className="die land";sfx.land();
+        $("bRoll").disabled=false;$("bRoll").textContent=L.go;},650);});
+    return;}
+  rollDie(1,cap,n=>{rolled=true;first=n;
     me.draws=Math.max(me.draws,0)+n;me.next=Date.now()+REFILL_MS;me.cycle=Date.now();saveMe();renderTop();
-    $("bRoll").disabled=false;$("bRoll").textContent=L.go;},LAND*1000);};
+    $("bRoll").disabled=false;
+    if(n<=2&&cap-n>=1){dBonus=true;$("bRoll").textContent=L.bonus;$("dieSub").textContent=L.bonusNote;}
+    else $("bRoll").textContent=L.go;});};
 function showBox(){goldMode=false;scene("scCarton");buildCarton();$("scCarton").classList.add("idle");$("scCarton").classList.remove("intro");}
 function onBox(d,prev){
   const sc=$("scCarton"),tot=Store.total(d);if($("iLeft"))$("iLeft").textContent=tot;
