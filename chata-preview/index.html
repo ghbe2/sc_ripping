@@ -24,6 +24,7 @@ html,body{margin:0;background:#1c1512;font-family:"Hiragino Mincho ProN","Yu Min
 .room.night .dark{background:rgba(18,10,6,.62)}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .art{position:absolute;z-index:4;touch-action:none;transform-origin:50% -9%;cursor:grab}
+.art.fallen{pointer-events:none;z-index:30!important}
 .art.drag{cursor:grabbing;z-index:20;transition:none}
 @keyframes swing{0%{rotate:var(--tilt0)}18%{rotate:calc(var(--tilt) * -1 + var(--rest))}38%{rotate:calc(var(--tilt) * .55 + var(--rest))}58%{rotate:calc(var(--tilt) * -.28 + var(--rest))}78%{rotate:calc(var(--tilt) * .1 + var(--rest))}100%{rotate:var(--rest)}}
 .wire{position:absolute;left:0;top:-9.5%;width:100%;height:20%;overflow:visible;pointer-events:none}
@@ -108,7 +109,7 @@ const ar=IM.map((m,k)=>{const a=document.createElement("div");a.className="art";
 function dims(k){const L=st[k].L,r=IM[k].r;return r>=1?{w:L,h:L/r,L}:{w:L*r,h:L,L}}
 const TH=[.07,.085,.1,.12,.11],FN=["黒","白","オーク","金","ウォールナット"];
 function place(k){const a=ar[k],d=dims(k),s=st[k];
- a.className="art s"+s.f+(sel===k?" sel":"")+(own[k]?"":" empty")+(a.classList.contains("drag")?" drag":"");
+ a.className="art s"+s.f+(sel===k?" sel":"")+(own[k]?"":" empty")+(a.classList.contains("drag")?" drag":"")+(typeof fall!=="undefined"&&fall[k]?" fallen":"");
  a.style.left=(s.x-d.w/2)/W*100+"%";a.style.top=(s.y-d.h/2)/H*100+"%";a.style.width=d.w/W*100+"%";a.style.height=d.h/H*100+"%";
  const px=wall.clientWidth/W,t=d.L*TH[s.f]*px;a.style.setProperty("--t",t+"px");a.style.setProperty("--sl",(t*1.22)+"px");a.style.setProperty("--mt",Math.max(6,d.L*.06*px)+"px");
 a.style.zIndex=a.classList.contains("drag")?20:4+(s.z||0)}
@@ -136,8 +137,8 @@ function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelec
   if(p.mv){const dt=Math.max(8,e.timeStamp-p.lt)/1000,vx=(e.clientX-p.lx)/dt;om[k]-=(vx-p.vx)/plen(k)*.6;p.vx=vx;p.lx=e.clientX;p.lt=e.timeStamp;st[k].x=p.ox+dx;st[k].y=p.oy+dy;clampPos(k);place(k)}});
  const end=e=>{const had=pts.delete(e.pointerId);if(!had)return;
   if(pin){if(pts.size===0){pin=null;settle(k,.6)}return}
-  if(!p)return;const mv=p.mv;p=null;a.classList.remove("drag");
-  if(mv){om[k]+=p&&0;settle(k,0)}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
+  if(!p)return;const mv=p.mv,lastVx=(e.timeStamp-p.lt<90)?p.vx:0;p=null;a.classList.remove("drag");
+  if(mv){const vx=lastVx;settle(k,0);if(Math.abs(vx)>900){om[k]=Math.max(-24,Math.min(24,om[k]-vx/plen(k)*.9));if(Math.abs(om[k])>7){if(!spin[k])turns[k]=0;spin[k]=true}}}else{om[k]+=(Math.random()<.5?-1:1)*.9;if(sel===k)openLB(k);else setSel(k)}};
  a.addEventListener("pointerup",end);a.addEventListener("pointercancel",end)}
 const pal=document.getElementById("pal");
 const SW=["linear-gradient(135deg,#3b302a,#141010 55%,#2b231f)","linear-gradient(135deg,#fffdf6,#e5ddcd 50%,#fbf6ea)","linear-gradient(90deg,#b88b5b,#8a6038 40%,#ad8253 70%,#7f5732)","linear-gradient(135deg,#f6e3a6,#c19a4a 14%,#7d5b22 27%,#e9cb7f 41%,#a67d33 55%,#f3d995 68%,#8a6526 82%,#d7b468)","linear-gradient(90deg,#6d4a34,#3e291c 45%,#5f402c 70%,#36231a)"];
@@ -155,10 +156,17 @@ function openLB(k){if(!own[k])return;const a=ar[k],w0=a.offsetWidth,h0=a.offsetH
  lbf.className="lbf s"+st[k].f;lbf.style.width=w+"px";lbf.style.height=h+"px";["--t","--sl","--mt"].forEach(v=>lbf.style.setProperty(v,parseFloat(cs.getPropertyValue(v))*z+"px"));lbf.innerHTML=a.querySelector(".fr").outerHTML;lb.classList.add("on")}
 lb.onclick=()=>lb.classList.remove("on");
 
-const th=IM.map(()=>0),om=IM.map(()=>0);
+const th=IM.map(()=>0),om=IM.map(()=>0),spin=IM.map(()=>false),turns=IM.map(()=>0),fall=IM.map(()=>null);
 function plen(k){const d=dims(k);return Math.max(60,d.h*.6*wall.clientWidth/W)}
 let lt=0;function tick(ts){const dt=Math.min(.04,(ts-(lt||ts))/1000);lt=ts;
- ar.forEach((a,k)=>{om[k]+=(-27*Math.sin(th[k])-1.1*om[k])*dt;th[k]+=om[k]*dt;th[k]=Math.max(-.6,Math.min(.6,th[k]));
+ ar.forEach((a,k)=>{
+  if(fall[k]){const f=fall[k];if(f.gone)return;f.vy+=2600*dt;f.y+=f.vy*dt;th[k]+=om[k]*dt;a.style.translate="0 "+f.y.toFixed(1)+"px";
+   a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg";if(f.y>wall.clientHeight+200){f.gone=true;a.style.display="none"}return}
+  om[k]+=(-27*Math.sin(th[k])-1.1*om[k])*dt;th[k]+=om[k]*dt;
+  if(spin[k]){turns[k]+=Math.abs(om[k])*dt/(2*Math.PI);
+   if(turns[k]>5){spin[k]=false;fall[k]={y:0,vy:-180};a.classList.add("fallen");if(sel===k)setSel(-1);if(navigator.vibrate)navigator.vibrate(30)}   // 回しすぎ → 釘から外れて落ちる
+   else if(om[k]*om[k]/2+27*(1-Math.cos(th[k]))<4.5){spin[k]=false;th[k]=Math.atan2(Math.sin(th[k]),Math.cos(th[k]))}}
+  else th[k]=Math.max(-.6,Math.min(.6,th[k]));
   a.style.rotate=(st[k].t+th[k]*180/Math.PI).toFixed(3)+"deg"});requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 // そよ風：ときどき、どれか一枚がかすかに揺れる
