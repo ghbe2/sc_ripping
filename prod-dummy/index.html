@@ -482,7 +482,7 @@ const Store={key:"dummy_box_v1",
 
 /* ================= 個人 ================= */
 let me=(()=>{try{return JSON.parse(localStorage.getItem("dummy_me_v1"))||{}}catch(e){return{}}})();
-me.draws??=0;me.next??=0;me.coll??={};me.links??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
+me.draws??=0;me.next??=0;me.next=0;me.coll??={};me.links??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
 const saveMe=()=>{try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}};
 
 /* ================= 音 ================= */
