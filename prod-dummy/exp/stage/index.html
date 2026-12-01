@@ -83,21 +83,19 @@ const stage=document.getElementById('stage'),svg=document.getElementById('base')
 let G={},spots=[],els={};
 // 台座の並び方：段ごとの数（奥→手前）。hc＝ハニカム（2つずつ、右を少し奥に）
 const PATS=[
- {name:'ハニカム',c:[[0,0],[1,-1],[0,1],[1,0],[0,2],[1,1]]},
- {name:'段違い',c:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]]},
- {name:'L字',c:[[0,0],[0,1],[0,2],[1,1],[0,3],[1,2]]},
- {name:'逆L字',c:[[1,-1],[1,0],[0,0],[1,1],[0,1],[1,2]]},
- {name:'くし',c:[[0,0],[1,-1],[0,1],[0,2],[1,1],[0,3]]}];
+ {name:'2/2/2',c:[[0,0],[1,-1],[0,1],[1,0],[0,2],[1,1]]},
+ {name:'3/3',c:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]]},
+ {name:'6',c:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],sq:.36}];
 const HMAX=240;
 let pat=0;try{const v=+localStorage.getItem('dancerPat');if(v>=0&&v<PATS.length)pat=v}catch(e){}
-const SQ=.6,TH=8,SC=[1,1,1];
+let SQ=.6;const TH=8,SC=[1,1,1];
 function geo(){
   const W=stage.clientWidth,H=stage.clientHeight;
   const fb=(document.querySelector('.feat')||{getBoundingClientRect:()=>({bottom:140})}).getBoundingClientRect().bottom-stage.getBoundingClientRect().top+12;
   // 六角形の格子（平らな辺が上下）に、辺どうしがぴったり合うように並べる
-  const S3=Math.sqrt(3),K=2.15,bot=H-74,avail=bot-fb,ext=c=>{const P=c.map(([q,r])=>[1.5*q,S3*(r+q/2)*SQ]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);return{P,x0:Math.min(...X)-1,x1:Math.max(...X)+1,y0:Math.min(...Y),y1:Math.max(...Y)}};
-  const R=Math.min(HMAX/K,...PATS.map(t=>{const e=ext(t.c);return Math.min(W*.94/(e.x1-e.x0),avail/((e.y1-e.y0)+K+S3/2*SQ))}));
-  const E=ext(PATS[pat].c),raw=E.P;
+  const S3=Math.sqrt(3),K=2.15,bot=H-74,avail=bot-fb,ext=(c,sq)=>{const P=c.map(([q,r])=>[1.5*q,S3*(r+q/2)*sq]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);return{P,x0:Math.min(...X)-1,x1:Math.max(...X)+1,y0:Math.min(...Y),y1:Math.max(...Y)}};
+  const R=Math.min(HMAX/K,...PATS.map(t=>{const q=t.sq||.6,e=ext(t.c,q);return Math.min(W*.94/(e.x1-e.x0),avail/((e.y1-e.y0)+K+S3/2*q))}));
+  SQ=PATS[pat].sq||.6;const E=ext(PATS[pat].c,SQ),raw=E.P;
   const cx=W/2-(E.x0+E.x1)/2*R,by=bot-E.y1*R-S3/2*SQ*R;
   spots=[];for(let k=0;k<6;k++){const ctr=[cx+raw[k][0]*R,by+raw[k][1]*R];
     const pts=[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return [ctr[0]+Math.cos(a)*R*.985,ctr[1]+Math.sin(a)*R*SQ*.985]});
