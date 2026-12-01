@@ -18,18 +18,18 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 @keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #stage{position:absolute;inset:0}
 #base{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.tri .sh{fill:rgba(10,4,24,.55);filter:url(#sb)}
-.tri .side{fill:url(#acs);stroke:rgba(255,255,255,.35);stroke-width:.6}
-.tri .lip{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.2;stroke-linecap:round}
-.tri .bev{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1}
+.tri .sh{fill:rgba(10,4,24,.35);filter:url(#sb)}
+.tri .side{fill:url(#acs);opacity:.45;stroke:none}
+.tri .lip{fill:none;stroke:rgba(255,255,255,.22);stroke-width:.8;stroke-linecap:round}
+.tri .bev{display:none}
 .tri .spec{fill:url(#asp);clip-path:var(--cp)}
-.tri .face{fill:url(#acr);stroke:rgba(255,255,255,.85);stroke-width:1.5}
+.tri .face{fill:url(#acr);opacity:.55;stroke:rgba(255,255,255,.18);stroke-width:.8}
 .tri.empty .side,.tri.empty .sh,.tri.empty .lip,.tri.empty .bev,.tri.empty .spec{opacity:0}
 .tri.empty .face{fill:rgba(255,255,255,.04);stroke:rgba(255,214,250,.7);stroke-dasharray:6 6;animation:pl 2.4s ease-in-out infinite}
 @keyframes pl{50%{stroke:rgba(255,255,255,1);fill:rgba(255,214,250,.12)}}
 .tri.hot .face{stroke:#fff;stroke-width:3;fill:rgba(255,214,250,.3)}
 #base.done .tri .face{animation:hg 1.6s ease-out forwards}
-@keyframes hg{0%{stroke-width:1.5}40%{stroke:#fff;stroke-width:6}100%{stroke:#ffe7ff;stroke-width:2.5;filter:drop-shadow(0 0 6px #f6c8ff)}}
+@keyframes hg{0%{stroke-width:.8}40%{stroke:rgba(255,255,255,.7);stroke-width:2.5}100%{stroke:rgba(255,231,255,.25);stroke-width:.8}}
 .stand{position:absolute;left:0;top:0;transform-origin:50% 100%;cursor:grab;filter:drop-shadow(var(--ex,0px) 0 0 rgba(236,226,255,.6)) drop-shadow(0 8px 8px rgba(0,0,0,.35));touch-action:none}
 .stand .rot{position:relative;height:100%;transform-origin:50% 100%;transform:scaleX(var(--sx,1)) skewY(var(--sk,0deg))}
 .stand img{display:block;height:100%;width:auto;pointer-events:none}
