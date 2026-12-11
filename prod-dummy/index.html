@@ -410,6 +410,7 @@ const RATE_GOLD=0.02, RATE_SILVER=0.05, SILVER_PER_GOLD=10, GOLD_TIERS="CDEFGH";
 // 効果音ファイル（差し替え用）。パスを入れると合成音の代わりに鳴る
 const SOUND_FILES={pick:"../assets/sfx/pick.mp3",slide:"",flip:"../assets/sfx/flip.mp3",aura:"../assets/sfx/rare.mp3",coin:"../assets/sfx/coin.mp3",big:"../assets/sfx/reveal.mp3",dice:"../assets/sfx/dice.mp3",land:"",stuck:"../assets/sfx/stuck.mp3",heart:"../assets/sfx/heart.mp3",pull:"../assets/sfx/pull.mp3"};
 const BEATS=[0,.34,1.01,1.34,1.95,2.27,2.94,3.28]; // 心音の拍（heart.mp3）
+let HEART_ON=true, REVEAL_HIT=0; // 試験用：焦らしの心音の有無／めくり音の山の位置（秒。0なら返した瞬間に鳴らす）
 const KD=window.KUJI_DATA,COLLABS=KD.collabs,MINE=KD.mine||[];
 const PLAN={};KD.prizes.forEach(p=>(PLAN[p.tier]??=[]).push(p.count));
 const TCN=KD.thief||{},TC_JA=TCN.name_ja||"泥棒猫賞",TC_EN=TCN.name_en||"THIEF CAT",TC_ICON=TCN.icon||"🐾";
@@ -857,14 +858,16 @@ function drama(r,done,dup){
   inn.className="in "+aura;inn.style.transition="none";inn.style.transform="rotateY(0deg) scale(.9)";
   d.className="drama on";ac();
   const t0=performance.now();let pulse=0,bi=0,fin=false;
-  // 焦らしは無音（心音は廃止 2026-12-11）。代わりに、開くにつれて細かく震える
+  if(HEART_ON&&!file("heart",1,len))BEATS.slice(0,beats).forEach(b=>osc(60,.18,{gain:.5,to:40,when:b}));
+  if(REVEAL_HIT)setTimeout(()=>file("big",.9),Math.max(0,(len-REVEAL_HIT)*1000)); // 膨らむ音は、山が返す瞬間に来るよう先に鳴らす
   const step=n=>{const e=(n-t0)/1000;
+    if(HEART_ON){while(bi<beats&&e>=BEATS[bi]){pulse=bi%2?.035:.06;bi++;if(navigator.vibrate)navigator.vibrate(bi%2?25:40);}pulse*=.9;}
     const k=Math.min(1,e/len), ang=60*k*k; // ゆっくり開く（最大78度）
-    const tr=k*k*k*3.2,jx=(Math.random()*2-1)*tr,jy=(Math.random()*2-1)*tr*.6; // 震えはだんだん強く
-    if(e<len){inn.style.transform=`translate(${jx}px,${jy}px) rotateY(${ang}deg) scale(${.9+k*.06})`;requestAnimationFrame(step);}
+    const tr=HEART_ON?0:k*k*k*3.2,jx=(Math.random()*2-1)*tr,jy=(Math.random()*2-1)*tr*.6; // 心音なしのときは、だんだん強く震える
+    if(e<len){inn.style.transform=`translate(${jx}px,${jy}px) rotateY(${ang}deg) scale(${.9+pulse+k*.06})`;requestAnimationFrame(step);}
     else if(e<len+.42){ // 開いてきた勢いのまま、止まらずに返す（速度を引き継ぐ）
       const q=(e-len)/.42,v0=120/len*.42/120,ez=q<1?1-Math.pow(1-q,2.2):1,a2=60+120*Math.max(ez,q*v0);
-      if(!fin){fin=true;inn.className="in";d.className="drama on lit";sfx.big(t==="TC"?"A":t);confetti(t==="A"||r.thief?120:45);}
+      if(!fin){fin=true;inn.className="in";d.className="drama on lit";if(!REVEAL_HIT)sfx.big(t==="TC"?"A":t);confetti(t==="A"||r.thief?120:45);}
       inn.style.transform=`rotateY(${Math.min(180,a2)}deg) scale(${.96+.04*q})`;requestAnimationFrame(step);}
     else{inn.style.transform="rotateY(180deg) scale(1)";
       d.onclick=()=>{d.className="drama";d.onclick=null;done&&done();};}
@@ -1174,6 +1177,22 @@ function boot(){PACK=makePack(false);GOLDPACK=makePack(true);GOLDURL=GOLDPACK.to
 let ld=0;const go=()=>{if(++ld===3)boot();};Remote.init().finally(go);[logo,PACKIMG].forEach(i=>{if(i.complete)go();else{i.onload=go;i.onerror=go;}});
 requestAnimationFrame(loopT);
 window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return shareBlob},startSelect,showResult,forceTicket(t){window.__ft=t;},T,me,get results(){return results},setD(d){T.d=d;},finish(){T.d=1;finishPack();},giveGold(){me.gold++;renderTop();}};
+
+// ===== めくる演出だけの試験（URL末尾 #reveal）=====
+if(location.hash==="#reveal"){
+  const SND=[["今の音","../assets/sfx/reveal.mp3",0],["候補1","../assets/sfx/cand/rc1.mp3",1.85],["候補2","../assets/sfx/cand/rc2.mp3",1.75]];
+  const cache={};let cur=0;
+  const pn=document.createElement("div");pn.id="rvTest";
+  pn.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(20,16,30,.92);color:#fff;padding:12px 12px calc(12px + env(safe-area-inset-bottom));font:13px/1.4 sans-serif;display:flex;flex-direction:column;gap:8px";
+  const row=(lab,items,on)=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";r.innerHTML=`<span style="width:72px;opacity:.7">${lab}</span>`;
+    items.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="padding:8px 12px;border-radius:999px;border:1px solid #fff5;background:transparent;color:#fff;font:inherit";b.onclick=()=>{[...r.querySelectorAll("button")].forEach(x=>x.style.background="transparent");b.style.background="#8b6fd6";on(i);};r.appendChild(b);if(i===0)b.style.background="#8b6fd6";});return r;};
+  const load=async i=>{ac();const [,u,hit]=SND[i];if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.big=cache[u];REVEAL_HIT=hit;};
+  pn.appendChild(row("めくり音",SND.map(x=>x[0]),i=>{cur=i;load(i).catch(()=>{});}));
+  pn.appendChild(row("焦らし",["心音","無音"],i=>{HEART_ON=i===0;}));
+  const go=document.createElement("button");go.textContent="▶ めくる";go.style.cssText="padding:12px;border-radius:12px;border:0;background:#fff;color:#2a2040;font:700 15px sans-serif";
+  go.onclick=async()=>{if($("drama").classList.contains("on"))return;await load(cur);const w=WORKS.find(x=>x.tier==="A");drama({tier:"A",work:w},()=>{},false);};
+  pn.appendChild(go);document.body.appendChild(pn);
+}
 })();
 </script>
 </body>
