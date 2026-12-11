@@ -857,12 +857,11 @@ function drama(r,done,dup){
   inn.className="in "+aura;inn.style.transition="none";inn.style.transform="rotateY(0deg) scale(.9)";
   d.className="drama on";ac();
   const t0=performance.now();let pulse=0,bi=0,fin=false;
-  if(!file("heart",1,len))BEATS.slice(0,beats).forEach(b=>osc(60,.18,{gain:.5,to:40,when:b}));
+  // 焦らしは無音（心音は廃止 2026-12-11）。代わりに、開くにつれて細かく震える
   const step=n=>{const e=(n-t0)/1000;
-    while(bi<beats&&e>=BEATS[bi]){pulse=bi%2?.035:.06;bi++;if(navigator.vibrate)navigator.vibrate(bi%2?25:40);}
-    pulse*=.9;
     const k=Math.min(1,e/len), ang=60*k*k; // ゆっくり開く（最大78度）
-    if(e<len){inn.style.transform=`rotateY(${ang}deg) scale(${.9+pulse+k*.06})`;requestAnimationFrame(step);}
+    const tr=k*k*k*3.2,jx=(Math.random()*2-1)*tr,jy=(Math.random()*2-1)*tr*.6; // 震えはだんだん強く
+    if(e<len){inn.style.transform=`translate(${jx}px,${jy}px) rotateY(${ang}deg) scale(${.9+k*.06})`;requestAnimationFrame(step);}
     else if(e<len+.42){ // 開いてきた勢いのまま、止まらずに返す（速度を引き継ぐ）
       const q=(e-len)/.42,v0=120/len*.42/120,ez=q<1?1-Math.pow(1-q,2.2):1,a2=60+120*Math.max(ez,q*v0);
       if(!fin){fin=true;inn.className="in";d.className="drama on lit";sfx.big(t==="TC"?"A":t);confetti(t==="A"||r.thief?120:45);}
