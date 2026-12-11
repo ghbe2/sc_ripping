@@ -438,8 +438,8 @@ let HEART_ON=false, REVEAL_HIT=0; // 試験用：焦らしの心音の有無／�
 const KD=window.KUJI_DATA,COLLABS=KD.collabs,MINE=KD.mine||[];
 const PLAN={};KD.prizes.forEach(p=>(PLAN[p.tier]??=[]).push(p.count));
 const TCN=KD.thief||{},TC_JA=TCN.name_ja||"泥棒猫賞",TC_EN=TCN.name_en||"THIEF CAT",TC_ICON=TCN.icon||"🐾";
-const THIEF=(()=>{const t=KD.thief||{id:"TC",title:"泥棒猫賞",img:"../assets/logo.png"};const c=COLLABS[t.collab];return{...t,tier:"TC",artist:c?"@"+c.handle:"",url:c?Object.values(c.links||{})[0]||"":""};})();
-const WORKS=KD.prizes.map(p=>{const c=COLLABS[p.collab];return{...p,artist:c?"@"+c.handle:"",url:c?Object.values(c.links||{})[0]||"":""};});
+const THIEF=(()=>{const t=KD.thief||{id:"TC",title:"泥棒猫賞",img:"../assets/logo.png"};const c=COLLABS[t.collab];return{...t,tier:"TC",artist:c?(c.handle?"@"+c.handle:c.name):"",url:c?Object.values(c.links||{})[0]||"":""};})();
+const WORKS=KD.prizes.map(p=>{const c=COLLABS[p.collab];return{...p,artist:c?(c.handle?"@"+c.handle:c.name):"",url:c?Object.values(c.links||{})[0]||"":""};});
 const TOTAL=WORKS.reduce((a,w)=>a+w.count,0);
 const TIERS=Object.keys(PLAN).sort(), RANK=t=>TIERS.indexOf(t);
 const $=id=>document.getElementById(id);
@@ -456,7 +456,7 @@ const L=JA?{
   stuck:"…止まった",flip:"タップでめくる",flipAll:"ぜんぶめくる",got:n=>`${n} 枚`,
   share:"SHARE 𝕏",plus1:"+1 🎲",again:n=>`AGAIN`,againS:n=>`🎲 ${n}`,
   owned:"持ってる",sum:(a,b)=>`${a} / ${b} 種類`,
-  goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（S・C・D賞）から1枚。<br>シルバー10枚でゴールド1枚。",
+  goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（P・S・C・D・B賞）から1枚。<br>シルバー10枚でゴールド1枚。",
   gInfo:(g,n)=>`ゴールド ${g}　／　候補 ${n} 作品`,useGold:"ゴールドで開ける",noneLeft:"S・C・D賞はすべて持っています",
   toGold:"シルバー10枚 → ゴールド",get lastCandy(){return TC_ICON+" "+TC_JA},thiefPick:"TAKE IT",thiefWait:"あとで",get thiefLost(){return "おしい！"+TC_JA+"はほかの人に…"},artistLink:"作者ページ",
   shareText:(n,line,last)=>`しゅがけ1万人記念「リップサービス」で${n}パック開けた\n${line}${last?"\n"+TC_ICON+TC_JA:""}\n#しゅがけくじ`
@@ -469,7 +469,7 @@ const L=JA?{
   stuck:"…stuck",flip:"Tap to flip",flipAll:"Flip all",got:n=>`${n} card${n>1?"s":""}`,
   share:"SHARE 𝕏",plus1:"+1 🎲",again:n=>`AGAIN`,againS:n=>`🎲 ${n}`,
   owned:"owned",sum:(a,b)=>`${a} / ${b} collected`,
-  goldTitle:"Gold Pack",goldDesc:"1 card from works you don't own yet (S/C).<br>10 silver = 1 gold.",
+  goldTitle:"Gold Pack",goldDesc:"1 card from works you don't own yet (P/S/C/D/B).<br>10 silver = 1 gold.",
   gInfo:(g,n)=>`Gold ${g}  /  ${n} possible`,useGold:"Open with gold",noneLeft:"You own every S/C work",
   toGold:"10 silver → gold",get lastCandy(){return TC_ICON+" "+TC_EN},thiefPick:"TAKE IT",thiefWait:"later",get thiefLost(){return "So close! Someone else got the "+TC_EN+"…"},artistLink:"Artist page",
   shareText:(n,line,last)=>`Opened ${n} packs in Sugar Cage RIP SERVICE\n${line}${last?"\n"+TC_ICON+" "+TC_EN:""}\n#SugarCageKuji`
@@ -498,7 +498,7 @@ const Remote={ok:false,cache:null,fs:null,db:null,ref:null,listeners:[],
       const last=Store.total({left})===0;
       const next=last?{...Store.fresh(s.round+1),feed:[...feed,{t:"TC",at:now}].slice(-16)}:{round:s.round,left,feed};
       tx.set(this.ref,next);this.cache=next;return{res:out,last,round:s.round};});}};
-const Store={key:"dummy_box_v4",
+const Store={key:"dummy_box_v5",
   load(){if(Remote.ok&&Remote.cache)return{round:Remote.cache.round,left:{...Remote.cache.left}};try{const s=JSON.parse(localStorage.getItem(this.key));if(s&&s.left)return s;}catch(e){}return this.fresh(1);},
   fresh(round){const left={};TIERS.forEach(t=>left[t]=PLAN[t].reduce((a,b)=>a+b,0));return{round,left};},
   save(s){try{localStorage.setItem(this.key,JSON.stringify(s));}catch(e){}},

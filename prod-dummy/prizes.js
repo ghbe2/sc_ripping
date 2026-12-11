@@ -3,13 +3,14 @@
    exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
-tierLabel: { A:"O", D:"D", E:"P", F:"S", G:"C" },
+tierLabel: { A:"O", D:"D", E:"P", F:"S", G:"C", H:"B" },
 
 collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
   pinon:    { name:"ピノン", handle:"pinon_ai", kind:"art", avatar:"", bio:"七つの大罪のヴィランズ。しゅがけ大罪編と背中合わせの本棚。", links:{ x:"https://x.com/pinon_ai" } },
   shirogoma:{ name:"しろごましお", handle:"a_sihrogoma_i", kind:"art", avatar:"", bio:"ダンシングモンスターのアクリルスタンド。", links:{ x:"https://x.com/a_sihrogoma_i" } },
   daniel:   { name:"ダニエル", handle:"", kind:"figure", avatar:"", bio:"つつくと、ぷにっ。", links:{} },
+  beni:     { name:"Sugar Cage", handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
   chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
@@ -40,6 +41,11 @@ prizes: [
   { id:"C5", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（ぱふ）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
   { id:"D1", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ミラン）", collab:"daniel", img:"p/D1.webp", comment:"", exp:"exp/puni/" },
   { id:"D2", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ベルペット）", collab:"daniel", img:"p/D2.webp", comment:"", exp:"exp/puni/" },
+  { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/B1.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B2", tier:"H", count:3, type:"art", title:"しゅがけステッカー（マルガリティフェラ）", collab:"beni", img:"p/B2.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B3", tier:"H", count:3, type:"art", title:"しゅがけステッカー（モコクン）", collab:"beni", img:"p/B3.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B4", tier:"H", count:3, type:"art", title:"しゅがけステッカー（mAAn）", collab:"beni", img:"p/B4.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B5", tier:"H", count:3, type:"art", title:"しゅがけステッカー（アルバ）", collab:"beni", img:"p/B5.webp", comment:"", exp:"exp/sticker/" },
 ],
 
 mine: [
