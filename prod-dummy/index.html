@@ -1187,8 +1187,7 @@ if(location.hash==="#reveal"){
   const row=(lab,items,on)=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";r.innerHTML=`<span style="width:72px;opacity:.7">${lab}</span>`;
     items.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="padding:8px 12px;border-radius:999px;border:1px solid #fff5;background:transparent;color:#fff;font:inherit";b.onclick=()=>{[...r.querySelectorAll("button")].forEach(x=>x.style.background="transparent");b.style.background="#8b6fd6";on(i);};r.appendChild(b);if(i===0)b.style.background="#8b6fd6";});return r;};
   const load=async i=>{ac();const [,u,hit]=SND[i];if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.big=cache[u];REVEAL_HIT=hit;};
-  pn.appendChild(row("めくり音",SND.map(x=>x[0]),i=>{cur=i;load(i).catch(()=>{});}));
-  pn.appendChild(row("焦らし",["心音","無音"],i=>{HEART_ON=i===0;}));
+  pn.appendChild(row("めくり音",SND.map(x=>x[0]),i=>{cur=i;HEART_ON=i===0;load(i).catch(()=>{});})); // 候補のときは心音なし
   const go=document.createElement("button");go.textContent="▶ めくる";go.style.cssText="padding:12px;border-radius:12px;border:0;background:#fff;color:#2a2040;font:700 15px sans-serif";
   go.onclick=async()=>{if($("drama").classList.contains("on"))return;await load(cur);const w=WORKS.find(x=>x.tier==="A");drama({tier:"A",work:w},()=>{},false);};
   pn.appendChild(go);document.body.appendChild(pn);
