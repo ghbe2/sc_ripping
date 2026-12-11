@@ -1189,8 +1189,11 @@ if(location.hash==="#reveal"){
     items.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="padding:8px 12px;border-radius:999px;border:1px solid #fff5;background:transparent;color:#fff;font:inherit";b.onclick=()=>{[...r.querySelectorAll("button")].forEach(x=>x.style.background="transparent");b.style.background="#8b6fd6";on(i);};r.appendChild(b);if(i===0)b.style.background="#8b6fd6";});return r;};
   const load=async i=>{ac();const u=SND[i][1];HEART_ON=!u;REVEAL_HIT=0;if(!u){delete BUF.susp;return;}if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.susp=cache[u];}; // 候補はドックンの代わり。返った瞬間のぽっぴろはそのまま
   pn.appendChild(row("焦らしの音",SND.map(x=>x[0]),i=>{cur=i;load(i).catch(()=>{});}));
+  const RV=[["ぽっぴろ（今）","../assets/sfx/reveal.mp3"],["候補A","../assets/sfx/cand/rv1.mp3"]];let rcur=0;
+  const loadRv=async i=>{ac();const u=RV[i][1];if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.big=cache[u];};
+  pn.appendChild(row("返った音",RV.map(x=>x[0]),i=>{rcur=i;loadRv(i).catch(()=>{});}));
   const go=document.createElement("button");go.textContent="▶ めくる";go.style.cssText="padding:12px;border-radius:12px;border:0;background:#fff;color:#2a2040;font:700 15px sans-serif";
-  go.onclick=async()=>{if($("drama").classList.contains("on"))return;await load(cur);const w=WORKS.find(x=>x.tier==="A");drama({tier:"A",work:w},()=>{},false);};
+  go.onclick=async()=>{if($("drama").classList.contains("on"))return;await load(cur);await loadRv(rcur);const w=WORKS.find(x=>x.tier==="A");drama({tier:"A",work:w},()=>{},false);};
   pn.appendChild(go);document.body.appendChild(pn);
 }
 })();
