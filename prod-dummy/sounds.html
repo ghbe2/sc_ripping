@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>くじの音 一覧</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f0fb;color:#2a2040;padding:16px 14px 40px}
+h1{font-size:18px;margin:0 0 4px}p.n{margin:0 0 14px;font-size:13px;opacity:.7}
+h2{font-size:14px;margin:20px 0 6px;opacity:.7}
+.r{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0}
+.r b{display:inline-block;min-width:26px;color:#7a5fd0}
+.r div{flex:1}.r small{display:block;opacity:.6;font-size:12px}
+button{border:0;border-radius:999px;background:#7a5fd0;color:#fff;font:700 14px system-ui;padding:9px 16px}
+</style></head><body>
+<h1>くじで鳴っている音の一覧</h1>
+<p class="n">▶で鳴らせる。「ぽっぴろぴろりん」がどれか探して、番号で教えて。</p>
+<h2>いまくじで鳴っている音</h2>
+<div id="now"></div>
+<h2>渡してもらった候補</h2>
+<div id="cand"></div>
+<script>
+const NOW=[
+ ["pick","パックを選んでタップしたとき"],
+ ["stuck","パックを裂いている途中で引っかかったとき"],
+ ["flip","ふつうのカードをめくったとき"],
+ ["rare","O賞：パックを剥いて光ったとき／景品を選んだとき（新しく差し替えた音）"],
+ ["heart","O賞：カードがゆっくり開いていく間（ドックン）"],
+ ["reveal","O賞：カードが返った瞬間／ピロートーク賞が落ちてきたとき"],
+ ["coin","金・銀のコインをもらったとき"],
+ ["pull","景品を選んで取り出したとき"],
+ ["dice","サイコロを振ったとき"],
+ ["shine","（前のチーン。いまは使っていない）"],
+];
+const CAND=[["cand/rc1","候補1"],["cand/rc2","候補2"]];
+let a,n=0;const mk=(id,list)=>list.forEach(([f,t])=>{n++;const r=document.createElement("div");r.className="r";r.innerHTML=`<b>${id==="cand"?"":n}</b><div>${t}</div><button>▶</button>`;
+ r.querySelector("button").onclick=()=>{if(a)a.pause();a=new Audio(`../assets/sfx/${f}.mp3`);a.play();};document.getElementById(id).appendChild(r);});
+mk("now",NOW);mk("cand",CAND);
+</script></body></html>
