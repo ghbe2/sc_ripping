@@ -860,6 +860,7 @@ function drama(r,done,dup){
   const t0=performance.now();let pulse=0,bi=0,fin=false;
   if(HEART_ON&&!file("heart",1,len))BEATS.slice(0,beats).forEach(b=>osc(60,.18,{gain:.5,to:40,when:b}));
   if(REVEAL_HIT)setTimeout(()=>file("big",.9),Math.max(0,(len-REVEAL_HIT)*1000)); // 膨らむ音は、山が返す瞬間に来るよう先に鳴らす
+  if(BUF.susp&&!HEART_ON)setTimeout(()=>file("susp",.9),Math.max(0,(len-BUF.susp.duration)*1000)); // 焦らしの音：返す瞬間に鳴り終わるよう逆算して鳴らす
   const step=n=>{const e=(n-t0)/1000;
     if(HEART_ON){while(bi<beats&&e>=BEATS[bi]){pulse=bi%2?.035:.06;bi++;if(navigator.vibrate)navigator.vibrate(bi%2?25:40);}pulse*=.9;}
     const k=Math.min(1,e/len), ang=60*k*k; // ゆっくり開く（最大78度）
@@ -1180,14 +1181,14 @@ window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return
 
 // ===== めくる演出だけの試験（URL末尾 #reveal）=====
 if(location.hash==="#reveal"){
-  const SND=[["今の音","../assets/sfx/reveal.mp3",0],["候補1","../assets/sfx/cand/rc1.mp3",1.85],["候補2","../assets/sfx/cand/rc2.mp3",1.75]];
+  const SND=[["ドックン（今）",""],["候補1","../assets/sfx/cand/rc1.mp3"],["候補2","../assets/sfx/cand/rc2.mp3"]];
   const cache={};let cur=0;
   const pn=document.createElement("div");pn.id="rvTest";
   pn.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(20,16,30,.92);color:#fff;padding:12px 12px calc(12px + env(safe-area-inset-bottom));font:13px/1.4 sans-serif;display:flex;flex-direction:column;gap:8px";
   const row=(lab,items,on)=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px;align-items:center;flex-wrap:wrap";r.innerHTML=`<span style="width:72px;opacity:.7">${lab}</span>`;
     items.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="padding:8px 12px;border-radius:999px;border:1px solid #fff5;background:transparent;color:#fff;font:inherit";b.onclick=()=>{[...r.querySelectorAll("button")].forEach(x=>x.style.background="transparent");b.style.background="#8b6fd6";on(i);};r.appendChild(b);if(i===0)b.style.background="#8b6fd6";});return r;};
-  const load=async i=>{ac();const [,u,hit]=SND[i];if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.big=cache[u];REVEAL_HIT=hit;};
-  pn.appendChild(row("めくり音",SND.map(x=>x[0]),i=>{cur=i;HEART_ON=i===0;load(i).catch(()=>{});})); // 候補のときは心音なし
+  const load=async i=>{ac();const u=SND[i][1];HEART_ON=!u;REVEAL_HIT=0;if(!u){delete BUF.susp;return;}if(!cache[u]){const ab=await (await fetch(u)).arrayBuffer();cache[u]=await AC.decodeAudioData(ab);}BUF.susp=cache[u];};
+  pn.appendChild(row("焦らしの音",SND.map(x=>x[0]),i=>{cur=i;load(i).catch(()=>{});}));
   const go=document.createElement("button");go.textContent="▶ めくる";go.style.cssText="padding:12px;border-radius:12px;border:0;background:#fff;color:#2a2040;font:700 15px sans-serif";
   go.onclick=async()=>{if($("drama").classList.contains("on"))return;await load(cur);const w=WORKS.find(x=>x.tier==="A");drama({tier:"A",work:w},()=>{},false);};
   pn.appendChild(go);document.body.appendChild(pn);
