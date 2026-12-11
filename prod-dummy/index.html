@@ -1181,7 +1181,7 @@ window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return
 
 // ===== めくる演出だけの試験（URL末尾 #reveal）=====
 if(location.hash==="#reveal"){
-  const SND=[["ドックン（今）",""],["候補1","../assets/sfx/cand/rc1.mp3"],["候補2","../assets/sfx/cand/rc2.mp3"]];
+  const SND=[["ドックン（今）",""],["候補1","../assets/sfx/cand/rc1s.mp3"],["候補2","../assets/sfx/cand/rc2s.mp3"]];
   const cache={};let cur=0;
   const pn=document.createElement("div");pn.id="rvTest";
   pn.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(20,16,30,.92);color:#fff;padding:12px 12px calc(12px + env(safe-area-inset-bottom));font:13px/1.4 sans-serif;display:flex;flex-direction:column;gap:8px";
