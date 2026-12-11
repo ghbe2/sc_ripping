@@ -405,7 +405,7 @@ const LINKS={collab:"https://x.com/",etsy:"https://www.etsy.com/shop/SugarCage",
 const SITE_URL=location.href.split('#')[0];
 const DEMO=false; // サンプル中：開くたびに集めた景品と金銀をリセット（本番は false）
 const REFILL_MIN=0, // ダミー：待ち時間なしで何度でも引ける
-_RM=10, REFILL_MS=REFILL_MIN*60*1000, MAX_PICK=10, STUCK_RATE=0.2, SHOW_MAX=20;
+_RM=3, REFILL_MS=REFILL_MIN*60*1000, MAX_PICK=10, STUCK_RATE=0.2, SHOW_MAX=20;
 const RATE_GOLD=0.02, RATE_SILVER=0.05, SILVER_PER_GOLD=10, GOLD_TIERS="CDEFGH";
 // 効果音ファイル（差し替え用）。パスを入れると合成音の代わりに鳴る
 const SOUND_FILES={pick:"../assets/sfx/pick.mp3",slide:"",flip:"../assets/sfx/flip.mp3",aura:"../assets/sfx/shine.mp3",coin:"../assets/sfx/coin.mp3",big:"../assets/sfx/reveal.mp3",dice:"../assets/sfx/dice.mp3",land:"",stuck:"../assets/sfx/stuck.mp3",heart:"../assets/sfx/heart.mp3",pull:"../assets/sfx/pull.mp3"};
