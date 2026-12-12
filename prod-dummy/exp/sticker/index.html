@@ -112,7 +112,7 @@ const ISLOT=[[.12,.78,52,8],[.84,.36,54,-10],[.93,.62,40,12]]; // 小物の位�
 const PAGES=[],ST={};let idx=0;
 OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
   const items=[{uid:id,src:`s/cl_${id}.webp`,main:true,fx:.43,fy:.52,rr:-2},
-    {uid:id+"N",src:`s/n_${id}.webp`,fx:.76,fy:.82,dw:76,rr:-4},
+    (id==="B2"?{uid:id+"N",src:"s/nm_B2.webp",fx:.70,fy:.84,dw:124,rr:-3}:{uid:id+"N",src:`s/n_${id}.webp`,fx:.76,fy:.82,dw:76,rr:-4}),
     {uid:id+"O",src:`s/o_${id}.webp`,fx:.14,fy:.23,dw:70,rr:-8}]
     .concat((ICONS[id]||[]).map((k,i)=>({uid:id+"_"+k,src:`s/i_${id}_${k}.webp`,fx:ISLOT[i][0],fy:ISLOT[i][1],dw:ISLOT[i][2],rr:ISLOT[i][3]})));
   items.forEach((it,k)=>{const gh=document.createElement("div");gh.className="ghost";gh.style.webkitMaskImage=gh.style.maskImage=`url(${it.src})`;pg.appendChild(gh);
