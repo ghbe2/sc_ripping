@@ -73,13 +73,13 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 <div id="sheet"><div id="tab"><b></b></div><div class="clip"><div class="track" id="track"></div></div></div>
 <div id="hand"></div>
 <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">しゅがけステッカー</span><span class="t2">ぺりっと剥がして貼る</span></h1><span class="cnt" id="cnt"></span></div>
-<div class="feat"><span class="ft">by</span><span class="fn">Sugar Cage</span><a class="av" id="shopE" href="https://www.etsy.com/shop/SugarCage" target="_blank" rel="noopener" aria-label="Sugar Cage on Etsy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a><a class="av" id="shopS" href="#" target="_blank" rel="noopener" aria-label="Sugar Cage on SUZURI" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
+<div class="feat"><span class="ft">by</span><span class="fn">Sugar Cage</span><a class="av" id="shopS" href="https://suzuri.jp/be2" target="_blank" rel="noopener" aria-label="Sugar Cage on SUZURI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
 <div class="hint" id="hint">台紙から剥がして、好きな場所へ</div>
 </div>
 <script>
 (()=>{
 const ALL=[["B1","バーニ"],["B2","マルガリティフェラ"],["B3","モコクン"],["B4","mAAn"],["B5","アルバ"]];
-const SUZURI_URL=""; // SUZURIのショップURL（決まったら入れる）
+const SUZURI_URL="https://suzuri.jp/be2"; // ステッカーはSUZURIで販売
 if(SUZURI_URL){const a=document.getElementById("shopS");a.href=SUZURI_URL;a.style.display="";}
 let coll={};try{coll=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll)||{}}catch(e){}
 const showAll=/[?&]all\b/.test(location.search)||!ALL.some(([id])=>coll[id]);
