@@ -111,7 +111,7 @@ const ICONS={B1:["carrot","bunny","icecream"],B2:["envelope","letter"],B3:["phon
 const ISLOT=[[.10,.80,40,8],[.93,.62,36,-10],[.64,.17,36,12]]; // 小物の位置（割合）・幅・角度 // ページ内の位置（割合）と幅
 const PAGES=[],ST={};let idx=0;
 OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
-  const items=[{uid:id,src:`s/c_${id}.webp`,main:true,fx:.40,fy:.52,rr:-2},
+  const items=[{uid:id,src:`s/cl_${id}.webp`,main:true,fx:.40,fy:.52,rr:-2},
     {uid:id+"P",src:`s/p_${id}.webp`,fx:.81,fy:.36,dw:54,rr:-6},
     {uid:id+"N",src:`s/n_${id}.webp`,fx:.76,fy:.80,dw:64,rr:-3},
     {uid:id+"O",src:`s/o_${id}.webp`,fx:.13,fy:.24,dw:58,rr:-8}]
