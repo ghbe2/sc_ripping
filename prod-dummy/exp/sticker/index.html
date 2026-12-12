@@ -79,7 +79,7 @@ let coll={};try{coll=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll
 const showAll=/[?&]all\b/.test(location.search)||!ALL.some(([id])=>coll[id]);
 const OWN=ALL.filter(([id])=>showAll||coll[id]);
 document.getElementById("cnt").textContent=`${OWN.length} / ${ALL.length}`;
-const KEY="stickerBoard2";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY="stickerBoard3";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(BOARD))}catch(e){}};
 const $=id=>document.getElementById(id),surf=$("surf"),sheet=$("sheet"),hand=$("hand"),app=$("app"),track=$("track");
 const AW=()=>app.clientWidth,AH=()=>app.clientHeight,AR=()=>app.getBoundingClientRect();
@@ -107,13 +107,19 @@ function setFold(st,C,n,d){const w=st.w,h=st.h;
 
 // ---- シート（キャラごとに1枚。キャラ＋小さいぷくぷくシール4つ）----
 const MAINW=()=>Math.min(AW()*.36,140);
-const DECO=[[.13,.19,50],[.11,.51,44],[.15,.82,52],[.87,.17,52],[.89,.50,44],[.86,.82,50]]; // ページ内の位置（割合）と幅
+const ICONS={B1:["carrot","bunny","icecream"],B2:["envelope","letter"],B3:["phone","collar","bone"],B4:["lime","bat","soda"],B5:["katana","dice"]};
+const ISLOT=[[.09,.80,40,8],[.93,.84,38,-10],[.57,.19,36,12]]; // 小物の位置（割合）・幅・角度 // ページ内の位置（割合）と幅
 const PAGES=[],ST={};let idx=0;
-OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(sh_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
-  const items=[{uid:id,src:`${id}.webp`,main:true,fx:.50,fy:.52}].concat(DECO.map((d,k)=>({uid:`${id}d${k+1}`,src:`d/${id}_d${k+1}.webp`,fx:d[0],fy:d[1],dw:d[2]})));
+OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
+  const items=[{uid:id,src:`s/c_${id}.webp`,main:true,fx:.36,fy:.55,rr:-2},
+    {uid:id+"L",src:"s/logo.webp",fx:.73,fy:.27,dw:84,rr:6},
+    {uid:id+"P",src:`s/p_${id}.webp`,fx:.80,fy:.62,dw:52,rr:-6},
+    {uid:id+"N",src:`s/n_${id}.webp`,fx:.63,fy:.86,dw:64,rr:-3},
+    {uid:id+"O",src:`s/o_${id}.webp`,fx:.13,fy:.24,dw:58,rr:-8}]
+    .concat((ICONS[id]||[]).map((k,i)=>({uid:id+"_"+k,src:`s/i_${id}_${k}.webp`,fx:ISLOT[i][0],fy:ISLOT[i][1],dw:ISLOT[i][2],rr:ISLOT[i][3]})));
   items.forEach((it,k)=>{const gh=document.createElement("div");gh.className="ghost";gh.style.webkitMaskImage=gh.style.maskImage=`url(${it.src})`;pg.appendChild(gh);
     const el=document.createElement("div");el.className="stk";el.innerHTML=`<img class="fr" src="${it.src}" alt=""><img class="bk" src="${it.src}" alt="">`;
-    const st=ST[it.uid]={...it,pi,pg,gh,el,fr:el.querySelector(".fr"),bk:el.querySelector(".bk"),w:0,h:0,x:0,y:0,r:0,s:1,ar:1,home:{r:it.main?-3:((k*37)%13)-6}};
+    const st=ST[it.uid]={...it,pi,pg,gh,el,fr:el.querySelector(".fr"),bk:el.querySelector(".bk"),w:0,h:0,x:0,y:0,r:0,s:1,ar:1,home:{r:it.rr||0}};
     st.fr.onload=()=>{st.ar=st.fr.naturalHeight/st.fr.naturalWidth;size(st);layout();};
     el.addEventListener("pointerdown",e=>{e.stopPropagation();down(e,st);});});
   PAGES.push(pg);pg.addEventListener("click",()=>{if(!moved&&PAGES.indexOf(pg)!==idx)go(PAGES.indexOf(pg));});});
