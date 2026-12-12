@@ -80,7 +80,7 @@ let coll={};try{coll=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll
 const showAll=/[?&]all\b/.test(location.search)||!ALL.some(([id])=>coll[id]);
 const OWN=ALL.filter(([id])=>showAll||coll[id]);
 document.getElementById("cnt").textContent=`${OWN.length} / ${ALL.length}`;
-const KEY="stickerBoard7";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY="stickerBoard8";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(BOARD))}catch(e){}};
 const $=id=>document.getElementById(id),surf=$("surf"),sheet=$("sheet"),hand=$("hand"),app=$("app"),track=$("track");
 const AW=()=>app.clientWidth,AH=()=>app.clientHeight,AR=()=>app.getBoundingClientRect();
@@ -108,15 +108,15 @@ function setFold(st,C,n,d){const w=st.w,h=st.h;
 
 // ---- シート（キャラごとに1枚。キャラ＋小さいぷくぷくシール4つ）----
 const MAINW=()=>171.6*(PW||304)/304;
-const ICONS={B1:["carrot","lipstick","polish"],B2:["envelope","scalpel","stetho"],B3:["phone","collar","bone"],B4:["lime","bat","hairtie"],B5:["dosu","dice","hanafuda"]};
-const LAYOUT={"B1": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8291, 0.82, 76], "i0": [0.1101, 0.7657, 48.4], "i1": [0.84, 0.36, 54], "i2": [0.6932, 0.5486, 40]}, "B2": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.7987, 0.5543, 115.3], "i0": [0.12, 0.68, 52], "i1": [0.84, 0.3457, 54], "i2": [0.9103, 0.7629, 40]}, "B3": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8291, 0.8629, 76], "i0": [0.1003, 0.78, 44.7], "i1": [0.84, 0.36, 54], "i2": [0.9103, 0.62, 40]}, "B4": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8192, 0.7486, 76], "i0": [0.1101, 0.5514, 52], "i1": [0.84, 0.36, 54], "i2": [0.9103, 0.5629, 40]}, "B5": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.7896, 0.8343, 76], "i0": [0.1101, 0.78, 52], "i1": [0.84, 0.36, 54], "i2": [0.7524, 0.6057, 34.4]}}; // シートごとの配置（重ならないように計算済み。幅は基準304pxのシートでのpx） // ページ内の位置（割合）と幅
+const ICONS={B1:["carrot","lipstick","bheart"],B2:["envelope","scalpel","teacup"],B3:["phone","collar","bone"],B4:["lime","bat","headphones"],B5:["dosu","dice","hanafuda"]};
+const LAYOUT={"B1": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8291, 0.82, 76], "i0": [0.1101, 0.48, 52], "i1": [0.84, 0.36, 34], "i2": [0.8017, 0.6057, 46]}, "B2": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.7987, 0.5543, 115.3], "i0": [0.12, 0.68, 52], "i1": [0.84, 0.3457, 54], "i2": [0.8807, 0.7629, 56]}, "B3": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8291, 0.8629, 76], "i0": [0.1003, 0.78, 44.7], "i1": [0.84, 0.36, 54], "i2": [0.9103, 0.62, 40]}, "B4": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.8192, 0.7486, 76], "i0": [0.1101, 0.5514, 52], "i1": [0.84, 0.36, 54], "i2": [0.7129, 0.52, 56]}, "B5": {"main": [0.43, 0.52, 171.6], "O": [0.14, 0.23, 70], "N": [0.7896, 0.8343, 76], "i0": [0.1101, 0.78, 52], "i1": [0.84, 0.36, 54], "i2": [0.7524, 0.6057, 34.4]}}; // シートごとの配置（重ならないように計算済み。幅は基準304pxのシートでのpx） // ページ内の位置（割合）と幅
 const PAGES=[],ST={};let idx=0;
-OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh2_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
+OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh3_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
   const LY=LAYOUT[id],rot={main:-2,O:-8,N:id==="B2"?-3:-4},IR=[8,-10,12];
   const items=[{uid:id,src:`s/cl_${id}.webp`,main:true,fx:LY.main[0],fy:LY.main[1],rr:rot.main},
     {uid:id+"O",src:`s/ob_${id}.webp`,fx:LY.O[0],fy:LY.O[1],dw:LY.O[2],rr:rot.O},
     {uid:id+"N",src:id==="B2"?"s/nm_B2.webp":`s/n_${id}.webp`,fx:LY.N[0],fy:LY.N[1],dw:LY.N[2],rr:rot.N}]
-    .concat((ICONS[id]||[]).map((k,i)=>({uid:id+"_"+k,src:`s/i2_${id}_${k}.webp`,fx:LY["i"+i][0],fy:LY["i"+i][1],dw:LY["i"+i][2],rr:IR[i]})));
+    .concat((ICONS[id]||[]).map((k,i)=>({uid:id+"_"+k,src:`s/i3_${id}_${k}.webp`,fx:LY["i"+i][0],fy:LY["i"+i][1],dw:LY["i"+i][2],rr:IR[i]})));
   items.forEach((it,k)=>{const gh=document.createElement("div");gh.className="ghost";gh.style.webkitMaskImage=gh.style.maskImage=`url(${it.src})`;pg.appendChild(gh);
     const el=document.createElement("div");el.className="stk";el.innerHTML=`<img class="fr" src="${it.src}" alt=""><img class="bk" src="${it.src}" alt="">`;
     const st=ST[it.uid]={...it,pi,pg,gh,el,fr:el.querySelector(".fr"),bk:el.querySelector(".bk"),w:0,h:0,x:0,y:0,r:0,s:1,ar:1,home:{r:it.rr||0}};
