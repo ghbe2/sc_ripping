@@ -75,7 +75,7 @@ const MASK={"penguin": "data:image/webp;base64,UklGRsIQAABXRUJQVlA4WAoAAAAQAAAA4
 // rows back -> front, each a genre pair
 const NAME={leopard:'ユキヒョウ',yuunarina:'ユゥナリナ',fennec:'フェネック',bani:'バーニ',penguin:'イワトビペンギン',maan:'mAAn'};
 const ROWS=[["leopard","yuunarina"],["fennec","bani"],["penguin","maan"]];
-const owned=(()=>{const c=(function(){try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})(),o=new Set();[["S1","leopard"],["S2","yuunarina"],["S3","fennec"],["S4","bani"],["S5","penguin"],["S6","maan"]].forEach(([k,v])=>{if(c[k])o.add(v)});return o})();
+const owned=(()=>{const c=(function(){const q=new URLSearchParams(location.search).get('own');if(q){const o={};q.split(',').forEach(k=>o[k.trim()]=1);return o}try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})(),o=new Set();[["S1","leopard"],["S2","yuunarina"],["S3","fennec"],["S4","bani"],["S5","penguin"],["S6","maan"]].forEach(([k,v])=>{if(c[k])o.add(v)});return o})();
 let order=ROWS.flat();
 try{const o=JSON.parse(localStorage.getItem('dancerOrder3'));if(o&&o.length==6)order=o}catch(e){}
 const save=()=>{try{localStorage.setItem('dancerOrder3',JSON.stringify(order))}catch(e){}};
