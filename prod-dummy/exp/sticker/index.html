@@ -79,7 +79,7 @@ let coll={};try{coll=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll
 const showAll=/[?&]all\b/.test(location.search)||!ALL.some(([id])=>coll[id]);
 const OWN=ALL.filter(([id])=>showAll||coll[id]);
 document.getElementById("cnt").textContent=`${OWN.length} / ${ALL.length}`;
-const KEY="stickerBoard4";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY="stickerBoard5";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(BOARD))}catch(e){}};
 const $=id=>document.getElementById(id),surf=$("surf"),sheet=$("sheet"),hand=$("hand"),app=$("app"),track=$("track");
 const AW=()=>app.clientWidth,AH=()=>app.clientHeight,AR=()=>app.getBoundingClientRect();
@@ -106,15 +106,14 @@ function setFold(st,C,n,d){const w=st.w,h=st.h;
   st.bk.style.transform=`matrix(${1-2*n.x*n.x},${-2*n.x*n.y},${-2*n.x*n.y},${1-2*n.y*n.y},${2*pn*n.x},${2*pn*n.y})`;st.bk.style.visibility="visible";}
 
 // ---- シート（キャラごとに1枚。キャラ＋小さいぷくぷくシール4つ）----
-const MAINW=()=>Math.min(AW()*.36,140);
+const MAINW=()=>Math.min(AW()*.44,172);
 const ICONS={B1:["carrot","bunny","icecream"],B2:["envelope","letter"],B3:["phone","collar","bone"],B4:["lime","bat","soda"],B5:["katana","dice"]};
-const ISLOT=[[.10,.80,40,8],[.93,.62,36,-10],[.64,.17,36,12]]; // 小物の位置（割合）・幅・角度 // ページ内の位置（割合）と幅
+const ISLOT=[[.12,.78,52,8],[.84,.36,54,-10],[.93,.62,40,12]]; // 小物の位置（割合）・幅・角度 // ページ内の位置（割合）と幅
 const PAGES=[],ST={};let idx=0;
 OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
-  const items=[{uid:id,src:`s/cl_${id}.webp`,main:true,fx:.40,fy:.52,rr:-2},
-    {uid:id+"P",src:`s/p_${id}.webp`,fx:.81,fy:.36,dw:54,rr:-6},
-    {uid:id+"N",src:`s/n_${id}.webp`,fx:.76,fy:.80,dw:64,rr:-3},
-    {uid:id+"O",src:`s/o_${id}.webp`,fx:.13,fy:.24,dw:58,rr:-8}]
+  const items=[{uid:id,src:`s/cl_${id}.webp`,main:true,fx:.43,fy:.52,rr:-2},
+    {uid:id+"N",src:`s/n_${id}.webp`,fx:.76,fy:.82,dw:76,rr:-4},
+    {uid:id+"O",src:`s/o_${id}.webp`,fx:.14,fy:.23,dw:70,rr:-8}]
     .concat((ICONS[id]||[]).map((k,i)=>({uid:id+"_"+k,src:`s/i_${id}_${k}.webp`,fx:ISLOT[i][0],fy:ISLOT[i][1],dw:ISLOT[i][2],rr:ISLOT[i][3]})));
   items.forEach((it,k)=>{const gh=document.createElement("div");gh.className="ghost";gh.style.webkitMaskImage=gh.style.maskImage=`url(${it.src})`;pg.appendChild(gh);
     const el=document.createElement("div");el.className="stk";el.innerHTML=`<img class="fr" src="${it.src}" alt=""><img class="bk" src="${it.src}" alt="">`;
@@ -133,7 +132,7 @@ function layout(){if(!Object.values(ST).every(s=>s.w))return;
     place(st);});}
 // 左右のシートが少し見えるカルーセル
 let PW=0,GAP=12,OFF=0;let moved=false;
-function geo(){const W=sheet.clientWidth;PW=Math.round(Math.min(W*.8,320));OFF=(W-PW)/2;PAGES.forEach((pg,i)=>{pg.style.left=(OFF+i*(PW+GAP))+"px";pg.style.width=PW+"px";});}
+function geo(){const W=sheet.clientWidth;PW=Math.round(Math.min(W*.78,320));OFF=(W-PW)/2;PAGES.forEach((pg,i)=>{pg.style.left=(OFF+i*(PW+GAP))+"px";pg.style.width=PW+"px";});}
 function go(i){idx=Math.max(0,Math.min(PAGES.length-1,i));track.style.transform=`translateX(${-idx*(PW+GAP)}px)`;PAGES.forEach((p,k)=>p.style.opacity=k===idx?1:.55);}
 geo();go(0);
 // シートをしまう／出す
@@ -142,7 +141,7 @@ addEventListener("resize",()=>{geo();go(idx);Object.values(ST).forEach(st=>{if(s
 
 // ---- シートを左右にスライド ----
 let sw=null;
-sheet.addEventListener("pointerdown",e=>{if(drag||e.target.closest(".lab")||e.target.closest("#tab"))return;moved=false;sw={x0:e.clientX,y0:e.clientY,t0:performance.now(),dx:0,pid:e.pointerId};track.classList.add("drag");});
+sheet.addEventListener("pointerdown",e=>{if(drag||e.target.closest("a")||e.target.closest("#tab"))return;moved=false;sw={x0:e.clientX,y0:e.clientY,t0:performance.now(),dx:0,pid:e.pointerId};track.classList.add("drag");});
 addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.pid)return;sw.dx=e.clientX-sw.x0;if(Math.abs(sw.dx)>6)moved=true;if(e.clientY-sw.y0>60&&Math.abs(sw.dx)<30){sheet.classList.add("closed");sw=null;track.classList.remove("drag");go(idx);return;}let dx=sw.dx;if((idx===0&&dx>0)||(idx===PAGES.length-1&&dx<0))dx*=.3;track.style.transform=`translateX(${-idx*(PW+GAP)+dx}px)`;});
 function swEnd(e){if(!sw||e.pointerId!==sw.pid)return;const W=sheet.clientWidth,v=sw.dx/Math.max(1,performance.now()-sw.t0);track.classList.remove("drag");
   let n=idx;if(sw.dx<-PW*.18||v<-.5)n++;else if(sw.dx>PW*.18||v>.5)n--;sw=null;go(n);}
