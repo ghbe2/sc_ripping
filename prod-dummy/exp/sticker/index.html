@@ -18,6 +18,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #surf::after{content:"";position:absolute;inset:10px;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1px 14px rgba(80,60,110,.10);pointer-events:none}
 /* ステッカー */
 .stk{position:absolute;left:0;top:0;transform-origin:0 0;filter:drop-shadow(0 1px 1.2px rgba(60,40,90,.35)) drop-shadow(0 3px 6px rgba(60,40,90,.12));will-change:transform}
+.stk{pointer-events:none}
 .stk img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 .stk .bk{transform-origin:0 0;filter:brightness(0) invert(.96) drop-shadow(0 2px 3px rgba(40,25,60,.35));visibility:hidden}
 .pg .stk{filter:none}
@@ -30,9 +31,10 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #sheet::before{content:"";position:absolute;inset:8px 8px 30px;border-radius:12px;background:
   repeating-linear-gradient(0deg,rgba(150,130,190,.10) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(150,130,190,.10) 0 1px,transparent 1px 14px),#f7f3fd;
   box-shadow:inset 0 1px 3px rgba(90,70,130,.18)}
-#sheet .lab{position:absolute;left:16px;right:12px;bottom:8px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#8a7aa8;letter-spacing:.08em}
+#sheet .lab{position:absolute;left:14px;right:14px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:#6a5a8a}
 #sheet .lab span{flex:1}
-#sheet .lab a{color:#5b3fa8;text-decoration:none;background:#fff;border-radius:999px;padding:3px 10px;box-shadow:0 0 0 1px rgba(91,63,168,.25);letter-spacing:.04em}
+#sheet .lab a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;background:#5b3fa8;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;box-shadow:0 4px 10px rgba(91,63,168,.3)}
+#sheet .lab a i{font-style:normal;font-size:11px;opacity:.85}
 #sheet .empty{position:absolute;inset:8px 8px 30px;display:grid;place-items:center;color:#a89bc0;font-size:13px;font-weight:700}
 #hand{position:absolute;inset:0;z-index:50;pointer-events:none}
 /* 共通ヘッダー */
@@ -48,24 +50,25 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .hint{position:absolute;left:50%;bottom:calc(280px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;color:#5b4a80;font-size:12px;font-weight:800;letter-spacing:.06em;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
 .hint.on{opacity:.8}
 
-#sheet{overflow:hidden}
+#sheet{overflow:visible}
+.track{overflow:visible}
+#sheet .clip{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:22px 22px 0 0}
 #sheet::before{display:none}
-.track{position:absolute;left:0;top:26px;bottom:30px;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.track{position:absolute;left:0;top:18px;bottom:44px;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .track.drag{transition:none}
 .pg{position:absolute;top:0;bottom:0}
 .pg .bp{position:absolute;inset:6px 0 0;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(60,40,90,.25)}
 .pg .bp::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(120deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .pg .pn{display:none}
 .ghost{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none;background:#f1e3c4;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-#sheet.closed{transform:translateY(calc(100% - 30px - env(safe-area-inset-bottom)))}
-#tab{position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;justify-content:center;gap:8px;color:#8a7aa8;font-size:11px;font-weight:900;letter-spacing:.1em;cursor:pointer}
-#tab b{width:38px;height:5px;border-radius:3px;background:#c9bde0}
-#sheet.closed #tab::after{content:"▲ シートを出す";position:absolute;right:16px;font-size:10px}
-#sheet:not(.closed) #tab::after{content:"▼ しまう";position:absolute;right:16px;font-size:10px}
+#sheet.closed{transform:translateY(calc(100% - 4px))}
+#tab{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:76px;height:30px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#f1ecf8,#ebe4f4);box-shadow:0 -4px 10px rgba(60,40,90,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#tab b{width:30px;height:5px;border-radius:3px;background:#b8a9d4;box-shadow:0 7px 0 #d3c8e6}
+
 </style></head><body>
 <div id="app">
 <div id="surf"></div>
-<div id="sheet"><div id="tab"><b></b></div><div class="track" id="track"></div><div class="lab"><span>STICKER SHEET</span><a id="shopE" href="https://www.etsy.com/shop/SugarCage" target="_blank" rel="noopener">Etsy</a><a id="shopS" href="#" target="_blank" rel="noopener" style="display:none">SUZURI</a></div></div>
+<div id="sheet"><div id="tab"><b></b></div><div class="clip"><div class="track" id="track"></div></div><div class="lab"><span>このステッカーはグッズでも買えるよ</span><a id="shopE" href="https://www.etsy.com/shop/SugarCage" target="_blank" rel="noopener">Etsyで見る <i>↗</i></a><a id="shopS" href="#" target="_blank" rel="noopener" style="display:none">SUZURIで見る <i>↗</i></a></div></div>
 <div id="hand"></div>
 <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">しゅがけステッカー</span><span class="t2">ぺりっと剥がして貼る</span></h1><span class="cnt" id="cnt"></span></div>
 <div class="feat"><span class="ft">by</span><span class="fn">Sugar Cage</span></div>
@@ -80,7 +83,7 @@ let coll={};try{coll=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll
 const showAll=/[?&]all\b/.test(location.search)||!ALL.some(([id])=>coll[id]);
 const OWN=ALL.filter(([id])=>showAll||coll[id]);
 document.getElementById("cnt").textContent=`${OWN.length} / ${ALL.length}`;
-const KEY="stickerBoard11";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY="stickerBoard12";let BOARD={};try{BOARD=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(BOARD))}catch(e){}};
 const $=id=>document.getElementById(id),surf=$("surf"),sheet=$("sheet"),hand=$("hand"),app=$("app"),track=$("track");
 const AW=()=>app.clientWidth,AH=()=>app.clientHeight,AR=()=>app.getBoundingClientRect();
@@ -109,7 +112,7 @@ function setFold(st,C,n,d){const w=st.w,h=st.h;
 // ---- シート（キャラごとに1枚。キャラ＋小さいぷくぷくシール4つ）----
 const MAINW=()=>150*(PW||304)/304;
 const ICONS={B1:["carrot","lipstick","bheart"],B2:["envelope","scalpel","teacup"],B3:["phone","collar","bone"],B4:["lime","bat","headphones"],B5:["dosu","dice","hanafuda"]};
-const LAYOUT={"B1": {"main": [0.4276, 0.519, 150.0], "O": [0.1809, 0.2429, 60, -8], "N": [0.8026, 0.8095, 64, -4], "i0": [0.7961, 0.25, 44, 8], "i1": [0.1349, 0.6929, 30, -10], "i2": [0.6875, 0.5524, 38, 12]}, "B2": {"main": [0.4276, 0.5167, 150.0], "O": [0.2072, 0.281, 60, -8], "N": [0.7533, 0.5357, 104, -4], "i0": [0.7533, 0.2071, 48, 8], "i1": [0.1579, 0.5952, 46, -10], "i2": [0.8355, 0.7786, 48, 12]}, "B3": {"main": [0.4276, 0.519, 150.0], "O": [0.2138, 0.3095, 60, -8], "N": [0.8059, 0.8262, 64, -4], "i0": [0.7961, 0.2548, 36, 8], "i1": [0.8388, 0.5762, 48, -10], "i2": [0.1579, 0.5714, 44, 12]}, "B4": {"main": [0.4276, 0.5167, 150.0], "O": [0.2533, 0.2238, 60, -8], "N": [0.8191, 0.819, 64, -4], "i0": [0.7697, 0.219, 42, 8], "i1": [0.727, 0.5357, 50, -10], "i2": [0.1645, 0.481, 48, 12]}, "B5": {"main": [0.4276, 0.519, 150.0], "O": [0.1809, 0.2238, 60, -8], "N": [0.7697, 0.8119, 64, -4], "i0": [0.7895, 0.2333, 50, 8], "i1": [0.1546, 0.6786, 42, -10], "i2": [0.727, 0.5238, 32, 12]}}; // シートごとの配置（重ならないように計算済み。幅は基準304pxのシートでのpx） // ページ内の位置（割合）と幅
+const LAYOUT={"B1": {"main": [0.4276, 0.519, 150.0], "O": [0.2056, 0.25, 73.2, -8], "N": [0.7928, 0.7905, 78.1, -4], "i0": [0.8158, 0.2833, 53.7, 8], "i1": [0.1497, 0.6976, 36.6, -10], "i2": [0.6711, 0.5571, 46.4, 12]}, "B2": {"main": [0.4276, 0.5167, 150.0], "O": [0.2072, 0.281, 60, -8], "N": [0.7533, 0.5357, 104, -4], "i0": [0.7533, 0.2071, 48, 8], "i1": [0.1579, 0.5952, 46, -10], "i2": [0.8355, 0.7786, 48, 12]}, "B3": {"main": [0.4276, 0.519, 150.0], "O": [0.2138, 0.3095, 60, -8], "N": [0.8059, 0.8262, 64, -4], "i0": [0.7961, 0.2548, 36, 8], "i1": [0.8388, 0.5762, 48, -10], "i2": [0.1579, 0.5714, 44, 12]}, "B4": {"main": [0.4276, 0.5167, 150.0], "O": [0.2533, 0.2238, 60, -8], "N": [0.8191, 0.819, 64, -4], "i0": [0.7697, 0.219, 42, 8], "i1": [0.727, 0.5357, 50, -10], "i2": [0.1645, 0.481, 48, 12]}, "B5": {"main": [0.4276, 0.519, 150.0], "O": [0.1809, 0.2238, 60, -8], "N": [0.7697, 0.8119, 64, -4], "i0": [0.7895, 0.2333, 50, 8], "i1": [0.1546, 0.6786, 42, -10], "i2": [0.727, 0.5238, 32, 12]}}; // シートごとの配置（重ならないように計算済み。幅は基準304pxのシートでのpx） // ページ内の位置（割合）と幅
 const PAGES=[],ST={};let idx=0;
 OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className="pg";pg.innerHTML=`<div class="bp" style="background-image:url(s/sh4_${id}.webp)"></div><div class="pn">${name}</div>`;track.appendChild(pg);
   const LY=LAYOUT[id];
@@ -120,8 +123,9 @@ OWN.forEach(([id,name],pi)=>{const pg=document.createElement("div");pg.className
   items.forEach((it,k)=>{const gh=document.createElement("div");gh.className="ghost";gh.style.webkitMaskImage=gh.style.maskImage=`url(${it.src})`;pg.appendChild(gh);
     const el=document.createElement("div");el.className="stk";el.innerHTML=`<img class="fr" src="${it.src}" alt=""><img class="bk" src="${it.src}" alt="">`;
     const st=ST[it.uid]={...it,pi,pg,gh,el,fr:el.querySelector(".fr"),bk:el.querySelector(".bk"),w:0,h:0,x:0,y:0,r:0,s:1,ar:1,home:{r:it.rr||0}};
-    st.fr.onload=()=>{st.ar=st.fr.naturalHeight/st.fr.naturalWidth;size(st);layout();};
-    el.addEventListener("pointerdown",e=>{e.stopPropagation();down(e,st);});});
+    st.fr.onload=()=>{st.ar=st.fr.naturalHeight/st.fr.naturalWidth;
+      try{const cw=64,ch=Math.max(1,Math.round(64*st.ar)),cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const x=cv.getContext("2d");x.drawImage(st.fr,0,0,cw,ch);const d=x.getImageData(0,0,cw,ch).data;st.am={w:cw,h:ch,a:new Uint8Array(cw*ch).map((_,i)=>d[i*4+3])};}catch(e){}
+      size(st);layout();};});
   PAGES.push(pg);pg.addEventListener("click",()=>{if(!moved&&PAGES.indexOf(pg)!==idx)go(PAGES.indexOf(pg));});});
 function size(st){st.w=st.main?MAINW():st.dw*(PW||304)/304;st.h=st.w*st.ar;st.el.style.width=st.w+"px";st.el.style.height=st.h+"px";st.gh.style.width=st.w+"px";st.gh.style.height=st.h+"px";}
 function place(st){st.el.style.transform=`translate(${st.x}px,${st.y}px) rotate(${st.r}deg) scale(${st.s}) translate(${-st.w/2}px,${-st.h/2}px)`;}
@@ -143,6 +147,13 @@ addEventListener("resize",()=>{geo();go(idx);Object.values(ST).forEach(st=>{if(s
 
 // ---- シートを左右にスライド ----
 let sw=null;
+// 形で当たり判定（四角い箱ではなく、シールの形の中を触ったときだけ）
+function hit(st,cx,cy){if(!st.w||st.on==="hand")return false;const L=toLocal(st,cx,cy);if(L.x<0||L.y<0||L.x>=st.w||L.y>=st.h)return false;
+  if(!st.am)return true;const ax=Math.floor(L.x/st.w*st.am.w),ay=Math.floor(L.y/st.h*st.am.h);return st.am.a[ay*st.am.w+ax]>60;}
+function pick(cx,cy){const sr=sheet.getBoundingClientRect(),inSheet=!sheet.classList.contains("closed")&&cy>=sr.top;
+  const list=[...(inSheet?sheet.querySelectorAll(".stk"):surf.querySelectorAll(".stk"))].reverse();
+  for(const el of list){const st=Object.values(ST).find(s=>s.el===el);if(st&&hit(st,cx,cy))return st;}return null;}
+app.addEventListener("pointerdown",e=>{if(drag||e.target.closest("a")||e.target.closest("#tab")||e.target.closest(".top"))return;const st=pick(e.clientX,e.clientY);if(st){e.stopPropagation();down(e,st);}},true);
 sheet.addEventListener("pointerdown",e=>{if(drag||e.target.closest("a")||e.target.closest("#tab"))return;moved=false;sw={x0:e.clientX,y0:e.clientY,t0:performance.now(),dx:0,pid:e.pointerId};track.classList.add("drag");});
 addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.pid)return;sw.dx=e.clientX-sw.x0;if(Math.abs(sw.dx)>6)moved=true;if(e.clientY-sw.y0>60&&Math.abs(sw.dx)<30){sheet.classList.add("closed");sw=null;track.classList.remove("drag");go(idx);return;}let dx=sw.dx;if((idx===0&&dx>0)||(idx===PAGES.length-1&&dx<0))dx*=.3;track.style.transform=`translateX(${-idx*(PW+GAP)+dx}px)`;});
 function swEnd(e){if(!sw||e.pointerId!==sw.pid)return;const W=sheet.clientWidth,v=sw.dx/Math.max(1,performance.now()-sw.t0);track.classList.remove("drag");
@@ -166,7 +177,7 @@ addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pid)return;const
     const mn=Math.min(st.w,st.h),d=Math.min(len*.6,mn*.95); // 引っぱった距離の6割だけめくれる（手応え）
     if(d>g.peel+3&&performance.now()-g.lastCr>28){crack(.05+Math.min(.12,(d-g.peel)*.01));g.lastCr=performance.now();}
     g.peel=d;setFold(st,g.C,n,d);
-    if(d>Math.max(mn*.8,st.main?80:28)){ // 8割近くめくれたら、やっと剥がれる
+    if(d>=mn*.8&&len*st.s>(st.main?140:56)){ // 短い辺の8割までめくれて、指もしっかり動いたら剥がれる（細長いシールも剥がせる）
       g.free=true;pop();setFold(st,g.C,n,0);st.el.classList.add("lift");
       const r=st.el.getBoundingClientRect(),A=AR();hand.appendChild(st.el);st.on="hand";st.x=r.left+r.width/2-A.left;st.y=r.top+r.height/2-A.top;
       g.tx=e.clientX-A.left;g.ty=e.clientY-A.top-st.h*.25;anim();}
