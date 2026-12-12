@@ -41,11 +41,11 @@ prizes: [
   { id:"C5", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（ぱふ）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
   { id:"D1", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ミラン）", collab:"daniel", img:"p/D1.webp", comment:"", exp:"exp/puni/" },
   { id:"D2", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ベルペット）", collab:"daniel", img:"p/D2.webp", comment:"", exp:"exp/puni/" },
-  { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/B1.webp", comment:"", exp:"exp/sticker/" },
-  { id:"B2", tier:"H", count:3, type:"art", title:"しゅがけステッカー（マルガリティフェラ）", collab:"beni", img:"p/B2.webp", comment:"", exp:"exp/sticker/" },
-  { id:"B3", tier:"H", count:3, type:"art", title:"しゅがけステッカー（モコクン）", collab:"beni", img:"p/B3.webp", comment:"", exp:"exp/sticker/" },
-  { id:"B4", tier:"H", count:3, type:"art", title:"しゅがけステッカー（mAAn）", collab:"beni", img:"p/B4.webp", comment:"", exp:"exp/sticker/" },
-  { id:"B5", tier:"H", count:3, type:"art", title:"しゅがけステッカー（アルバ）", collab:"beni", img:"p/B5.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/Bw1.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B2", tier:"H", count:3, type:"art", title:"しゅがけステッカー（マルガリティフェラ）", collab:"beni", img:"p/Bw2.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B3", tier:"H", count:3, type:"art", title:"しゅがけステッカー（モコクン）", collab:"beni", img:"p/Bw3.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B4", tier:"H", count:3, type:"art", title:"しゅがけステッカー（mAAn）", collab:"beni", img:"p/Bw4.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B5", tier:"H", count:3, type:"art", title:"しゅがけステッカー（アルバ）", collab:"beni", img:"p/Bw5.webp", comment:"", exp:"exp/sticker/" },
 ],
 
 mine: [
