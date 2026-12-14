@@ -34,13 +34,11 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;backgr
  box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 24px rgba(60,40,20,.22);padding:8%;display:flex;flex-direction:column;justify-content:center;font-family:"Yomogi","Klee One",cursive;color:#23324f}
 .back .print{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:#b9ad9d}
 .msg{position:relative;font-size:calc(var(--cw)*.062);line-height:1.8;white-space:nowrap;margin-top:-10%}
-.msg .ln{display:block;clip-path:inset(0 100% 0 0)}
-.msg.go .ln{animation:write var(--d) linear forwards;animation-delay:var(--t)}
-@keyframes write{to{clip-path:inset(0 0 0 0)}}
-.msg.shown .ln{clip-path:none}
+.msg .ln{display:block;transform-origin:0 50%}
+.msg .ln i{display:inline-block;font-style:normal}
 .sig{display:block;text-align:right;margin-top:8px;font-size:22px}
 .dd{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s}
-.msg.go~.dd,.msg.shown~.dd{opacity:1}
+.dd{opacity:1}
 .mz .back{color:#5a3a2e}
 /* empty */
 .empty .front{display:none}
@@ -114,9 +112,13 @@ function doodle(k,i){
  if(k==="m"&&i<2)return `<div class="dd" style="right:10%;bottom:12%;font-size:22px;transform:rotate(8deg)">🐗</div>`;
  return "";
 }
-function backHTML(k,i){const c=CH[k],ln=c.msgs[i](esc(name||"あなた"));let t=0;
- const lines=ln.map((s,j)=>{const d=Math.max(.35,s.length*.07);const h=`<span class="ln" style="--t:${t}s;--d:${d}s">${s}</span>`;t+=d+.15;return h}).join("");
- return `<div class="msg">${lines}<span class="ln sig" style="--t:${t}s;--d:.5s">${c.sig}</span></div>${doodle(k,i)}<div class="print">SUGAR CAGE × YUUKI</div>`}
+function rng(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))|0;return()=>{x^=x<<13;x^=x>>17;x^=x<<5;return((x>>>0)%10000)/10000}}
+function hand(str,r){// per-character wobble = handwriting
+ return [...str].map(ch=>{const rot=(r()-.5)*7,dy=(r()-.5)*2.4,sc=.93+r()*.14,sp=(r()-.3)*1.2;
+  return `<i style="transform:translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(2)});margin-right:${sp.toFixed(1)}px">${ch==="<"?"&lt;":ch==="&"?"&amp;":ch}</i>`}).join("")}
+function backHTML(k,i){const c=CH[k],n=name||"あなた",ln=c.msgs[i](n),r=rng(k+i+n);
+ const lines=ln.map((s,j)=>`<span class="ln" style="margin-left:${(r()*6+(j?4:0)).toFixed(1)}px;transform:rotate(${(-2.2+r()*1.6).toFixed(1)}deg)">${hand(s,r)}</span>`).join("");
+ return `<div class="msg">${lines}<span class="ln sig" style="transform:rotate(-4deg)">${hand(c.sig,r)}</span></div>${doodle(k,i)}<div class="print">SUGAR CAGE × YUUKI</div>`}
 function render(){
  const c=CH[cur],box=$("#rail").getBoundingClientRect();W=box.width;
  CW=Math.min(W*.74,300);CH_=Math.min(CW*1.45,box.height-10);CW=CH_/1.45;
@@ -146,8 +148,6 @@ $("#rail").addEventListener("pointerup",e=>{const dx=e.clientX-sx;
  if(sl.classList.contains("empty"))return;
  if(!name){openName();return}
  const card=sl.querySelector(".card");card.classList.toggle("flip");
- const m=sl.querySelector(".msg"),key=cur+s;
- if(card.classList.contains("flip")){if(seen[key]){m.classList.add("shown")}else{m.classList.add("go");seen[key]=1;LS.set("ykSeen",seen)}}
 });
 $("#zoom").onclick=()=>$("#zoom").classList.remove("on");
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.c;idx=0;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
