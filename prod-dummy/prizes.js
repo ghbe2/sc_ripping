@@ -3,7 +3,7 @@
    exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
-tierLabel: { A:"O", D:"D", E:"P", F:"S", G:"C", H:"B" },
+tierLabel: { A:"O", C:"U", D:"D", E:"P", F:"S", G:"C", H:"B" },
 
 collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
@@ -11,6 +11,7 @@ collabs: {
   shirogoma:{ name:"しろごましお", handle:"a_sihrogoma_i", kind:"art", avatar:"", bio:"ダンシングモンスターのアクリルスタンド。", links:{ x:"https://x.com/a_sihrogoma_i" } },
   daniel:   { name:"ダニエル", handle:"", kind:"figure", avatar:"", bio:"つつくと、ぷにっ。", links:{} },
   beni:     { name:"Sugar Cage", handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
+  yuuki:    { name:"ユウキちゃん", handle:"nykycm", kind:"art", avatar:"", bio:"裏返すと、あなた宛てのひとこと。", links:{ x:"https://x.com/nykycm" } },
   chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
@@ -39,6 +40,12 @@ prizes: [
   { id:"C3", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（デロルス）", collab:"chata", img:"p/C3.webp", comment:"", exp:"exp/chata/" },
   { id:"C4", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（バーニ）", collab:"chata", img:"p/C4.webp", comment:"", exp:"exp/chata/" },
   { id:"C5", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（ぱふ）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
+  { id:"U1", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/U1.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U2", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/U2.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U3", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/U3.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U4", tier:"C", count:3, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/U4.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U5", tier:"C", count:3, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/U5.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U6", tier:"C", count:3, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/U6.webp", comment:"", exp:"exp/yuuki/" },
   { id:"D1", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ミラン）", collab:"daniel", img:"p/D1.webp", comment:"", exp:"exp/puni/" },
   { id:"D2", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ベルペット）", collab:"daniel", img:"p/D2.webp", comment:"", exp:"exp/puni/" },
   { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/Bw1.webp", comment:"", exp:"exp/sticker/" },
