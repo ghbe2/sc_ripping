@@ -111,7 +111,6 @@ let cur="a",idx=0,W,CW,CH_;
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
 function doodle(k,i){
  if(k==="a"&&i===2)return `<svg class="dd" style="right:9%;bottom:15%;width:62px" viewBox="0 0 80 50"><path d="M4 38 C18 10,30 44,44 22 S60 8,66 16" fill="none" stroke="#d8435f" stroke-width="3.2" stroke-linecap="round"/><path d="M66 16 L76 8 M66 16 L77 21" stroke="#d8435f" stroke-width="3" stroke-linecap="round"/></svg>`;
- if(k==="a"&&i>=1)return `<svg class="dd" style="left:8%;bottom:9%;width:46px;transform:rotate(-14deg)" viewBox="0 0 60 36"><path d="M4 16 C12 4,24 6,30 12 C36 6,48 4,56 16 C48 22,38 20,30 18 C22 20,12 22,4 16Z" fill="#d8435f" opacity=".75"/><path d="M6 18 C16 34,44 34,54 18 C44 24,16 24,6 18Z" fill="#c9324f" opacity=".7"/></svg>`;
  if(k==="m"&&i<2)return `<div class="dd" style="right:10%;bottom:12%;font-size:22px;transform:rotate(8deg)">🐗</div>`;
  return "";
 }
@@ -121,7 +120,7 @@ function hand(str,r){// per-character wobble = handwriting
   return `<i style="transform:translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(2)});margin-right:${sp.toFixed(1)}px">${ch==="<"?"&lt;":ch==="&"?"&amp;":ch}</i>`}).join("")}
 function backHTML(k,i){const c=CH[k],n=name||"あなた",ln=c.msgs[i](n),r=rng(k+i+n);
  const lines=ln.map((s,j)=>`<span class="ln" style="margin-left:${(r()*6+(j?4:0)).toFixed(1)}px;transform:rotate(${(-2.2+r()*1.6).toFixed(1)}deg)">${hand(s,r)}</span>`).join("");
- return `<div class="msg">${lines}<span class="ln sig" style="transform:rotate(-4deg)">${hand(c.sig,r)}</span></div>${doodle(k,i)}<div class="print">SUGAR CAGE × YUUKI</div>`}
+ return `<div class="msg">${lines}<span class="ln sig" style="transform:rotate(-4deg)">${hand(c.sig,r)}</span></div>${doodle(k,i)}`}
 function render(){
  const c=CH[cur],box=$("#rail").getBoundingClientRect();W=box.width;
  CW=Math.min(W*.74,300);CH_=Math.min(CW*1.45,box.height-10);CW=CH_/1.45;
