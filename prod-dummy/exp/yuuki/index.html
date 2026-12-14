@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex">
-<title>ヒミツ・バイト・ブロマイド</title>
+<title>ブロマイドオプション</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #test button{font-size:10px;padding:5px 8px;border-radius:6px;border:1px dashed #bba;background:#fffa;color:#6a5d50}
 </style></head><body>
 <div id="app">
- <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">ヒミツ・バイト・ブロマイド</span><span class="t2">裏返して読む</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">ブロマイドオプション</span><span class="t2">裏返して読む</span></h1><span class="cnt" id="cnt"></span></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">ユウキちゃん</span><a class="av" href="https://x.com/nykycm" target="_blank" rel="noopener" aria-label="ユウキちゃん on X">𝕏</a></div>
  <div id="tabs"><button class="tab on" data-c="a">アウネ<small id="ca"></small></button><button class="tab" data-c="m">瑞珠<small id="cm"></small></button></div>
  <div id="rail"><div id="track"></div></div>
@@ -110,11 +110,7 @@ let seen=LS.get("ykSeen",{});
 let name=LS.get("ykName","");
 let cur="a",idx=0,W,CW,CH_;
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function doodle(k,i){
- if(k==="a"&&i===2)return `<svg class="dd" style="right:9%;bottom:15%;width:62px" viewBox="0 0 80 50"><path d="M4 38 C18 10,30 44,44 22 S60 8,66 16" fill="none" stroke="#d8435f" stroke-width="3.2" stroke-linecap="round"/><path d="M66 16 L76 8 M66 16 L77 21" stroke="#d8435f" stroke-width="3" stroke-linecap="round"/></svg>`;
- if(k==="m"&&i<2)return `<div class="dd" style="right:10%;bottom:12%;font-size:22px;transform:rotate(8deg)">🐗</div>`;
- return "";
-}
+function doodle(){return ""}
 function rng(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))|0;return()=>{x^=x<<13;x^=x>>17;x^=x<<5;return((x>>>0)%10000)/10000}}
 function hand(str,r){// per-character wobble = handwriting
  return [...str].map(ch=>{const rot=(r()-.5)*7,dy=(r()-.5)*2.4,sc=.93+r()*.14,sp=(r()-.3)*1.2;
