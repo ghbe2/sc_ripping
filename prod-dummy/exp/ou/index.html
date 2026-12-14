@@ -16,9 +16,10 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;color:#2a1b52}
 .top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
 .top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
-.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 18px;min-height:50px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
 .feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
 .feat .fn{font-size:17px;font-weight:900}
+.feat .av{text-decoration:none;width:38px;height:38px;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 /* viewer */
 model-viewer{position:absolute;left:0;right:0;top:calc(150px + env(safe-area-inset-top));bottom:120px;width:100%;height:auto;--poster-color:transparent;background:transparent}
 model-viewer::part(default-progress-bar){display:none}
@@ -30,7 +31,7 @@ model-viewer::part(default-progress-bar){display:none}
 </style></head><body>
 <div id="app">
  <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">依鳥オウ 油彩</span><span class="t2">あなたの部屋に飾る</span></h1></div>
- <div class="feat"><span class="ft">feat.</span><span class="fn">朝比奈詩</span></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">朝比奈詩</span><a class="av" href="https://x.com/UtaAsahinaART" target="_blank" rel="noopener" aria-label="朝比奈詩 on X">𝕏</a></div>
  <model-viewer id="mv" src="ou2.glb" alt="依鳥オウ 油彩"
    ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
    camera-controls disable-zoom disable-pan interaction-prompt="none"
