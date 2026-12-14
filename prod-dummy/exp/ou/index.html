@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>依鳥オウ 油彩</title>
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;background:#0d0a0c}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(60% 45% at 50% 46%,#3a2a2e 0%,#1a1214 60%,#0d0a0c 100%)}
+@media (min-width:600px){body{display:grid;place-items:center}#app{width:390px;height:min(844px,calc(100vh - 40px));border-radius:44px;box-shadow:0 0 0 10px #121016,0 30px 80px rgba(0,0,0,.5)}}
+/* 共通ヘッダー（他プライズと同一） */
+.top{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.top .back{width:44px;height:44px;border-radius:50%;border:none;background:#efe7fb;color:#5b3fa8;font:900 20px/1 inherit;display:grid;place-items:center;padding:0}
+.top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;color:#2a1b52}
+.top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
+.top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 18px;min-height:50px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
+.feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
+.feat .fn{font-size:17px;font-weight:900}
+/* viewer */
+model-viewer{position:absolute;left:0;right:0;top:calc(150px + env(safe-area-inset-top));bottom:120px;width:100%;height:auto;--poster-color:transparent;background:transparent}
+model-viewer::part(default-progress-bar){display:none}
+/* AR button */
+#ar{position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom));height:60px;border:0;border-radius:30px;background:#fff;color:#2a1b52;font:900 17px/1 inherit;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:10}
+#ar svg{width:22px;height:22px}
+#ar[disabled]{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);box-shadow:none;font-size:13px}
+#note{position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.06em}
+</style></head><body>
+<div id="app">
+ <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">依鳥オウ 油彩</span><span class="t2">あなたの部屋に飾る</span></h1></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">朝比奈詩</span></div>
+ <model-viewer id="mv" src="ou.glb" alt="依鳥オウ 油彩"
+   ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+   camera-controls disable-zoom disable-pan interaction-prompt="none"
+   camera-orbit="0deg 90deg auto" min-camera-orbit="-35deg 70deg auto" max-camera-orbit="35deg 110deg auto"
+   field-of-view="26deg" shadow-intensity="0" exposure="1.05" environment-image="neutral" tone-mapping="neutral">
+   <button slot="ar-button" style="display:none"></button>
+ </model-viewer>
+ <div id="note"></div>
+ <button id="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="7" width="8" height="10" rx="1"/></svg>部屋の壁に飾る</button>
+</div>
+<script>
+const mv=document.getElementById("mv"),btn=document.getElementById("ar"),note=document.getElementById("note");
+document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
+// ゆっくり首を振って額の厚みを見せる（触ったら止める）
+let t0=performance.now(),touched=false;
+mv.addEventListener("pointerdown",()=>touched=true);
+(function sway(){if(!touched){const a=Math.sin((performance.now()-t0)/2600)*18;mv.cameraOrbit=`${a}deg 90deg auto`}requestAnimationFrame(sway)})();
+mv.addEventListener("load",()=>{
+  if(mv.canActivateAR){btn.disabled=false;note.textContent="カメラを壁に向けると、実物大で掛けられる"}
+  else{btn.disabled=true;btn.textContent="スマホで開くと、部屋の壁に飾れる";note.textContent=""}
+});
+btn.onclick=()=>{if(mv.canActivateAR)mv.activateAR()};
+mv.addEventListener("ar-status",e=>{if(e.detail.status==="failed")note.textContent="この端末ではARが開けなかった"});
+</script></body></html>
