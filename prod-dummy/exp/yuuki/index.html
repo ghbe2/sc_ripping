@@ -33,7 +33,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.35,.1,.2,1)}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden}
-.front{background:#fff;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45)}
+.front{background:#141214;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45)}
 .front img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px;-webkit-user-drag:none;pointer-events:none}
 .front::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.28) 45%,transparent 55%);pointer-events:none}
 .back{transform:rotateY(180deg);background:#fbf7ef url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
