@@ -53,6 +53,16 @@ mv.addEventListener("load",()=>{
   if(mv.canActivateAR){btn.disabled=false;note.textContent="カメラを壁に向けると掛けられる。ピンチで大きさを変えられる"}
   else{btn.disabled=true;btn.textContent="スマホで開くと、部屋の壁に飾れる";note.textContent=""}
 });
-btn.onclick=()=>{if(mv.canActivateAR)mv.activateAR()};
+// ARではiPhoneの画面補正で色が薄まる（実測 AR≒0.68×元+48）。その分を先に濃くした絵に差し替えて渡す
+let arTex=null,orgTex=null,paint=null;
+mv.addEventListener("load",async()=>{
+  paint=mv.model.materials.find(m=>m.emissiveTexture&&m.emissiveTexture.texture);
+  if(!paint)return;orgTex=paint.emissiveTexture.texture;
+  try{arTex=await mv.createTexture("ou_ar.jpg")}catch(e){}
+});
+function setTex(t){if(!paint||!t)return;paint.emissiveTexture.setTexture(t);paint.pbrMetallicRoughness.baseColorTexture.setTexture(t)}
+btn.onclick=()=>{if(!mv.canActivateAR)return;setTex(arTex);mv.activateAR()};
+mv.addEventListener("ar-status",e=>{if(e.detail.status==="failed")setTex(orgTex)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTex(orgTex)});
 mv.addEventListener("ar-status",e=>{if(e.detail.status==="failed")note.textContent="この端末ではARが開けなかった"});
 </script></body></html>
