@@ -41,7 +41,7 @@ prizes: [
   { id:"C3", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（デロルス）", collab:"chata", img:"p/C3.webp", comment:"", exp:"exp/chata/" },
   { id:"C4", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（バーニ）", collab:"chata", img:"p/C4.webp", comment:"", exp:"exp/chata/" },
   { id:"C5", tier:"G", count:3, type:"art", title:"しゅがけキャンバスアート（ぱふ）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
-  { id:"A1", tier:"B", count:1, type:"art", title:"依鳥オウ 油彩", collab:"uta", img:"p/A1.webp", comment:"", exp:"exp/ou/" },
+  { id:"A1", tier:"B", count:1, type:"art", title:"高貴なる翼（依鳥オウ）", collab:"uta", img:"p/A1.webp", comment:"", exp:"exp/ou/" },
   { id:"U1", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us1.webp", comment:"", exp:"exp/yuuki/" },
   { id:"U2", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us2.webp", comment:"", exp:"exp/yuuki/" },
   { id:"U3", tier:"C", count:3, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us3.webp", comment:"", exp:"exp/yuuki/" },
