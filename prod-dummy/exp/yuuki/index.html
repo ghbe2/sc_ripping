@@ -2,26 +2,32 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex">
-<title>アウネと瑞珠の写真</title>
+<title>宛名入りブロマイド</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
-body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;background:#1d1a22}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;background:#1d1a22}
 #app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#f6f1ea,#e4dccf)}
 @media (min-width:600px){body{display:grid;place-items:center}#app{width:390px;height:min(844px,calc(100vh - 40px));border-radius:44px;box-shadow:0 0 0 10px #121016,0 30px 80px rgba(0,0,0,.5)}}
-/* header */
-#top{position:absolute;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:center;gap:8px;z-index:5}
-#top .ttl{flex:1;font-size:13px;font-weight:800;color:#4a4038;letter-spacing:.04em}
-#to{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#4a4038;box-shadow:0 2px 8px rgba(60,40,20,.12);border:0}
-#to b{font-weight:900}
-#tabs{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;z-index:5}
+/* 共通ヘッダー（他プライズと同一） */
+.top{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:60;box-shadow:0 8px 24px rgba(60,40,20,.18)}
+.top .back{width:44px;height:44px;border-radius:50%;border:none;background:#efe7fb;color:#5b3fa8;font:900 20px/1 inherit;display:grid;place-items:center;padding:0}
+.top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;color:#2a1b52}
+.top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
+.top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
+.top .cnt{font-weight:900;font-size:16px;color:#9a8db6}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);color:#3b332c;white-space:nowrap}
+.feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
+.feat .fn{font-size:17px;font-weight:900}
+.feat .av{text-decoration:none;width:38px;height:38px;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+#tabs{position:absolute;left:0;right:0;top:calc(156px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;z-index:5}
 .tab{border:0;background:transparent;font-size:14px;font-weight:800;color:#a3978a;padding:6px 14px;border-radius:999px}
 .tab.on{background:#3b332c;color:#fff}
 .tab small{font-size:11px;font-weight:700;opacity:.8;margin-left:4px}
 /* carousel */
-#rail{position:absolute;left:0;right:0;top:calc(100px + env(safe-area-inset-top));bottom:110px}
+#rail{position:absolute;left:0;right:0;top:calc(198px + env(safe-area-inset-top));bottom:96px}
 #track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;transition:transform .4s cubic-bezier(.3,.8,.3,1)}
 .slot{position:relative;flex:none;perspective:1400px}
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.35,.1,.2,1)}
@@ -53,7 +59,8 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;backgr
 #dots i{width:6px;height:6px;border-radius:50%;background:#cbbfae}
 #dots i.on{background:#3b332c}
 #hint{font-size:12px;color:#8a7d6e;letter-spacing:.06em}
-#by{display:inline-flex;align-items:center;gap:8px;background:#3b332c;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:800}
+#to{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;color:#4a4038;box-shadow:0 2px 8px rgba(60,40,20,.12);border:0;font-family:inherit}
+#to b{font-weight:900}
 /* modal */
 #nm{position:absolute;inset:0;z-index:20;background:rgba(30,24,20,.55);display:none;align-items:center;justify-content:center;padding:24px}
 #nm.on{display:flex}
@@ -67,14 +74,15 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;backgr
 #zoom.on{display:flex}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain}
 /* test */
-#test{position:absolute;right:10px;top:calc(100px + env(safe-area-inset-top));display:flex;gap:6px;z-index:6}
+#test{position:absolute;right:10px;bottom:calc(100px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:6}
 #test button{font-size:10px;padding:5px 8px;border-radius:6px;border:1px dashed #9a8c7c;background:#fffa;color:#6a5d50}
 </style></head><body>
 <div id="app">
- <div id="top"><div class="ttl">ユウキ　写真</div><button id="to">宛名 <b id="toN">—</b> ✎</button></div>
+ <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">宛名入りブロマイド</span><span class="t2">裏返して読む</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">ユウキちゃん</span><a class="av" href="https://x.com/nykycm" target="_blank" rel="noopener" aria-label="ユウキちゃん on X">𝕏</a></div>
  <div id="tabs"><button class="tab on" data-c="a">アウネ<small id="ca"></small></button><button class="tab" data-c="m">瑞珠<small id="cm"></small></button></div>
  <div id="rail"><div id="track"></div></div>
- <div id="foot"><div id="dots"></div><div id="hint">タップで裏返す</div><a id="by">by ユウキ</a></div>
+ <div id="foot"><div id="dots"></div><div id="hint">タップで裏返す</div><button id="to">宛名 <b id="toN">—</b> ✎</button></div>
  <div id="test"><button id="tDraw">1枚引く（テスト）</button><button id="tReset">リセット</button></div>
  <div id="nm"><div class="box"><h2>あなたの名前は？</h2><p>写真の裏に、この名前で書いてくれる</p><input id="nmIn" maxlength="10" placeholder="なまえ"><button id="nmOk">これでいい</button></div></div>
  <div id="zoom"><img id="zImg" alt=""></div>
@@ -129,7 +137,7 @@ function render(){
   return `<div class="slot ${cur==="m"?"mz":""}" data-s="${s}" style="width:${CW}px;height:${CH_}px;margin:0 6px"><div class="card"><div class="face front"><img src="${c.img[id]}.webp" alt=""><button class="zm" data-z="${c.img[id]}">⤢</button></div><div class="face back">${backHTML(cur,s)}</div></div></div>`}).join("");
  $("#dots").innerHTML=ids.map((_,s)=>`<i class="${s===idx?"on":""}"></i>`).join("");
  $("#ca").textContent=`${order.a.length}/3`;$("#cm").textContent=`${order.m.length}/3`;
- $("#toN").textContent=name||"—";
+ $("#toN").textContent=name||"—";$("#cnt").textContent=(order.a.length+order.m.length)+" / 6";
  move();
 }
 function move(){const step=CW+12;$("#track").style.transform=`translateX(${W/2-CW/2-6-idx*step}px)`;
@@ -162,6 +170,7 @@ $("#tDraw").onclick=()=>{const all=Object.values(CH).flatMap(c=>c.ids).filter(i=
  const id=all[Math.floor(Math.random()*all.length)];own.add(id);const t=LS.get("ykTest",[]);t.push(id);LS.set("ykTest",t);syncOrder();
  const k=CH.a.ids.includes(id)?"a":"m";cur=k;idx=order[k].length-1;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.c===k));render()};
 $("#tReset").onclick=()=>{["ykTest","ykOrder","ykSeen","ykName"].forEach(k=>localStorage.removeItem(k));location.reload()};
+document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
 addEventListener("resize",render);
 render();if(!name)openName();
 </script></body></html>
