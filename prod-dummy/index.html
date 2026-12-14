@@ -189,6 +189,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
 #scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{right:92px;height:72px;min-height:0;padding-top:0;padding-bottom:0;box-sizing:border-box}
 #scCarton .ptop .plast{margin-left:auto}
+#scCarton .ptop{gap:10px}#scCarton #cTitle{display:none}#scCarton .ptop .wal{margin-left:6px}
 .rhd{padding-right:90px}
 .gstrip{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 10px 10px 16px;margin-bottom:12px;font-weight:800}
 .gstrip span{display:flex;align-items:center;gap:6px}.gstrip .coin{width:18px;height:18px;border:none}.gstrip small{color:var(--mute);font-size:11px}
@@ -1213,7 +1214,7 @@ function renderWallet(){document.querySelectorAll(".wal").forEach(w=>{w.querySel
   w.querySelector(".sg").innerHTML=Array.from({length:SILVER_PER_GOLD},(_,i)=>`<i class="${i<me.silver?"f":""}"></i>`).join("");});}
 document.querySelectorAll("#scCarton .ptop,#scTear .ptop,#scReveal .ptop").forEach(p=>{const w=document.createElement("div");
   w.innerHTML=`<span class="wg"><i class="coin g"></i><b></b></span><span class="ws"><i class="coin s"></i><span class="sg"></span></span>`;
-  if(p.querySelector(".plast")){w.className="wal sub";p.after(w);}else{w.className="wal";p.appendChild(w);}}); // 箱の画面はバーが混むので、バーのすぐ下に小さく
+  w.className="wal";p.appendChild(w);}); // どの画面もバーの中の右側
 renderWallet();
 function flyCoin(src,k,cb){const wal=[...document.querySelectorAll(".wal")].find(w=>w.offsetParent),tg=wal&&wal.querySelector((k==="g"?".wg":".ws")+" .coin");
   if(!tg||!src){cb();return;}const a=src.getBoundingClientRect(),b=tg.getBoundingClientRect();const c=document.createElement("i");c.className="coin flycoin "+k;
