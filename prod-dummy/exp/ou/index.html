@@ -32,8 +32,8 @@ model-viewer::part(default-progress-bar){display:none}
 <div id="app">
  <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">依鳥オウ 油彩</span><span class="t2">あなたの部屋に飾る</span></h1></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">朝比奈詩</span><a class="av" href="https://x.com/UtaAsahinaART" target="_blank" rel="noopener" aria-label="朝比奈詩 on X">𝕏</a></div>
- <model-viewer id="mv" src="ou2.glb" alt="依鳥オウ 油彩"
-   ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="fixed"
+ <model-viewer id="mv" src="ou3.glb" alt="依鳥オウ 油彩"
+   ar ar-modes="webxr scene-viewer quick-look" ar-placement="wall" ar-scale="auto"
    camera-controls disable-zoom disable-pan interaction-prompt="none"
    camera-orbit="0deg 90deg auto" min-camera-orbit="-35deg 70deg auto" max-camera-orbit="35deg 110deg auto"
    field-of-view="26deg" shadow-intensity="0" exposure="1.05" environment-image="neutral" tone-mapping="neutral">
@@ -50,7 +50,7 @@ let t0=performance.now(),touched=false;
 mv.addEventListener("pointerdown",()=>touched=true);
 (function sway(){if(!touched){const a=Math.sin((performance.now()-t0)/2600)*18;mv.cameraOrbit=`${a}deg 90deg auto`}requestAnimationFrame(sway)})();
 mv.addEventListener("load",()=>{
-  if(mv.canActivateAR){btn.disabled=false;note.textContent="カメラを壁に向けると、実物大で掛けられる"}
+  if(mv.canActivateAR){btn.disabled=false;note.textContent="カメラを壁に向けると掛けられる。ピンチで大きさを変えられる"}
   else{btn.disabled=true;btn.textContent="スマホで開くと、部屋の壁に飾れる";note.textContent=""}
 });
 btn.onclick=()=>{if(mv.canActivateAR)mv.activateAR()};
