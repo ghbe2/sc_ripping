@@ -81,7 +81,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
  <div id="rail"><div id="track"></div></div>
  <div id="foot"><div id="dots"></div><button id="to">宛名 <b id="toN">—</b> ✎</button></div>
  <div id="test"><button id="tDraw">1枚引く（テスト）</button><button id="tReset">リセット</button></div>
- <div id="nm"><div class="box"><h2>あなたの名前は？</h2><p>写真の裏に、この名前で書いてくれる</p><input id="nmIn" maxlength="10" placeholder="なまえ"><button id="nmOk">これでいい</button></div></div>
+ <div id="nm"><div class="box"><h2>あなたの名前は？</h2><p>写真の裏に、この名前で書いてくれる</p><input id="nmIn" maxlength="8" placeholder="なまえ"><button id="nmOk">これでいい</button></div></div>
 </div>
 <script>
 const CH={
@@ -154,7 +154,7 @@ $("#rail").addEventListener("pointerup",e=>{const dx=e.clientX-sx;
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.c;idx=0;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
 function openName(){$("#nmIn").value=name;$("#nm").classList.add("on");setTimeout(()=>$("#nmIn").focus(),50)}
 $("#to").onclick=openName;
-$("#nmOk").onclick=()=>{const v=$("#nmIn").value.trim().slice(0,10);if(!v){$("#nmIn").focus();return}
+$("#nmOk").onclick=()=>{const v=$("#nmIn").value.trim().slice(0,8);if(!v){$("#nmIn").focus();return}
  if(v!==name){seen={};LS.set("ykSeen",seen)}name=v;LS.set("ykName",name);$("#nm").classList.remove("on");render()};
 $("#nmIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nmOk").click()});
 // test panel (hidden on production)
