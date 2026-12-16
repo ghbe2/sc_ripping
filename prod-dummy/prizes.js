@@ -16,7 +16,7 @@ collabs: {
   chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
-thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"🌙", title:"ピロートーク賞（未定）", collab:"", img:"../assets/logo.png", comment:"箱を空にした人だけがもらえる、専用の景品（未定）。" },
+thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"🌙", title:"大怪獣マウスパッド 2枚セット（ミラン＆ベルペット）", collab:"daniel", img:"p/TC.webp", comment:"箱を空にした人だけがもらえる、専用の景品。", exp:"exp/puni/" },
 
 prizes: [
   { id:"O1", tier:"A", count:1, type:"music", title:"キャンディ・ガール（モコクン テーマソングCD）", collab:"ogu", img:"p/O1.webp", comment:"", exp:"../music-preview/" },
