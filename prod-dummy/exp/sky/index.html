@@ -68,7 +68,8 @@ function pos(){const d=new Date();return PL.map(p=>{const eq=Astronomy.Equator(p
  const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,az:h.azimuth,alt:h.altitude,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
 let P=pos();setInterval(()=>P=pos(),30000);
 // 4人そろうと出る、キャラなしの惑星（仮の球）
-const EX=[{body:"Jupiter",c:["#f3d9b0","#b98552"],r:.13},{body:"Uranus",c:["#d6f6f7","#6fc3cc"],r:.09},{body:"Neptune",c:["#9bb6ff","#2d4bb5"],r:.09},{body:"Pluto",c:["#efe2d2","#9c8670"],r:.05}];
+const EX=[{body:"Jupiter",img:"jupiter.webp",r:.16},{body:"Uranus",img:"uranus.webp",r:.11},{body:"Neptune",img:"neptune.webp",r:.11}];
+const IMG={};["jupiter","uranus","neptune","earth"].forEach(k=>{const i=new Image();i.src=k+".webp";IMG[k]=i});
 function exPos(){const d=new Date();return EX.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
 let X=exPos();setInterval(()=>X=exPos(),30000);
 function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
@@ -108,9 +109,9 @@ function frame(){
   cx.strokeStyle="rgba(140,170,255,.35)";cx.lineWidth=1.5;cx.stroke();
   // 地面を暗く
   const g=proj([B.f[0],B.f[1],-1]);}
- // 足元の地球（仮の球）
- {const q=proj([0,0,-1]);if(q.z>0){const r=W*1.1*Math.min(1.6,q.z*1.2);const g=cx.createRadialGradient(q.x-r*.3,q.y-r*.3,r*.1,q.x,q.y,r);g.addColorStop(0,"#9fe3ff");g.addColorStop(.55,"#2f7fd6");g.addColorStop(1,"#0b2a66");cx.globalAlpha=Math.min(1,q.z*1.5);cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,r,0,7);cx.fill();cx.globalAlpha=1}}
- if(own.size===4)X.forEach(p=>{const q=proj(p.v);if(q.z>0)ball(q.x,q.y,W*p.r,p.c)});
+ // 足元の地球
+ {const q=proj([0,0,-1]);const im=IMG.earth;if(q.z>0&&im.complete){const r=W*1.1*Math.min(1.6,q.z*1.2);cx.globalAlpha=Math.min(1,q.z*1.5);cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.globalAlpha=1}}
+ if(own.size===4)X.forEach(p=>{const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r;cx.drawImage(im,q.x-r,q.y-r,r*2,r*2)}});
  const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
