@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>第九惑星</title>
+<script src="astronomy.browser.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;background:#05060f}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:#05060f}
+@media (min-width:600px){body{display:grid;place-items:center}#app{width:390px;height:min(844px,calc(100vh - 40px));border-radius:44px;box-shadow:0 0 0 10px #121016,0 30px 80px rgba(0,0,0,.5)}}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+video.on{opacity:1}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,240,210,.35))}
+.pl img{display:block;width:100%;height:auto}
+.ar{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;opacity:.9}
+.ar .b{position:absolute;inset:6px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 12px rgba(0,0,0,.5)}
+.ar .t{position:absolute;left:50%;top:50%;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid #fff;margin:-6px 0 0 -8px;transform-origin:8px 6px}
+/* 共通ヘッダー */
+.top{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.top .back{width:44px;height:44px;border-radius:50%;border:none;background:#efe7fb;color:#5b3fa8;font:900 20px/1 inherit;display:grid;place-items:center;padding:0}
+.top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;color:#2a1b52}
+.top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
+.top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
+.top .cnt{font-weight:900;font-size:16px;color:#9a8db6}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
+.feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
+.feat .fn{font-size:17px;font-weight:900}
+#go{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.5);z-index:20;display:grid;place-items:center}
+#go svg{width:34px;height:34px}
+#go.hide{display:none}
+#test{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;font:10px monospace;color:#9ab;background:#0008;padding:4px 6px;border-radius:6px;white-space:pre;display:none}
+</style></head><body>
+<div id="app">
+ <video id="cam" playsinline muted autoplay></video>
+ <canvas id="sky"></canvas>
+ <div id="layer"></div>
+ <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">第九惑星</span><span class="t2">PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span></div>
+ <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
+ <div id="test"></div>
+</div>
+<script>
+const PL=[
+ {id:"H1",body:"Mars",img:"mars.webp",col:"#e0505a"},
+ {id:"H2",body:"Venus",img:"venus.webp",col:"#f5b13c"},
+ {id:"H3",body:"Mercury",img:"mercury.webp",col:"#c9d3e3"},
+ {id:"H4",body:"Saturn",img:"saturn.webp",col:"#e8c77a"}];
+const $=s=>document.querySelector(s),app=$("#app"),cv=$("#sky"),cx=cv.getContext("2d"),layer=$("#layer"),cam=$("#cam");
+const qs=new URLSearchParams(location.search);
+// 所持（サンプルは全員。?own=H2 で絞れる）
+let own=new Set(PL.map(p=>p.id));
+if(qs.get("own"))own=new Set(qs.get("own").split(","));
+else{try{const c=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll)||{};const o=PL.filter(p=>c[p.id]).map(p=>p.id);if(o.length&&!qs.has("all"))own=new Set(o)}catch(e){}}
+$("#cnt").textContent=own.size+" / 4";
+document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
+// 観測地（許可がなければ東京）
+let obs=new Astronomy.Observer(35.68,139.76,0);
+// 惑星の方角（東・北・上の単位ベクトル）
+function pos(){const d=new Date();return PL.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");
+ const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,az:h.azimuth,alt:h.altitude,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
+let P=pos();setInterval(()=>P=pos(),30000);
+// DOM
+PL.forEach(p=>{const d=document.createElement("div");d.className="pl";d.id="p_"+p.id;d.innerHTML=`<img src="${p.img}" alt="">`;d.style.display="none";layer.appendChild(d);
+ const a=document.createElement("div");a.className="ar";a.id="a_"+p.id;a.innerHTML=`<div class="b" style="background-image:url(${p.img})"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
+// 向き：センサー or 指でドラッグ
+let R=null,azOff=0,haveOff=false,sensor=false;
+let yaw=180,pitch=15;// 指操作用（南の少し上を見る）
+function matFromEuler(a,b,g){a*=Math.PI/180;b*=Math.PI/180;g*=Math.PI/180;const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ return[[ca*cg-sa*sb*sg,-cb*sa,cg*sa*sb+ca*sg],[cg*sa+ca*sb*sg,ca*cb,sa*sg-ca*cg*sb],[-cb*sg,sb,cb*cg]]}
+function onOri(e){if(e.alpha==null)return;sensor=true;R=matFromEuler(e.alpha,e.beta,e.gamma);
+ if(e.webkitCompassHeading!=null&&e.webkitCompassAccuracy>=0){const o=e.webkitCompassHeading-(360-e.alpha);const t=((o%360)+360)%360;
+  if(!haveOff){azOff=t;haveOff=true}else{let d=((t-azOff+540)%360)-180;azOff=(azOff+d*.08+360)%360}}}
+function camBasis(){
+ if(sensor&&R){// 端末座標→地上座標。背面カメラ＝-Z、画面上＝Y、画面右＝X
+  const col=i=>[R[0][i],R[1][i],R[2][i]];let f=col(2).map(x=>-x),u=col(1),r=col(0);
+  const th=-azOff*Math.PI/180,rot=v=>[v[0]*Math.cos(th)-v[1]*Math.sin(th),v[0]*Math.sin(th)+v[1]*Math.cos(th),v[2]];
+  return{f:rot(f),u:rot(u),r:rot(r)}}
+ const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const f=[Math.cos(p)*Math.sin(y),Math.cos(p)*Math.cos(y),Math.sin(p)];
+ const r=[Math.cos(y),-Math.sin(y),0];const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return{f,u,r}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+let drag=null;
+app.addEventListener("pointerdown",e=>{if(sensor||e.target.closest(".top,.feat,#go"))return;drag={x:e.clientX,y:e.clientY,yaw,pitch}});
+addEventListener("pointermove",e=>{if(!drag)return;yaw=(drag.yaw-(e.clientX-drag.x)*.18+360)%360;pitch=Math.max(-85,Math.min(85,drag.pitch+(e.clientY-drag.y)*.18))});
+addEventListener("pointerup",()=>drag=null);
+// 背景の星（指操作のとき）
+const STARS=Array.from({length:500},()=>{const z=Math.random()*2-1,t=Math.random()*Math.PI*2,r=Math.sqrt(1-z*z);return{v:[r*Math.cos(t),r*Math.sin(t),z],m:Math.random()}});
+function frame(){
+ const W=app.clientWidth,H=app.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const B=camBasis(),F=(H/2)/Math.tan(30*Math.PI/180);// 縦の画角60度
+ const proj=v=>{const z=dot(v,B.f);return{z,x:W/2+dot(v,B.r)/z*F,y:H/2-dot(v,B.u)/z*F}};
+ if(!cam.classList.contains("on")){// 星空と地平線
+  STARS.forEach(s=>{const p=proj(s.v);if(p.z>0.05&&p.x>-2&&p.x<W+2&&p.y>-2&&p.y<H+2){cx.fillStyle=`rgba(255,255,255,${.25+s.m*.6})`;cx.fillRect(p.x,p.y,s.m>.9?2:1,s.m>.9?2:1)}});
+  cx.beginPath();let st=false;for(let a=0;a<=360;a+=2){const r=a*Math.PI/180,p=proj([Math.sin(r),Math.cos(r),0]);if(p.z>0.02){st?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);st=true}else st=false}
+  cx.strokeStyle="rgba(140,170,255,.35)";cx.lineWidth=1.5;cx.stroke();
+  // 地面を暗く
+  const g=proj([B.f[0],B.f[1],-1]);}
+ const size=Math.min(W*.62,280);
+ P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
+  const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
+  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=p.alt<0?.55:1;ar.style.display="none"}
+  else{el.style.display="none";// 画面の端に方向の印
+   let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
+   const T=180,Bt=H-140,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
+   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}});
+ if(qs.has("test"))$("#test").textContent=P.map(p=>`${p.body.padEnd(8)} az${p.az.toFixed(0).padStart(4)} alt${p.alt.toFixed(0).padStart(4)}`).join("\n")+`\nsensor:${sensor} off:${azOff.toFixed(0)}`;
+ requestAnimationFrame(frame)}
+if(qs.has("test"))$("#test").style.display="block";
+requestAnimationFrame(frame);
+// 開始：向き・カメラ・位置の許可
+$("#go").onclick=async()=>{$("#go").classList.add("hide");
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const s=await DeviceOrientationEvent.requestPermission();if(s!=="granted")throw 0}
+  if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onOri);else addEventListener("deviceorientation",onOri)}catch(e){}
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});cam.srcObject=st;await cam.play();cam.classList.add("on")}catch(e){}
+ try{navigator.geolocation.getCurrentPosition(p=>{obs=new Astronomy.Observer(p.coords.latitude,p.coords.longitude,p.coords.altitude||0);P=pos()},()=>{},{enableHighAccuracy:false,timeout:8000})}catch(e){}
+};
+</script></body></html>
