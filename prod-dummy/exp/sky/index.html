@@ -36,6 +36,19 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #veil{position:absolute;inset:0;background:rgba(5,6,15,.55);z-index:15;transition:opacity .5s}
 #veil.hide{opacity:0;pointer-events:none}
 #go.hide{display:none}
+#seal{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;margin-left:-75px;z-index:12;pointer-events:none;display:none;filter:drop-shadow(0 0 6px rgba(0,0,0,.8))}
+#seal.on{display:block}
+#seal .ln{stroke:rgba(140,255,190,.12);stroke-width:1.5;transition:stroke .6s}
+#seal .ln.lit{stroke:#8affc1;filter:drop-shadow(0 0 4px #4dff9a)}
+#seal .nd{fill:#1a2a22;stroke:rgba(140,255,190,.3);stroke-width:1.5;transition:fill .5s}
+#seal .rim{fill:none;stroke:rgba(140,255,190,.18);stroke-width:1}
+#seal.done{animation:sealGlow 1.6s ease-in-out infinite}
+@keyframes sealGlow{50%{filter:drop-shadow(0 0 16px #4dff9a)}}
+.burst{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #8affc1;pointer-events:none;z-index:13;animation:burst .7s ease-out forwards}
+@keyframes burst{to{transform:scale(7);opacity:0}}
+#app.quake{animation:quake .9s linear}
+@keyframes quake{10%,30%,50%,70%,90%{transform:translate(-6px,3px)}20%,40%,60%,80%{transform:translate(6px,-3px)}100%{transform:none}}
+#flash{position:absolute;inset:0;background:#d8fff0;opacity:0;pointer-events:none;z-index:40;transition:opacity .8s}
 #test{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;font:10px monospace;color:#9ab;background:#0008;padding:4px 6px;border-radius:6px;white-space:pre;display:none}
 </style></head><body>
 <div id="app">
@@ -45,6 +58,8 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
  <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span><a class="av" href="https://x.com/haiz_ai" target="_blank" rel="noopener" aria-label="廃材 on X">𝕏</a></div>
  <div id="veil"></div>
  <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
+ <svg id="seal" viewBox="-80 -80 160 160"></svg>
+ <div id="flash"></div>
  <div id="test"></div>
 </div>
 <script>
@@ -69,7 +84,28 @@ function pos(){const d=new Date();return PL.map(p=>{const eq=Astronomy.Equator(p
 let P=pos();setInterval(()=>P=pos(),30000);
 // 4人そろうと出る、キャラなしの惑星（仮の球）
 const EX=[{body:"Jupiter",img:"jupiter.webp",r:.16},{body:"Uranus",img:"uranus.webp",r:.11},{body:"Neptune",img:"neptune.webp",r:.11}];
-const IMG={};["jupiter","uranus","neptune","earth"].forEach(k=>{const i=new Image();i.src=k+".webp";IMG[k]=i});
+const IMG={};["jupiter","uranus","neptune","earth","p9"].forEach(k=>{const i=new Image();i.src=k+".webp";IMG[k]=i});
+// 8つの印（見つけた星が灯る）
+const SEAL=[["Mercury","#c9d3e3"],["Venus","#f5b13c"],["Earth","#2aa8f0"],["Mars","#e0505a"],["Jupiter","#55e0cf"],["Saturn","#e8c77a"],["Uranus","#9fdcea"],["Neptune","#2f63d6"]];
+let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem("skyFound")||"[]"))}catch(e){}
+const P9={ra:4.0,dec:3.0};// 第9惑星の予測（おうし座〜オリオン座の方向）
+let HITS=[];
+function buildSeal(){const sv=$("#seal");let h='<circle class="rim" r="64"/><circle class="rim" r="44"/>';
+ const pt=i=>{const a=-Math.PI/2+i*Math.PI/4;return[Math.cos(a)*54,Math.sin(a)*54]};
+ for(let i=0;i<8;i++){const j=(i+3)%8,[x1,y1]=pt(i),[x2,y2]=pt(j);h+=`<line class="ln" data-a="${i}" data-b="${j}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+ SEAL.forEach((k,i)=>{const[x,y]=pt(i);h+=`<circle class="nd" data-i="${i}" cx="${x}" cy="${y}" r="7"/>`});sv.innerHTML=h;paintSeal()}
+function paintSeal(){const sv=$("#seal");SEAL.forEach((k,i)=>{const n=sv.querySelector(`.nd[data-i="${i}"]`);const on=found.has(k[0]);n.style.fill=on?k[1]:"";n.style.filter=on?`drop-shadow(0 0 6px ${k[1]})`:""});
+ sv.querySelectorAll(".ln").forEach(l=>l.classList.toggle("lit",found.has(SEAL[+l.dataset.a][0])&&found.has(SEAL[+l.dataset.b][0])));
+ sv.classList.toggle("on",own.size===4);sv.classList.toggle("done",found.size>=8)}
+buildSeal();
+{const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
+function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
+function discover(name,x,y){if(found.has(name)||own.size<4)return;found.add(name);try{localStorage.setItem("skyFound",JSON.stringify([...found]))}catch(e){}burst(x,y);paintSeal();
+ if(found.size===8){setTimeout(()=>{app.classList.add("quake");$("#flash").style.opacity=.9;setTimeout(()=>$("#flash").style.opacity=0,250);setTimeout(()=>app.classList.remove("quake"),1000)},500)}}
+// タップで見つける
+let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
+app.addEventListener("pointerup",e=>{if(!tap)return;const r=app.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12){tap=null;return}tap=null;
+ const h=HITS.filter(t=>Math.hypot(t.x-x,t.y-y)<t.r).sort((a,b)=>a.r-b.r)[0];if(h)discover(h.name,x,y)},true);
 function exPos(){const d=new Date();return EX.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
 let X=exPos();setInterval(()=>X=exPos(),30000);
 function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
@@ -109,16 +145,23 @@ function frame(){
   cx.strokeStyle="rgba(140,170,255,.35)";cx.lineWidth=1.5;cx.stroke();
   // 地面を暗く
   const g=proj([B.f[0],B.f[1],-1]);}
+ HITS=[];
  // 足元の地球
- {const q=proj([0,0,-1]);const im=IMG.earth;if(q.z>0&&im.complete){const r=W*1.1*Math.min(1.6,q.z*1.2);cx.globalAlpha=Math.min(1,q.z*1.5);cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.globalAlpha=1}}
- if(own.size===4)X.forEach(p=>{const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r;cx.drawImage(im,q.x-r,q.y-r,r*2,r*2)}});
+ {const q=proj([0,0,-1]);if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r:W*1.1*Math.min(1.6,q.z*1.2)});const im=IMG.earth;if(q.z>0&&im.complete){const r=W*1.1*Math.min(1.6,q.z*1.2);cx.globalAlpha=Math.min(1,q.z*1.5);cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.globalAlpha=1}}
+ if(own.size===4)X.forEach(p=>{const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r;cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
+ // 第9惑星（8つ見つけた人だけ）
+ if(found.size>=8){const d=new Date(),h=Astronomy.Horizon(d,obs,P9.ra,P9.dec,"normal"),az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180,v=[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)];const q=proj(v),im=IMG.p9;
+  if(q.z>0&&im.complete){const r=W*.2,pu=1+Math.sin(performance.now()/500)*.05;cx.save();cx.shadowColor="#8affc1";cx.shadowBlur=40;cx.drawImage(im,q.x-r*pu,q.y-r*pu,r*2*pu,r*2*pu);cx.restore()}
+  P9.v=v;const ar=$("#a_p9"),vis=q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H;
+  if(vis)ar.style.display="none";else{let dx=dot(v,B.r),dy=-dot(v,B.u);const ang=Math.atan2(dy,dx),T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
+   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}}
  const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
-  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=p.alt<0?.55:1;ar.style.display="none"}
+  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=p.alt<0?.55:1;ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
   else{el.style.display="none";// 画面の端に方向の印
    let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
-   const T=180,Bt=H-140,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
+   const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
    ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}});
  if(qs.has("test"))$("#test").textContent=P.map(p=>`${p.body.padEnd(8)} az${p.az.toFixed(0).padStart(4)} alt${p.alt.toFixed(0).padStart(4)}`).join("\n")+`\nsensor:${sensor} off:${azOff.toFixed(0)}`;
  requestAnimationFrame(frame)}
