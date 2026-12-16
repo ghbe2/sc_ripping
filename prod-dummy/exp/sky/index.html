@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex">
-<title>第九惑星</title>
+<title>第旧惑星コンパス</title>
 <script src="astronomy.browser.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -23,9 +23,10 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
 .top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
 .top .cnt{font-weight:900;font-size:16px;color:#9a8db6}
-.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
 .feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
 .feat .fn{font-size:17px;font-weight:900}
+.feat .av{text-decoration:none;width:38px;height:38px;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 #go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;border:0;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:20;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
 #go::before,#go::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:ring 2.4s ease-out infinite}
 #go::after{animation-delay:1.2s}
@@ -40,8 +41,8 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 <div id="app">
  <canvas id="sky"></canvas>
  <div id="layer"></div>
- <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">第九惑星</span><span class="t2">PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
- <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span></div>
+ <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">第旧惑星コンパス</span><span class="t2">PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span><a class="av" href="https://x.com/haiz_ai" target="_blank" rel="noopener" aria-label="廃材 on X">𝕏</a></div>
  <div id="veil"></div>
  <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
  <div id="test"></div>
@@ -66,6 +67,11 @@ let obs=new Astronomy.Observer(35.68,139.76,0);
 function pos(){const d=new Date();return PL.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");
  const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,az:h.azimuth,alt:h.altitude,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
 let P=pos();setInterval(()=>P=pos(),30000);
+// 4人そろうと出る、キャラなしの惑星（仮の球）
+const EX=[{body:"Jupiter",c:["#f3d9b0","#b98552"],r:.13},{body:"Uranus",c:["#d6f6f7","#6fc3cc"],r:.09},{body:"Neptune",c:["#9bb6ff","#2d4bb5"],r:.09},{body:"Pluto",c:["#efe2d2","#9c8670"],r:.05}];
+function exPos(){const d=new Date();return EX.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
+let X=exPos();setInterval(()=>X=exPos(),30000);
+function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 // DOM
 PL.forEach(p=>{const d=document.createElement("div");d.className="pl";d.id="p_"+p.id;d.innerHTML=`<img src="${p.img}" alt="">`;d.style.display="none";layer.appendChild(d);
  const a=document.createElement("div");a.className="ar";a.id="a_"+p.id;a.innerHTML=`<div class="b" style="background-image:url(${p.img})"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
@@ -102,6 +108,9 @@ function frame(){
   cx.strokeStyle="rgba(140,170,255,.35)";cx.lineWidth=1.5;cx.stroke();
   // 地面を暗く
   const g=proj([B.f[0],B.f[1],-1]);}
+ // 足元の地球（仮の球）
+ {const q=proj([0,0,-1]);if(q.z>0){const r=W*1.1*Math.min(1.6,q.z*1.2);const g=cx.createRadialGradient(q.x-r*.3,q.y-r*.3,r*.1,q.x,q.y,r);g.addColorStop(0,"#9fe3ff");g.addColorStop(.55,"#2f7fd6");g.addColorStop(1,"#0b2a66");cx.globalAlpha=Math.min(1,q.z*1.5);cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,r,0,7);cx.fill();cx.globalAlpha=1}}
+ if(own.size===4)X.forEach(p=>{const q=proj(p.v);if(q.z>0)ball(q.x,q.y,W*p.r,p.c)});
  const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
