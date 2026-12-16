@@ -26,8 +26,14 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
 .feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
 .feat .fn{font-size:17px;font-weight:900}
-#go{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.5);z-index:20;display:grid;place-items:center}
-#go svg{width:34px;height:34px}
+#go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;border:0;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:20;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+#go::before,#go::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:ring 2.4s ease-out infinite}
+#go::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+#go svg{width:68px;height:68px}
+#veil{position:absolute;inset:0;background:rgba(5,6,15,.55);z-index:15;transition:opacity .5s}
+#veil.hide{opacity:0;pointer-events:none}
 #go.hide{display:none}
 #test{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;font:10px monospace;color:#9ab;background:#0008;padding:4px 6px;border-radius:6px;white-space:pre;display:none}
 </style></head><body>
@@ -36,6 +42,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
  <div id="layer"></div>
  <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">第九惑星</span><span class="t2">PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span></div>
+ <div id="veil"></div>
  <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
  <div id="test"></div>
 </div>
@@ -108,7 +115,7 @@ function frame(){
 if(qs.has("test"))$("#test").style.display="block";
 requestAnimationFrame(frame);
 // 開始：向き・位置の許可
-$("#go").onclick=async()=>{$("#go").classList.add("hide");
+$("#go").onclick=async()=>{$("#go").classList.add("hide");$("#veil").classList.add("hide");
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const s=await DeviceOrientationEvent.requestPermission();if(s!=="granted")throw 0}
   if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onOri);else addEventListener("deviceorientation",onOri)}catch(e){}
  try{navigator.geolocation.getCurrentPosition(p=>{obs=new Astronomy.Observer(p.coords.latitude,p.coords.longitude,p.coords.altitude||0);P=pos()},()=>{},{enableHighAccuracy:false,timeout:8000})}catch(e){}
