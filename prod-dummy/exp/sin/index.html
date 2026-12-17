@@ -638,6 +638,7 @@ function refresh(wait){
 const okk=k=>cards[k]._p===tp(k)&&cards[k]._fr===tfr(k),snap=()=>[1,2,3,4,5,6,7].map(okk);
 function flash(c){c.classList.remove("ok");void c.offsetWidth;c.classList.add("ok");setTimeout(()=>c.classList.remove("ok"),1600)}
 function settleNew(was,delay){setTimeout(()=>{if(done())return;for(let k=1;k<=7;k++)if(!was[k-1]&&coinOk(k))flash(cards[k])},delay)}
+function imgsReady(){if(!imgsReady.p)imgsReady.p=Promise.race([Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,2500))]);return imgsReady.p}
 function autoSolve(){
  if(solving||done())return;solving=true;document.body.classList.remove("manual");endCoach();
  const go=()=>{
@@ -645,7 +646,8 @@ function autoSolve(){
   let n=0;for(let k=1;k<=7;k++)if(cards[k]._fr!==tfr(k)){flipTo(cards[k],tfr(k),n*140);n++}
   setTimeout(()=>{solving=false;fogHold=false;refresh(0)},n?1500+n*140:0);
  };
- go();
+ // 本の絵を描き終えてから動かす（読み込み途中だとコマ落ちして動きが見えない）
+ imgsReady().then(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));
 }
 {const ctl=$("ctl2");let rt=0;
  const openLow=()=>{ctl.classList.add("open");cfog.classList.add("open");clearTimeout(rt);rt=setTimeout(()=>{ctl.classList.remove("open");cfog.classList.remove("open")},6000)};
@@ -822,7 +824,7 @@ addEventListener("pageshow",e=>{if(e.persisted){fogMask();sinkCtl()}});
 addEventListener("resize",()=>{if(innerWidth===W0)return;W0=innerWidth;H0=innerHeight;layout(true);sinkCtl()});
 
 do{for(let i=6;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}for(let k=1;k<=7;k++){const c=cards[k];c._fr=Math.random()<.5;c._R=c._fr?0:180}applyPos(false)}while(done()||okk((td-1)%7+1)); // 開いた時点で、今日の巻がヒントどおりの場所・向きにあることはない
-layout(true);refresh(0);sinkCtl();
+layout(true);refresh(0);sinkCtl();imgsReady();
 if(!/(github\.io|sugarcage\.pet|localhost)$/.test(location.hostname)){ // 試験パネルはアーティファクトでだけ
  const tp_=document.createElement("div");tp_.className="owntest";document.body.appendChild(tp_);
  const draw=()=>{tp_.innerHTML="<span>所持 "+OWN.filter(Boolean).length+"/7</span>"+[1,2,3,4,5,6,7].map(k=>'<button data-k="'+k+'" class="'+(OWN[k-1]?"":"off")+'">'+SN[k].sin+'</button>').join("")+'<button data-a="1">全部</button><button data-a="0">1冊</button>'};
