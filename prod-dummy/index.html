@@ -492,7 +492,7 @@ const L=JA?{
   goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（U・P・S・C・D・B賞）から1枚。<br>シルバー10枚でゴールド1枚。",
   gInfo:(g,n)=>`ゴールド ${g}　／　候補 ${n} 作品`,useGold:"ゴールドで開ける",noneLeft:"S・C・D賞はすべて持っています",
   toGold:"シルバー10枚 → ゴールド",get lastCandy(){return TC_ICON+" "+TC_JA},thiefPick:"TAKE IT",thiefWait:"あとで",get thiefLost(){return "おしい！"+TC_JA+"はほかの人に…"},artistLink:"作者ページ",
-  shareText:(n,line,last)=>`${last?TC_ICON+TC_JA+"\n":""}${line}\n#しゅがけくじ`
+  shareText:nm=>`${nm?nm+"が出た\n":""}#しゅがけリップサービス`
 }:{
   lastTo:"LAST CANDY in",prizes:"Prizes",refill:"Refill",empty:"No pulls left",
   note:"All prizes are collab art by our followers (samples for now). One box shared by everyone.<br>Prizes: O, P, S, C and D.",
@@ -505,7 +505,7 @@ const L=JA?{
   goldTitle:"Gold Pack",goldDesc:"1 card from works you don't own yet (P/S/C/D/B).<br>10 silver = 1 gold.",
   gInfo:(g,n)=>`Gold ${g}  /  ${n} possible`,useGold:"Open with gold",noneLeft:"You own every S/C work",
   toGold:"10 silver → gold",get lastCandy(){return TC_ICON+" "+TC_EN},thiefPick:"TAKE IT",thiefWait:"later",get thiefLost(){return "So close! Someone else got the "+TC_EN+"…"},artistLink:"Artist page",
-  shareText:(n,line,last)=>`${last?TC_ICON+" "+TC_EN+"\n":""}${line}\n#SugarCageKuji`
+  shareText:nm=>`${nm?"Got "+nm+"!\n":""}#しゅがけリップサービス`
 };
 document.documentElement.lang=JA?"ja":"en";
 document.querySelectorAll("[data-t]").forEach(e=>{const v=L[e.dataset.t];if(typeof v==="string")e.innerHTML=v;});
@@ -1047,13 +1047,14 @@ async function makeShare(list,nNew,have,tk){
     await drawCard(rest[i],ox+col*(cw+gap),gy+row*(ch+40+gap),cw,ch,false);}
   x.textAlign="center";x.fillStyle="#fff";x.font="900 60px system-ui,sans-serif";
   
-  x.fillStyle="rgba(255,255,255,.55)";x.font="700 30px system-ui,sans-serif";x.fillText(JA?"#しゅがけくじ":"#SugarCageKuji",Wc/2,Hc-34);
+  x.fillStyle="rgba(255,255,255,.55)";x.font="700 30px system-ui,sans-serif";x.fillText("#しゅがけリップサービス",Wc/2,Hc-34);
   return await new Promise(res=>c.toBlob(res,"image/png"));
 }
 async function doShare(){
-  const cnt={};results.forEach(r=>{if(!r.silver)cnt[r.tier]=(cnt[r.tier]||0)+1;});
-  const line=TIERS.filter(t=>cnt[t]).map(t=>`${TL(t)}${JA?"賞":""}×${cnt[t]}`).join(" ");
-  const text=L.shareText(results.length,line,results.some(r=>r.thief));
+  // 一番レアな1つだけを名前で出す（ピロートークが最優先）
+  const rs=results.filter(r=>!r.silver),best=rs.find(r=>r.thief)||rs.slice().sort((a,b)=>RANK(a.tier)-RANK(b.tier))[0];
+  const nm=best?(best.thief?THIEF.title:(best.work||WORKS.find(w=>w.tier===best.tier)||{}).title||""):"";
+  const text=L.shareText(nm.replace(/（.*$/,best&&best.work?"$&":""));
   const done=()=>{skipWait();};
   // シェアは𝕏専用：いつも𝕏の投稿画面を開く
   window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SITE_URL),"_blank","noopener");done();
@@ -1074,7 +1075,7 @@ document.querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>{const k=b.dat
 const ready=()=>me.draws>0||Date.now()>=me.next;
 const canSkip=()=>!ready()&&!me.links[me.cycle+"share"];
 function skipWait(){if(!me.links[me.cycle+"share"]){me.links[me.cycle+"share"]=1;me.next=0;saveMe();}refreshWait();}
-async function shareInvite(){const text=JA?"しゅがけ1万人記念「リップサービス」、引いてみて！\n#しゅがけくじ":"Try Sugar Cage RIP SERVICE!\n#SugarCageKuji";
+async function shareInvite(){const text=JA?"しゅがけ1万人記念「リップサービス」、引いてみて！\n#しゅがけリップサービス":"Try Sugar Cage RIP SERVICE!\n#しゅがけリップサービス";
   let ok=false;{window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SITE_URL),"_blank","noopener");ok=true;}
   if(ok)skipWait();}
 function refreshWait(){const left=me.next-Date.now(),w=!ready();
