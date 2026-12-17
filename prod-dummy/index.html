@@ -530,7 +530,7 @@ const Remote={ok:false,cache:null,fs:null,db:null,ref:null,listeners:[],
       const last=Store.total({left})===0;
       const next=last?{...Store.fresh(s.round+1),feed:[...feed,{t:"TC",at:now}].slice(-16)}:{round:s.round,left,feed};
       tx.set(this.ref,next);this.cache=next;return{res:out,last,round:s.round};});}};
-const Store={key:"dummy_box_v8",
+const Store={key:"dummy_box_v9",
   load(){if(Remote.ok&&Remote.cache)return{round:Remote.cache.round,left:{...Remote.cache.left}};try{const s=JSON.parse(localStorage.getItem(this.key));if(s&&s.left)return s;}catch(e){}return this.fresh(1);},
   fresh(round){const left={};TIERS.forEach(t=>left[t]=PLAN[t].reduce((a,b)=>a+b,0));return{round,left};},
   save(s){try{localStorage.setItem(this.key,JSON.stringify(s));}catch(e){}},
@@ -728,6 +728,8 @@ const T={i:0,n:0,d:0,stopAt:1,stuckDone:false,path:null,scars:[],state:"idle",fl
 function newPath(x0){const p=[];let x=x0,v=0;for(let y=0;y<=PH+5;y+=5){v+=(Math.random()-.5)*1.6;v*=.85;x+=v+(Math.random()-.5)*1.4;x=Math.max(PW*.38,Math.min(PW*.9,x));p.push(x);}return p;}
 const pxOf=(path,y)=>{const f=Math.max(0,Math.min(PH,y))/5,i=Math.floor(f),t=f-i,a=path[i],b=path[Math.min(path.length-1,i+1)];return a*(1-t)+b*t;};
 const px=y=>pxOf(T.path,y);
+// 演出の段階：O・A賞＝最大（A）、D賞＝2段目（B）、H賞＝3段目（C）、ピロートーク＝最大。ほかは演出なし
+const FXL={A:"A",B:"A",D:"B",I:"C",TC:"A"},fxLv=t=>FXL[t]||"";
 const AURA=(t,tier)=>({TC:`hsl(${(t/4)%360},85%,78%)`,A:`hsl(${(t/4)%360},85%,78%)`,B:"#efc35a",C:"#f2a7b8"}[tier]);
 function startTear(n){
   if(!isGold&&!isThief){me.draws-=n;saveMe();renderTop();}
@@ -762,7 +764,7 @@ function drawTear(t){
     const slide=kOut*SLIDE;const r=T.result;
     ctx.save();
     if(T.state!=="out"){ctx.beginPath();ctx.moveTo(px(0)+1,4);for(let y=4;y<=fy;y+=5)ctx.lineTo(px(y)+1,y);ctx.lineTo(PW-3,fy);ctx.lineTo(PW-3,4);ctx.closePath();ctx.clip();}
-    const glow=r&&("AB".includes(r.tier)||r.thief)&&T.state==="out";if(glow){ctx.shadowColor=AURA(t,r.thief?"A":r.tier);ctx.shadowBlur=(r.tier==="A"?44:34)*(0.85+0.15*Math.sin(t/120));}
+    const L=r&&fxLv(r.thief?"TC":r.tier),glow=r&&L&&T.state==="out";if(glow){ctx.shadowColor=AURA(t,L);ctx.shadowBlur=(L==="A"?44:34)*(0.85+0.15*Math.sin(t/120));}
     if(!(T.state==="out"&&T.out>.57)){const bk=backOf(T.result||PRE[0]);ctx.drawImage(bk,cx+slide,cy,CW,CH);if(glow)ctx.drawImage(bk,cx+slide,cy,CW,CH);}
     ctx.restore();
   }
@@ -799,7 +801,7 @@ function drawTear(t){
     const x0=PX+(-PW*.45+cx+SLIDE+CW/2)*SC,y0=PY+(cy+CH/2)*SC,x1=m.left-cr.left+m.width/2,y1=m.top-cr.top+m.height/2;
     const s0=SC,s1=m.width/CW,sc=s0+(s1-s0)*k;
     ctx.save();ctx.translate(bez(x0,x0+30,x1,k),bez(y0,y0+10,y1,k));ctx.rotate((T.i%2?.08:-.06)*k);ctx.scale(sc,sc);
-    const r=T.result,gl=r&&("AB".includes(r.tier)||r.thief);if(gl){ctx.shadowColor=AURA(t,r.thief?"A":r.tier);ctx.shadowBlur=34;}
+    const r=T.result,gl=r&&fxLv(r.thief?"TC":r.tier);if(gl){ctx.shadowColor=AURA(t,gl);ctx.shadowBlur=34;}
     ctx.drawImage(backOf(r),-CW/2,-CH/2,CW,CH);if(gl)ctx.drawImage(backOf(r),-CW/2,-CH/2,CW,CH);ctx.restore();
   }
 }
@@ -810,7 +812,7 @@ function loopT(t){const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
     T.d=Math.min(1,T.d+dt*(T.rush?1.5:2.2));T.shake=Math.min(T.rush?9:4,T.shake+(T.rush?1.4:.6));const now=performance.now();if(now-(T.lastRip||0)>(T.rush?30:45)){sfx.rip(T.rush?1:.7);if(T.rush)sfx.rip(.8);T.lastRip=now;}
     if(T.d>=1){if(T.rush)openRest();else finishPack();}}
   if(T.state==="flying"){T.fly=Math.min(1,T.fly+dt*2.6);if(T.fly>=1&&T.result){T.state="out";T.out=0;onCardStart();}}
-  if(T.state==="out"&&!T.hold&&!T.done){const sp=T.result&&"AB".includes(T.result.tier)&&T.out>.5&&T.out<.56?.25:1;T.out=Math.min(1,T.out+dt*.95*sp);if(T.out>=1&&!T.done){T.done=true;onCardEnd();}}
+  if(T.state==="out"&&!T.hold&&!T.done){const sp=T.result&&fxLv(T.result.tier)&&T.out>.5&&T.out<.56?.25:1;T.out=Math.min(1,T.out+dt*.95*sp);if(T.out>=1&&!T.done){T.done=true;onCardEnd();}}
   if($("scTear").classList.contains("on"))drawTear(t);
   requestAnimationFrame(loopT);}
 const loc=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-PX)/SC,(e.clientY-r.top-PY)/SC];};
@@ -838,10 +840,10 @@ async function finishPack(){if(T.state!=="idle")return;
   else{r=PRE.shift()||{tier:"H"};if(KUJI_DEBUG&&window.__ft){r.ticket=window.__ft;window.__ft=null;}}
   if(KUJI_DEBUG&&window.__tier){r.tier=window.__tier;window.__tier=null;}T.result=r;results.push(r);renderTop();}
 function onCardStart(){
-  const r=T.result;if(r.thief){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,"A",1.4);}if("AB".includes(r.tier)){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,r.tier,1);}if("AB".includes(r.tier))setTimeout(()=>sfx.aura(r.tier),350);
+  const r=T.result;if(r.thief){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,"A",1.4);}if(!r.thief&&fxLv(r.tier)){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,fxLv(r.tier),1);setTimeout(()=>sfx.aura(fxLv(r.tier)),350);}
 }
 function onCardEnd(){
-  const r=T.result,tier=r.tier,shine="AB".includes(tier);
+  const r=T.result,tier=fxLv(r.thief?"TC":r.tier),shine=!!tier;
   const c=document.createElement("div");c.className="sc"+""+(shine?" aura-"+tier:"");c.style.transform=`rotate(${(T.i%2?.08:-.06)*57}deg)`;$("stack").appendChild(c);
   const sl=$("tslots").children[T.i];sl.className="c"+(shine?" aura-"+tier:"");
   T.i++;if(T.i<T.n){if(T.rush){T.layers=T.n-T.i-1;setTimeout(()=>{nextPack();T.auto=true;},120);}else setTimeout(nextPack,120);}else setTimeout(startReveal,600);}
@@ -854,7 +856,7 @@ async function openRest(){
   const cx=cr.left-dv.left+PX+PW*SC/2,cy=cr.top-dv.top+PY+PH*SC/2,k0=T.i;
   for(let i=k0;i<T.n;i++){
     const r=PRE.shift()||{tier:"H"};results.push(r);
-    const tier=r.tier,shine="AB".includes(tier),j=i-k0;
+    const tier=fxLv(r.thief?"TC":r.tier),shine=!!tier,j=i-k0;
     const f=document.createElement("div");f.className="sc fly"+""+(shine?" aura-"+tier:"");
     f.style.cssText=`position:absolute;width:96px;height:134px;left:${cx-48}px;top:${cy-67}px;z-index:30;transform:scale(1.6) rotate(${(Math.random()-.5)*30}deg);opacity:0`;
     $("scTear").appendChild(f);
@@ -870,7 +872,7 @@ async function openRest(){
 }
 /* ================= ④ めくる（テーブル） ================= */
 let opened=0,flipping=false,auto=false,cards=[],dealing=false;
-const isBig=c=>"AB".includes(c.r.tier)||c.r.thief;
+const isBig=c=>!!fxLv(c.r.tier)||c.r.thief;
 const freeOf=t=>WORKS.filter(w=>w.tier===t&&!me.coll[w.id]);
 function slipHTML(r,dup){const w=r.work;if(r.thief)return `<div class="slip thief"><div class="tier">${TC_ICON}<small>${TC_EN}</small></div><div class="thumb" style="background-image:url(${w.img})"></div><div class="nm">${w.title}</div><span class="nw">NEW</span></div>`;
   const pool=w?[w]:freeOf(r.tier);
@@ -890,7 +892,7 @@ function startReveal(){
     if(!dup){if(free.length===1&&used[t]===0)r.work=free[0];used[t]++;}else{const own=WORKS.filter(w=>w.tier===t&&me.coll[w.id]);r.work=own[Math.floor(Math.random()*own.length)]||WORKS.find(w=>w.tier===t);}r.silver=dup;return{r,dup,i};});
   cards.forEach((c,i)=>{const col=i%cols,row=Math.floor(i/cols);const inRow=Math.min(cols,n-row*cols);const offx=(cols-inRow)*(cw+gx)/2;
     const x=gx+col*(cw+gx)+offx+(Math.random()-.5)*10,y=top+row*gapY+(Math.random()-.5)*10,rot=(Math.random()-.5)*14;
-    const t=c.r.tier,aura=isBig(c)?(c.r.thief?"aura-A":"aura-"+t):"";
+    const t=c.r.tier,aura=isBig(c)?(c.r.thief?"aura-A":"aura-"+fxLv(t)):"";
     const d=document.createElement("div");d.className="tc";d.style.cssText=`left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;transform:rotate(${rot}deg);font-size:${cw/6.5}px`;
     d.innerHTML=`<div class="in"><div class="f bk ${aura}"></div><div class="f fr">${slipHTML(c.r,c.dup)}</div></div>`;
     d.onclick=()=>{if(dealing)return;if(d.classList.contains("open")){if(c.r.work)showZoom(c.r,false);}else flipCard(c,d);};c.el=d;tb.appendChild(d);
@@ -912,14 +914,14 @@ function flipCard(c,d){
 }
 // 上位賞：心音に合わせてゆっくり開き、最後に一気に返す
 function drama(r,done,dup){
-  const w=r.work,t=r.tier,beats=t==="A"||t==="TC"?8:t==="B"?6:4,len=t==="A"||t==="TC"?3.5:t==="B"?2.5:1.6,tail=0;
-  const d=$("drama"),inn=$("dIn"),aura=t==="A"||r.thief?"aura-A":"aura-"+t;
+  const w=r.work,t=r.tier,L=fxLv(r.thief?"TC":t)||"C",beats=L==="A"?8:L==="B"?6:4,len=L==="A"?3.5:L==="B"?2.5:1.6,tail=0;
+  const d=$("drama"),inn=$("dIn"),aura="aura-"+L;
   $("dFront").innerHTML=slipHTML(r,dup);
   $("dCap").innerHTML=w?`<b>${w.title}</b><br>${w.artist}`:`<b>${TL(t)}</b>`;
   inn.className="in "+aura;inn.style.transition="none";inn.style.transform="rotateY(0deg) scale(.9)";
   d.className="drama on";ac();
   const t0=performance.now();let pulse=0,bi=0,fin=false;
-  const LV=t==="A"||t==="TC"?"A":t==="B"?"B":"C";
+  const LV=L;
   if(HEART_ON&&!file("heart",1,len))BEATS.slice(0,beats).forEach(b=>osc(60,.18,{gain:.5,to:40,when:b}));
   if(REVEAL_HIT)setTimeout(()=>file("big",.9),Math.max(0,(len-REVEAL_HIT)*1000)); // 膨らむ音は、山が返す瞬間に来るよう先に鳴らす
   const SK="susp"+LV;if(BUF[SK]&&!HEART_ON){const sd=BUF[SK].duration;setTimeout(()=>file(SK,.9,sd>len?len:0),Math.max(0,(len-sd)*1000));} // 焦らし：段階ごとの音を、返す瞬間に鳴り終わるよう逆算して鳴らす
@@ -930,7 +932,7 @@ function drama(r,done,dup){
     if(e<len){inn.style.transform=`translate(${jx}px,${jy}px) rotateY(${ang}deg) scale(${.9+pulse+k*.06})`;requestAnimationFrame(step);}
     else if(e<len+.42){ // 開いてきた勢いのまま、止まらずに返す（速度を引き継ぐ）
       const q=(e-len)/.42,v0=120/len*.42/120,ez=q<1?1-Math.pow(1-q,2.2):1,a2=60+120*Math.max(ez,q*v0);
-      if(!fin){fin=true;inn.className="in";d.className="drama on lit";if(!REVEAL_HIT&&!file("big"+LV,.9))sfx.big(t==="TC"?"A":t);confetti(t==="A"||r.thief?120:45);}
+      if(!fin){fin=true;inn.className="in";d.className="drama on lit";if(!REVEAL_HIT&&!file("big"+LV,.9))sfx.big(L);confetti(L==="A"?120:L==="B"?60:30);}
       inn.style.transform=`rotateY(${Math.min(180,a2)}deg) scale(${.96+.04*q})`;requestAnimationFrame(step);}
     else{inn.style.transform="rotateY(180deg) scale(1)";
       d.onclick=()=>{d.className="drama";d.onclick=null;done&&done();};}
@@ -986,7 +988,7 @@ $("car").addEventListener("scroll",()=>requestAnimationFrame(onCar),{passive:tru
   car.addEventListener("pointerup",end);car.addEventListener("pointercancel",end);
   addEventListener("keydown",e=>{if(!$("scSelect").classList.contains("on"))return;if(e.key==="ArrowRight")go(selIdx+1);if(e.key==="ArrowLeft")go(selIdx-1);});})();
 $("bPick").onclick=()=>{const w=selList[selIdx];if(!w||me.coll[w.id])return;ac();const k=$("car").children[selIdx];k.classList.add("got");sfx.pull();setTimeout(()=>choose(w,false),420);};
-function choose(w,autoPick){selCur.work=w;me.coll[w.id]=1;saveMe();if(autoPick)nextSelect();else{sfx.aura&&"AB".includes(selCur.tier)&&sfx.aura(selCur.tier);nextSelect();}}
+function choose(w,autoPick){selCur.work=w;me.coll[w.id]=1;saveMe();if(autoPick)nextSelect();else{sfx.aura&&fxLv(selCur.tier)&&sfx.aura(fxLv(selCur.tier));nextSelect();}}
 
 /* ================= ⑥ リザルト（全部のせて1枚でシェア） ================= */
 let shareBlob=null;
@@ -1010,11 +1012,11 @@ function showResult(){if(MAIN){results=MAIN.concat(results);MAIN=null;THIEF_PEND
   $("bShare").innerHTML=`${L.share}<small id="sS"></small>`;
   shareBlob=null;makeShare(list,nNew,have,tk).then(b=>shareBlob=b);
   $("bShare").onclick=doShare;setAgain();$("rStat").onclick=()=>openColl();
-  if(hero&&!hero.silver&&hero.tier==="A")setTimeout(()=>confetti(40),800);
+  if(hero&&!hero.silver&&fxLv(hero.tier)==="A")setTimeout(()=>confetti(40),800);
   $("rHero").querySelectorAll("[data-z]").forEach(e=>e.onclick=()=>showZoom(hero,false));
   [...$("rGrid").children].forEach((e,i)=>{const r=rest[i];if(!r.silver)e.firstElementChild.onclick=()=>showZoom(r,false);});
 }
-function resCard(r,big){const w=r.work||WORKS.find(x=>x.tier===r.tier)||{img:""},t=r.tier,glow="AB".includes(t)?" g"+t:"";
+function resCard(r,big){const w=r.work||WORKS.find(x=>x.tier===r.tier)||{img:""},t=r.tier,glow=fxLv(t)?" g"+fxLv(t):"";
   const cap=`<span class="tg">${r.thief?TC_ICON+" "+TC_EN:TL(t)}</span>`;
   return `<div class="rcd${glow}${big?" big":""}${frameCls(r,r.silver).replace(" fx","")}" data-z style="background-image:url(${w.img})"></div>${cap}`;}
 function loadImg(src){return new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});}
@@ -1118,7 +1120,7 @@ function onBox(d,prev){
   const card=$("iCard").getBoundingClientRect(),dr=DR();
   const gone=packs.slice(packs.length-drop);gone.forEach((p,i)=>setTimeout(()=>p.classList.add("gone"),i*700));
   fresh.forEach((e,i)=>setTimeout(()=>{const cand=(gone.length?gone:packs).filter(p=>{const r=p.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;return !(sc.classList.contains("intro")&&cx>card.left-30&&cx<card.right+30&&cy>card.top-30&&cy<card.bottom+30)&&cy>dr.top+110&&cy<dr.bottom-110;});
-      const p=cand[Math.floor(Math.random()*cand.length)];if(!p)return;const r=p.getBoundingClientRect(),top="AB".includes(e.t)||e.t==="TC";
+      const p=cand[Math.floor(Math.random()*cand.length)];if(!p)return;const r=p.getBoundingClientRect(),top=fxLv(e.t)==="A";
       const tg=document.createElement("div");tg.className="ltag"+(top?" top":"");tg.textContent=e.t==="TC"?`${TC_ICON} ${TC_EN}`:`${e.t}`;
       tg.style.left=Math.max(60,Math.min(dr.width-60,r.left-dr.left+r.width/2))+"px";tg.style.top=(r.top-dr.top+r.height/2)+"px";sc.appendChild(tg);setTimeout(()=>tg.remove(),2400);},i*700));}
 Remote.listeners.push(onBox);

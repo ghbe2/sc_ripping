@@ -20,7 +20,7 @@ for name in ["index.html","prizes.js"]:
         assert "async init(){return false;" in s
         s=s.replace("async init(){return false;","async init(){")
         s=s.replace('fs.doc(this.db,"kuji","box")','fs.doc(this.db,"kuji","box2")')
-        s=s.replace('Store={key:"dummy_box_v8"','Store={key:"kuji_box_local_v1"')
+        s=s.replace('Store={key:"dummy_box_v9"','Store={key:"kuji_box_local_v1"')
     open(os.path.join(R,name),"w",encoding="utf-8").write(keys(s))
 # 2) 景品画像と体験ページ
 for d in ["p","exp"]:
