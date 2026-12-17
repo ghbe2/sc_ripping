@@ -41,8 +41,9 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #mode svg{width:24px;height:24px}
 .lt{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:14px;z-index:12;pointer-events:none}
 .lt.on{display:flex}
-.lt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s,box-shadow .3s}
-.lt i.on{background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 16px 4px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.33s)}
+.lt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s,box-shadow .3s,opacity .3s}
+.lt i.here{background:var(--c);opacity:.38}
+.lt i.on{opacity:1;background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 16px 4px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.33s)}
 .lt i.pop{animation:pop .6s ease-out}
 .lt.done i.on{animation:tw .9s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
 @keyframes tw{50%{filter:brightness(1.5);transform:scale(1.15)}}
@@ -102,13 +103,12 @@ const BIMG={Mercury:"mercury.webp",Venus:"venus.webp",Mars:"mars.webp",Saturn:"s
 function buildSeal(){$("#lt").innerHTML=SEAL.map((k,i)=>`<i data-k="${k[0]}" style="--c:${k[1]};--i:${i}"></i>`).join("")}
 const COL=Object.fromEntries(SEAL);let pend=null;
 const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆"};
-function paintSeal(){const l=$("#lt");l.classList.add("on");l.classList.toggle("done",found.size>=8);l.querySelectorAll("i").forEach(d=>d.classList.toggle("on",found.has(d.dataset.k)&&d.dataset.k!==pend))}
+function paintSeal(){const l=$("#lt");l.classList.add("on");l.classList.toggle("done",found.size>=8);const here=new Set([...P.filter(p=>own.has(p.id)).map(p=>p.body),...shown.keys()]);l.querySelectorAll("i").forEach(d=>{const k=d.dataset.k,on=found.has(k)&&k!==pend;d.classList.toggle("on",on);d.classList.toggle("here",!on&&here.has(k))})}
 buildSeal();paintSeal();
-["Earth","Jupiter","Uranus","Neptune"].forEach(b=>{const a=document.createElement("div");a.className="ar";a.id="a_"+b;a.innerHTML=`<div class="b" style="background-image:url(${b.toLowerCase()}.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
 {const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
 function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
 function fly(name,x,y){const d=$(`#lt i[data-k="${name}"]`);pend=name;paintSeal();const r=d.getBoundingClientRect(),a=app.getBoundingClientRect(),s=document.createElement("div");s.className="spk";s.style.background=COL[name];s.style.boxShadow=`0 0 10px 4px ${COL[name]}`;s.style.transform=`translate(${x}px,${y}px)`;app.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${r.left-a.left+r.width/2}px,${r.top-a.top+r.height/2}px) scale(.8)`}));setTimeout(()=>{s.remove();if(pend===name)pend=null;paintSeal();d.classList.add("pop");setTimeout(()=>d.classList.remove("pop"),650)},720)}
-function discover(name,x,y){if(found.has(name))return;found.add(name);burst(x,y);fly(name,x,y);const nx=NEXT[name];if(nx&&!shown.has(nx))setTimeout(()=>shown.set(nx,performance.now()),450);
+function discover(name,x,y){if(found.has(name))return;found.add(name);burst(x,y);fly(name,x,y);const nx=NEXT[name];if(nx&&!shown.has(nx))setTimeout(()=>{shown.set(nx,performance.now());paintSeal()},450);
  if(found.size===8){setTimeout(()=>{app.classList.add("quake");$("#flash").style.opacity=.9;setTimeout(()=>$("#flash").style.opacity=0,250);setTimeout(()=>app.classList.remove("quake"),1000)},500)}}
 // タップで見つける
 let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
@@ -148,7 +148,6 @@ function frame(){
  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
  const B=camBasis(),F=(H/2)/Math.tan(30*Math.PI/180);// 縦の画角60度
  const proj=v=>{const z=dot(v,B.f);return{z,x:W/2+dot(v,B.r)/z*F,y:H/2-dot(v,B.u)/z*F}};
- const edge=(ar,v)=>{const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,q=proj(v);let dx=dot(v,B.r),dy=-dot(v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx),t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}
  {// 星空と地平線
   STARS.forEach(s=>{const p=proj(s.v);if(p.z>0.05&&p.x>-2&&p.x<W+2&&p.y>-2&&p.y<H+2){cx.fillStyle=`rgba(255,255,255,${.25+s.m*.6})`;cx.fillRect(p.x,p.y,s.m>.9?2:1,s.m>.9?2:1)}});
   cx.beginPath();let st=false;for(let a=0;a<=360;a+=2){const r=a*Math.PI/180,p=proj([Math.sin(r),Math.cos(r),0]);if(p.z>0.02){st?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);st=true}else st=false}
@@ -157,9 +156,8 @@ function frame(){
   const g=proj([B.f[0],B.f[1],-1]);}
  HITS=[];
  // 足元の地球
- if(shown.has("Earth")){const q=proj([0,0,-1]),k=pop("Earth"),ar=$("#a_Earth"),r=W*1.1*Math.min(1.6,q.z*1.2)*k;if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r});const im=IMG.earth;if(q.z>0&&im.complete){cx.globalAlpha=Math.min(1,q.z*1.5);if(found.has("Earth")){cx.shadowColor="rgba(120,200,255,.55)";cx.shadowBlur=40}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;cx.globalAlpha=1}
-  if(q.z>0.25&&q.y-r<H)ar.style.display="none";else edge(ar,[0,0,-1])}
- X.forEach(p=>{if(!shown.has(p.body))return;const q=proj(p.v),im=IMG[p.img.split(".")[0]],ar=$("#a_"+p.body),r0=W*p.r;if(q.z>0&&q.x>-r0&&q.x<W+r0&&q.y>-r0&&q.y<H+r0)ar.style.display="none";else edge(ar,p.v);if(q.z>0&&im.complete){const r=W*p.r*pop(p.body);if(found.has(p.body)){cx.shadowColor=COL[p.body];cx.shadowBlur=28}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
+ if(shown.has("Earth")){const q=proj([0,0,-1]),k=pop("Earth"),r=W*1.1*Math.min(1.6,q.z*1.2)*k;if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r});const im=IMG.earth;if(q.z>0&&im.complete){cx.globalAlpha=Math.min(1,q.z*1.5);if(found.has("Earth")){cx.shadowColor="rgba(120,200,255,.55)";cx.shadowBlur=40}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;cx.globalAlpha=1}}
+ X.forEach(p=>{if(!shown.has(p.body))return;const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r*pop(p.body);if(found.has(p.body)){cx.shadowColor=COL[p.body];cx.shadowBlur=28}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
  // 第9惑星（8つ見つけた人だけ）
  if(found.size>=8){const d=new Date(),h=Astronomy.Horizon(d,obs,P9.ra,P9.dec,"normal"),az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180,v=[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)];const q=proj(v),im=IMG.p9;
   if(q.z>0&&im.complete){const r=W*.2,pu=1+Math.sin(performance.now()/500)*.05;cx.save();cx.shadowColor="#c9b8ff";cx.shadowBlur=40;cx.drawImage(im,q.x-r*pu,q.y-r*pu,r*2*pu,r*2*pu);cx.restore()}
