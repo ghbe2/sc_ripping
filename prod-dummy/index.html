@@ -111,6 +111,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #scResult>*:not(.rbg){position:relative;z-index:1}
 #scResult .rbody{padding-bottom:96px}
 #scResult>.rbar{position:absolute}
+.rhd .rtop{width:44px;height:44px;margin-right:auto;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(42,27,82,.25)}.rhd .rtop+img{margin-right:auto}
 #scResult.on .rbg{animation:rFade .8s ease both}
 #scResult.on .rhd,#scResult.on .rstat,#scResult.on .rbar{animation:rUp .5s ease both;animation-delay:1.1s}
 #scResult.on #rHero{animation:rPop .7s cubic-bezier(.2,1.3,.3,1) both;animation-delay:.45s}
@@ -406,7 +407,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
     </div>
     <div class="scene" id="scResult">
       <div class="rbg"></div>
-      <div class="rhd"><img src="../assets/logo.png" alt=""></div>
+      <div class="rhd"><button class="cbk rtop" id="bTop" aria-label="top">×</button><img src="../assets/logo.png" alt=""></div>
       <div class="rbody"><div id="rHero"></div><div id="rGrid"></div></div>
       <div class="rstat" id="rStat"></div>
       <div class="rbar"><button class="btn" id="bShare"></button><button class="btn main" id="bAgain"></button></div>
@@ -1084,6 +1085,7 @@ $("bRoll").onclick=()=>{
     $("bRoll").disabled=false;
     if(n<=2&&cap-n>=1){dBonus=true;$("bRoll").textContent=L.bonus;$("dieSub").textContent=L.bonusNote;}
     else $("bRoll").textContent=L.go;});};
+$("bTop").onclick=()=>{ac();showIntro()};
 function showBox(){goldMode=false;scene("scCarton");buildCarton();$("scCarton").classList.add("idle");$("scCarton").classList.remove("intro");}
 function onBox(d,prev){
   const sc=$("scCarton"),tot=Store.total(d);if($("iLeft"))$("iLeft").textContent=tot;
