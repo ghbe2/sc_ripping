@@ -492,7 +492,7 @@ const L=JA?{
   goldTitle:"ゴールドパック",goldDesc:"まだ持っていない作品（U・P・S・C・D・B賞）から1枚。<br>シルバー10枚でゴールド1枚。",
   gInfo:(g,n)=>`ゴールド ${g}　／　候補 ${n} 作品`,useGold:"ゴールドで開ける",noneLeft:"S・C・D賞はすべて持っています",
   toGold:"シルバー10枚 → ゴールド",get lastCandy(){return TC_ICON+" "+TC_JA},thiefPick:"TAKE IT",thiefWait:"あとで",get thiefLost(){return "おしい！"+TC_JA+"はほかの人に…"},artistLink:"作者ページ",
-  shareText:(n,line,last)=>`しゅがけ1万人記念「リップサービス」で${n}パック開けた\n${line}${last?"\n"+TC_ICON+TC_JA:""}\n#しゅがけくじ`
+  shareText:(n,line,last)=>`${last?TC_ICON+TC_JA+"\n":""}${line}\n#しゅがけくじ`
 }:{
   lastTo:"LAST CANDY in",prizes:"Prizes",refill:"Refill",empty:"No pulls left",
   note:"All prizes are collab art by our followers (samples for now). One box shared by everyone.<br>Prizes: O, P, S, C and D.",
@@ -505,7 +505,7 @@ const L=JA?{
   goldTitle:"Gold Pack",goldDesc:"1 card from works you don't own yet (P/S/C/D/B).<br>10 silver = 1 gold.",
   gInfo:(g,n)=>`Gold ${g}  /  ${n} possible`,useGold:"Open with gold",noneLeft:"You own every S/C work",
   toGold:"10 silver → gold",get lastCandy(){return TC_ICON+" "+TC_EN},thiefPick:"TAKE IT",thiefWait:"later",get thiefLost(){return "So close! Someone else got the "+TC_EN+"…"},artistLink:"Artist page",
-  shareText:(n,line,last)=>`Opened ${n} packs in Sugar Cage RIP SERVICE\n${line}${last?"\n"+TC_ICON+" "+TC_EN:""}\n#SugarCageKuji`
+  shareText:(n,line,last)=>`${last?TC_ICON+" "+TC_EN+"\n":""}${line}\n#SugarCageKuji`
 };
 document.documentElement.lang=JA?"ja":"en";
 document.querySelectorAll("[data-t]").forEach(e=>{const v=L[e.dataset.t];if(typeof v==="string")e.innerHTML=v;});
@@ -1052,7 +1052,7 @@ async function makeShare(list,nNew,have,tk){
 }
 async function doShare(){
   const cnt={};results.forEach(r=>{if(!r.silver)cnt[r.tier]=(cnt[r.tier]||0)+1;});
-  const line=TIERS.filter(t=>cnt[t]).map(t=>`${TL(t)}×${cnt[t]}`).join(" ");
+  const line=TIERS.filter(t=>cnt[t]).map(t=>`${TL(t)}${JA?"賞":""}×${cnt[t]}`).join(" ");
   const text=L.shareText(results.length,line,results.some(r=>r.thief));
   const done=()=>{skipWait();};
   // シェアは𝕏専用：いつも𝕏の投稿画面を開く
