@@ -36,6 +36,11 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #veil{position:absolute;inset:0;background:rgba(5,6,15,.55);z-index:15;transition:opacity .5s}
 #veil.hide{opacity:0;pointer-events:none}
 #go.hide{display:none}
+#dial{position:absolute;left:50%;bottom:calc(-78px + env(safe-area-inset-bottom));width:236px;height:236px;margin-left:-118px;z-index:12;pointer-events:none;display:none;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.6))}
+#dial.on{display:block}
+#dial .g{font:700 15px serif;fill:#6b5326;text-anchor:middle;dominant-baseline:central;transition:fill .4s}
+#dial .g.got{fill:#fff6d2;filter:drop-shadow(0 0 4px #ffd36b)}
+#needle{transition:transform .25s ease-out}
 #badges{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:6px;z-index:12;pointer-events:none}
 #badges.on{display:flex}
 .bd{width:36px;height:36px;border-radius:50%;background:center/cover no-repeat;filter:grayscale(1) brightness(.28);box-shadow:0 0 0 2px rgba(255,255,255,.18);transition:filter .3s}
@@ -61,6 +66,10 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
  <div id="veil"></div>
  <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
  <div id="badges"></div>
+ <svg id="dial" viewBox="-118 -118 236 236"><defs><radialGradient id="br" cx="40%" cy="35%"><stop offset="0" stop-color="#f6dc93"/><stop offset=".6" stop-color="#d1a752"/><stop offset="1" stop-color="#9a7431"/></radialGradient></defs>
+  <circle r="114" fill="url(#br)"/><circle r="104" fill="none" stroke="#7d5d27" stroke-width="2"/><circle r="74" fill="#c99d48" stroke="#7d5d27" stroke-width="1.5"/>
+  <g id="ticks"></g><g id="glyphs"></g>
+  <g id="needle"><path d="M0-66 L7 0 L0 10 L-7 0Z" fill="#3b2a12"/><circle r="9" fill="#7d5d27" stroke="#f6dc93" stroke-width="2"/></g></svg>
  <button id="mode" aria-label="切り替え"></button>
  <div id="flash"></div>
  <div id="test"></div>
@@ -95,11 +104,17 @@ const P9={ra:4.0,dec:3.0};// 第9惑星の予測（おうし座〜オリオン�
 let HITS=[];
 const BIMG={Mercury:"mercury.webp",Venus:"venus.webp",Mars:"mars.webp",Saturn:"saturn.webp",Earth:"earth.webp",Jupiter:"jupiter.webp",Uranus:"uranus.webp",Neptune:"neptune.webp"};
 function buildSeal(){$("#badges").innerHTML=SEAL.map((k,i)=>`<div class="bd" data-k="${k[0]}" style="--i:${i};background-image:url(${BIMG[k[0]]});background-position:${["Earth","Jupiter","Uranus","Neptune"].includes(k[0])?"center":"center 78%"};background-size:${["Earth","Jupiter","Uranus","Neptune"].includes(k[0])?"cover":"260%"}"></div>`).join("");paintSeal()}
-function paintSeal(){const bs=$("#badges");bs.querySelectorAll(".bd").forEach(d=>d.classList.toggle("got",found.has(d.dataset.k)));bs.classList.toggle("on",own.size===4);bs.classList.toggle("done",found.size>=8)}
+const UI=qs.get("ui")||"line";
+const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆"};
+let order=[];try{order=JSON.parse(localStorage.getItem("skyOrder")||"[]")}catch(e){}
+function buildDial(){let t="";for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r1=104,r2=i%6?98:94;t+=`<line x1="${Math.cos(a)*r1}" y1="${Math.sin(a)*r1}" x2="${Math.cos(a)*r2}" y2="${Math.sin(a)*r2}" stroke="#7d5d27" stroke-width="1.2"/>`}$("#ticks").innerHTML=t;
+ $("#glyphs").innerHTML=SEAL.map((k,i)=>{const a=-Math.PI/2+(i-3.5)*Math.PI/9.5;return`<text class="g" data-k="${k[0]}" x="${Math.cos(a)*86}" y="${Math.sin(a)*86}">${GLY[k[0]]}</text>`}).join("")}
+buildDial();
+function paintSeal(){$("#dial").classList.toggle("on",UI==="dial"&&own.size===4);document.querySelectorAll("#glyphs .g").forEach(g=>g.classList.toggle("got",found.has(g.dataset.k)));const bs=$("#badges");bs.querySelectorAll(".bd").forEach(d=>d.classList.toggle("got",found.has(d.dataset.k)));bs.classList.toggle("on",UI==="badge"&&own.size===4);bs.classList.toggle("done",found.size>=8)}
 buildSeal();
 {const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
 function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
-function discover(name,x,y){if(found.has(name)||own.size<4)return;found.add(name);try{localStorage.setItem("skyFound",JSON.stringify([...found]))}catch(e){}burst(x,y);paintSeal();
+function discover(name,x,y){if(found.has(name)||own.size<4)return;found.add(name);order=order.filter(n=>n!==name);order.push(name);try{localStorage.setItem("skyFound",JSON.stringify([...found]));localStorage.setItem("skyOrder",JSON.stringify(order))}catch(e){}burst(x,y);paintSeal();
  if(found.size===8){setTimeout(()=>{app.classList.add("quake");$("#flash").style.opacity=.9;setTimeout(()=>$("#flash").style.opacity=0,250);setTimeout(()=>app.classList.remove("quake"),1000)},500)}}
 // タップで見つける
 let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
@@ -155,6 +170,16 @@ function frame(){
   P9.v=v;const ar=$("#a_p9"),vis=q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H;
   if(vis)ar.style.display="none";else{let dx=dot(v,B.r),dy=-dot(v,B.u);const ang=Math.atan2(dy,dx),T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
    ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}}
+ const vecOf=n=>n==="Earth"?[0,0,-1]:(P.find(p=>p.body===n)||X.find(p=>p.body===n)||{}).v;
+ if(own.size===4&&UI==="line"){const seq=order.filter(n=>found.has(n)).map(vecOf).filter(Boolean);if(found.size>=8&&P9.v)seq.push(P9.v);
+  cx.save();cx.lineCap="round";cx.shadowColor="rgba(255,255,255,.9)";cx.shadowBlur=10;
+  for(let i=0;i+1<seq.length;i++){const a=seq[i],c=seq[i+1],d=Math.acos(Math.max(-1,Math.min(1,dot(a,c)))),n=Math.max(8,Math.ceil(d*40));
+   cx.beginPath();let pen=false;for(let k=0;k<=n;k++){const t=k/n,s1=Math.sin((1-t)*d)/Math.sin(d||1e-6),s2=Math.sin(t*d)/Math.sin(d||1e-6),v=d<1e-4?a:[a[0]*s1+c[0]*s2,a[1]*s1+c[1]*s2,a[2]*s1+c[2]*s2],q=proj(v);
+    if(q.z>0.02){pen?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y);pen=true}else pen=false}
+   const last=found.size>=8&&i===seq.length-2;cx.setLineDash(last?[2,10]:[]);cx.strokeStyle=last?"rgba(220,200,255,.95)":"rgba(255,255,255,.75)";cx.lineWidth=last?3:2;cx.stroke()}
+  cx.restore()}
+ if(own.size===4&&UI==="dial"){const tg=SEAL.map(k=>k[0]).filter(n=>!found.has(n)).map(vecOf).filter(Boolean);let best=null,bd=9;tg.forEach(v=>{const dd=Math.acos(Math.max(-1,Math.min(1,dot(v,B.f))));if(dd<bd){bd=dd;best=v}});
+  if(found.size>=8&&P9.v)best=P9.v;if(best){const ang=Math.atan2(dot(best,B.r),dot(best,B.u));$("#needle").style.transform=`rotate(${ang}rad)`}}
  const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
