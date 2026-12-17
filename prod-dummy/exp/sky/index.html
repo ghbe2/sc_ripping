@@ -102,7 +102,7 @@ const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn
 let order=[];try{order=JSON.parse(localStorage.getItem("skyOrder")||"[]")}catch(e){}
 found.forEach(n=>{if(!order.includes(n))order.push(n)});
 function paintSeal(){const l=$("#lt");l.classList.toggle("on",own.size===4);l.classList.toggle("done",found.size>=8);l.querySelectorAll("i").forEach(d=>d.classList.toggle("on",found.has(d.dataset.k)&&d.dataset.k!==pend))}
-buildSeal();
+buildSeal();paintSeal();
 {const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
 function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
 function fly(name,x,y){const d=$(`#lt i[data-k="${name}"]`);pend=name;paintSeal();const r=d.getBoundingClientRect(),a=app.getBoundingClientRect(),s=document.createElement("div");s.className="spk";s.style.background=COL[name];s.style.boxShadow=`0 0 10px 4px ${COL[name]}`;s.style.transform=`translate(${x}px,${y}px)`;app.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${r.left-a.left+r.width/2}px,${r.top-a.top+r.height/2}px) scale(.8)`}));setTimeout(()=>{s.remove();if(pend===name)pend=null;paintSeal();d.classList.add("pop");setTimeout(()=>d.classList.remove("pop"),650)},720)}
