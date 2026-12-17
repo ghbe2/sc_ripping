@@ -118,7 +118,8 @@ let P9T=0;
 // タップで見つける
 let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
 app.addEventListener("pointerup",e=>{if(!tap)return;const r=app.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12){tap=null;return}tap=null;
- const h=HITS.filter(t=>Math.hypot(t.x-x,t.y-y)<t.r).sort((a,b)=>a.r-b.r)[0];if(h)discover(h.name,x,y)},true);
+ // 重なっていたら、まだ触っていない星のうち一番手前の1つだけ反応する
+ const hs=HITS.filter(t=>Math.hypot(t.x-x,t.y-y)<t.r&&!found.has(t.name)),h=hs[hs.length-1];if(h)discover(h.name,x,y)},true);
 function exPos(){const d=new Date();return EX.map(p=>{const eq=Astronomy.Equator(p.body,d,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
 let X=exPos();setInterval(()=>X=exPos(),30000);
 function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
