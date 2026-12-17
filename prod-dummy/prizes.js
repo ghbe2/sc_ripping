@@ -6,14 +6,14 @@ window.KUJI_DATA = {
 tierLabel: { A:"O", B:"A", C:"Y", D:"D", E:"P", F:"S", G:"C", H:"B", I:"H" },
 
 collabs: {
-  ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
+  ogu:      { name:"おぐ", handle:"ogog777mo", kind:"art", kinds:["art","music"], avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
   pinon:    { name:"ピノン", handle:"pinon_ai", kind:"art", avatar:"", bio:"七つの大罪のヴィランズ。しゅがけ大罪編と背中合わせの本棚。", links:{ x:"https://x.com/pinon_ai" } },
   shirogoma:{ name:"しろごましお", handle:"a_sihrogoma_i", kind:"art", avatar:"", bio:"ダンシングモンスターのアクリルスタンド。", links:{ x:"https://x.com/a_sihrogoma_i" } },
-  daniel:   { name:"ダニエル", handle:"", kind:"figure", avatar:"", bio:"つつくと、ぷにっ。", links:{} },
-  beni:     { name:"Sugar Cage", handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
-  uta:      { name:"朝比奈詩", handle:"UtaAsahinaART", kind:"art", avatar:"", bio:"画面の中の子を、あなたの部屋の壁に。", links:{ x:"https://x.com/UtaAsahinaART" } },
+  daniel:   { name:"ダニエル", handle:"", kind:"art", kinds:["art"], avatar:"", bio:"つつくと、ぷにっ。", links:{} },
+  beni:     { name:"Sugar Cage", hidden:true, handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
+  uta:      { name:"朝比奈詩", handle:"UtaAsahinaART", kind:"art", kinds:["art","music"], avatar:"", bio:"画面の中の子を、あなたの部屋の壁に。", links:{ x:"https://x.com/UtaAsahinaART" } },
   yuuki:    { name:"ユウキちゃん", handle:"nykycm", kind:"art", avatar:"", bio:"裏返すと、あなた宛てのひとこと。", links:{ x:"https://x.com/nykycm" } },
-  haizai:   { name:"廃材", handle:"haiz_ai", kind:"art", avatar:"", bio:"いまこの空にいる、旧支配者たちの惑星。", links:{ x:"https://x.com/haiz_ai" } },
+  haizai:   { name:"廃材", handle:"haiz_ai", kind:"art", kinds:["art","game"], avatar:"", bio:"いまこの空にいる、旧支配者たちの惑星。", links:{ x:"https://x.com/haiz_ai" } },
   chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
