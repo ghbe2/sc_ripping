@@ -9,8 +9,8 @@ collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"art", kinds:["art","music"], avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
   pinon:    { name:"ピノン", handle:"pinon_ai", kind:"art", avatar:"", bio:"七つの大罪のヴィランズ。しゅがけ大罪編と背中合わせの本棚。", links:{ x:"https://x.com/pinon_ai" } },
   shirogoma:{ name:"しろごましお", handle:"a_sihrogoma_i", kind:"art", avatar:"", bio:"ダンシングモンスターのアクリルスタンド。", links:{ x:"https://x.com/a_sihrogoma_i" } },
-  daniel:   { name:"ダニエル", handle:"", kind:"art", kinds:["art"], avatar:"", bio:"つつくと、ぷにっ。", links:{} },
-  beni:     { name:"Sugar Cage", hidden:true, handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
+  daniel:   { name:"ダニエル", handle:"danierunobobu", kind:"art", kinds:["art"], avatar:"", bio:"つつくと、ぷにっ。", links:{ x:"https://x.com/danierunobobu" } },
+  beni:     { name:"Sugar Cage", hidden:true, handle:"ai_be2", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{ x:"https://x.com/ai_be2" } },
   uta:      { name:"朝比奈詩", handle:"UtaAsahinaART", kind:"art", kinds:["art","music"], avatar:"", bio:"画面の中の子を、あなたの部屋の壁に。", links:{ x:"https://x.com/UtaAsahinaART" } },
   yuuki:    { name:"ユウキちゃん", handle:"nykycm", kind:"art", avatar:"", bio:"裏返すと、あなた宛てのひとこと。", links:{ x:"https://x.com/nykycm" } },
   haizai:   { name:"廃材", handle:"haiz_ai", kind:"art", kinds:["art","game"], avatar:"", bio:"いまこの空にいる、旧支配者たちの惑星。", links:{ x:"https://x.com/haiz_ai" } },
@@ -63,7 +63,7 @@ prizes: [
 ],
 
 mine: [
-  { label:"X",        desc:"毎日の新作イラスト",   url:"https://x.com/" },
+  { label:"X",        desc:"毎日の新作イラスト",   url:"https://x.com/ai_be2" },
   { label:"Patreon",  desc:"高画質・限定イラスト", url:"https://www.patreon.com/sugarcage" },
   { label:"Etsy",     desc:"壁紙セット",           url:"https://www.etsy.com/shop/SugarCage" },
 ],

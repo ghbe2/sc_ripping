@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><script>try{const c=(function(){const q=new URLSearchParams(location.search).get('own');if(q){const o={};q.split(',').forEach(k=>o[k.trim()]=1);return o}try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})();localStorage.setItem('sinOwn',JSON.stringify([1,2,3,4,5,6,7].map(k=>c['P'+k]?1:0)))}catch(e){}</script><meta charset="utf-8">
+<html lang="ja"><head><script src="../guard.js" data-ids="P1,P2,P3,P4,P5,P6,P7"></script><script>try{const c=(function(){const q=new URLSearchParams(location.search).get('own');if(q){const o={};q.split(',').forEach(k=>o[k.trim()]=1);return o}try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})();localStorage.setItem('sinOwn',JSON.stringify([1,2,3,4,5,6,7].map(k=>c['P'+k]?1:0)))}catch(e){}</script><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SIN CALENDAR</title>
@@ -556,8 +556,8 @@ for(let k=1;k<=7;k++){
 // 正解は1つだけ（日曜始まりの月も、全部しゅがけ側の並びは正解にしない）
 const done=()=>{for(let k=1;k<=7;k++){const c=cards[k];if(!c._own||c._p!==tp(k)||c._fr!==tfr(k))return false}return true};
 // 所持（くじで手に入れた本）。未所持の本は空の背として棚に並び、動かせるが手に取れない
-let OWN=[1,1,1,1,1,1,1];try{const o=JSON.parse(localStorage.getItem("sinOwn"));if(Array.isArray(o)&&o.length===7)OWN=o}catch(_){}
-function applyOwn(){for(let k=1;k<=7;k++){cards[k]._own=!!OWN[k-1];cards[k].classList.toggle("ghost",!OWN[k-1])}const all=OWN.every(Boolean);$("ctl2").style.display=all?"":"none";const ce=$("cnt");if(ce)ce.textContent=OWN.filter(Boolean).length+"/7"}
+let OWN=[0,0,0,0,0,0,0];try{const o=JSON.parse(localStorage.getItem("sinOwn"));if(Array.isArray(o)&&o.length===7)OWN=o}catch(_){}
+function applyOwn(){for(let k=1;k<=7;k++){cards[k]._own=!!OWN[k-1];cards[k].classList.toggle("ghost",!OWN[k-1])}const all=OWN.every(Boolean);$("ctl2").style.display=all?"":"none";const ce=$("cnt");if(ce)ce.textContent=OWN.filter(Boolean).length+" / 7"}
 applyOwn();
 
 const GC=["#1d1519","#15191c","#22180f","#1b1120","#131313","#26161b","#141a15","#1f1d16"];
@@ -712,7 +712,7 @@ setInterval(()=>{
 
 // 最初の1回だけ、指の影が操作を見せる
 function coach(){
- const ow=order.filter(k=>cards[k]._own),c=cards[ow[Math.min(2,ow.length-1)]],s=cw+G;finger=document.createElement("div");finger.className="finger";stage.appendChild(finger);
+ const ow=order.filter(k=>cards[k]._own);if(!ow.length)return;const c=cards[ow[Math.min(2,ow.length-1)]],s=cw+G;finger=document.createElement("div");finger.className="finger";stage.appendChild(finger);
  finger.style.left=(parseFloat(c.style.left)+cw/2)+"px";finger.style.top=(ch*.42)+"px";
  const T=(f,ms)=>coachT.push(setTimeout(f,ms)),tip=t=>{};
  T(()=>{finger&&finger.classList.add("on");tip("つかんで、並べ替える")},300);

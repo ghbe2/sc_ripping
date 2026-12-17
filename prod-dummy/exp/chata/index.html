@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja"><head><script src="../guard.js" data-ids="C1,C2,C3,C4,C5"></script><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>C賞 · ちゃたの部屋（試作）</title>
@@ -124,7 +124,7 @@ function place(k){const a=ar[k],d=dims(k),s=st[k];
 a.style.zIndex=a.classList.contains("drag")?20:4+(s.z||0)}
 function drawWires(){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function all(){const ce=document.getElementById("cnt");if(ce)ce.textContent=own.filter(Boolean).length+"/5";st.forEach((s,k)=>place(k));drawWires();save()}
+function all(){const ce=document.getElementById("cnt");if(ce)ce.textContent=own.filter(Boolean).length+" / 5";st.forEach((s,k)=>place(k));drawWires();save()}
 let zc=10;
 function topU(){const w=wall.clientWidth||400;return Math.max(110,150*W/w)}
 function clampPos(k){const d=dims(k),s=st[k],m=14;s.x=Math.max(d.w/2+m,Math.min(W-d.w/2-m,s.x));s.y=Math.max(topU()+d.h*.6,Math.min(H*.89-d.h/2,s.y))}

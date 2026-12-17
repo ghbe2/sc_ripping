@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ja"><head><script>(function(){if(top!==self||innerWidth<600||/[?&]inner=1/.test(location.search))return;location.replace('../phone.html?src=music-preview/&bg=120b26')})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ja"><head><script data-ids="O1" data-home="../">/* 景品ページの入口：持っていない景品のページは開けない。
+   ?own ?all ?end ?test などの確認用の指定は /prod-dummy/ とローカルでだけ効く（本番では消す） */
+(function(){
+ var s=document.currentScript,ids=((s&&s.dataset.ids)||"").split(","),home=(s&&s.dataset.home)||"../../";
+ var DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);
+ window.KUJI_DEBUG=DEBUG;
+ var qs=new URLSearchParams(location.search);
+ if(!DEBUG){var dirty=false;["own","all","end","test","debug","fresh"].forEach(function(k){if(qs.has(k)){qs.delete(k);dirty=true}});
+  var h=/^#(tune|reveal)/.test(location.hash)?"":location.hash;if(h!==location.hash)dirty=true;
+  if(dirty)history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+h)}
+ var c={};try{var m=JSON.parse(localStorage.getItem("dummy_me_v1"))||{};c=m.coll||{};if((m.lastCandy||0)>0)c.TC=1}catch(e){}
+ var ok=ids.some(function(i){return c[i]});
+ if(DEBUG&&(qs.has("own")||qs.has("all")||qs.has("end")||qs.has("test")))ok=true;
+ if(!ok){if(self!==top){document.documentElement.style.visibility="hidden"}else location.replace(new URL(home,location.href).href)}
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){if(top!==self||innerWidth<600||/[?&]inner=1/.test(location.search))return;location.replace('../phone.html?src=music-preview/&bg=120b26')})();</script>
 <meta name="robots" content="noindex,nofollow">
 <title>キャンディ・ガール</title>
 <style>
@@ -8,7 +23,7 @@
 html,body{margin:0;height:100%;background:#120b26;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
 #app{position:relative;max-width:480px;height:100%;margin:0 auto;overflow:hidden;background:#170e2f}
 .bg{position:absolute;inset:-40px;background:url(cover.jpg) center/cover;filter:blur(38px) saturate(1.3) brightness(.45);transform:scale(1.1)}
-.top{position:absolute;left:12px;right:12px;top:12px;height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.top{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .back{width:44px;height:44px;border-radius:50%;border:none;background:#efe7fb;color:var(--pri);font:900 20px/1 inherit;display:grid;place-items:center;flex:none}
 .top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
 .top h1 .t1{font-size:19px;font-weight:900;white-space:nowrap}
@@ -34,10 +49,11 @@ html,body{margin:0;height:100%;background:#120b26;font-family:"Hiragino Maru Got
 .track .fill{position:absolute;left:0;height:6px;border-radius:3px;background:linear-gradient(90deg,#ffd6f6,#fff)}
 .track .knob{position:absolute;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .time{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
+.top .cnt{font-weight:900;font-size:16px;color:#9a8db6;margin-left:auto;flex:none}
 </style></head><body>
 <div id="app">
  <div class="bg"></div>
- <div class="top"><button class="back"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1><span class="t1">キャンディ・ガール</span><span class="t2">モコクンのテーマソング</span></h1></div>
+ <div class="top"><button class="back" aria-label="戻る"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1><span class="t1">キャンディ・ガール</span><span class="t2">モコクンのテーマソング</span></h1><span class="cnt">1 / 1</span></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">おぐ</span><a class="av" href="https://x.com/ogog777mo" target="_blank" rel="noopener" aria-label="おぐ on X">𝕏</a></div>
  <div class="stagebox"><div class="cover" id="cover"><video id="au" src="mv.mp4" poster="cover.jpg" playsinline webkit-playsinline preload="metadata"></video></div></div>
  <div class="credit">作詞<b>べに</b><i>/</i>作曲<b>おぐ</b></div>
@@ -53,7 +69,7 @@ const PLAY='<path fill="currentColor" d="M8 5v14l11-7z"/>',PAUSE='<path fill="cu
 const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')};
 let ctx=null,an=null,buf=null,LV=0;
 function setupAudio(){if(ctx)return;try{ctx=new (window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaElementSource(au);an=ctx.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(ctx.destination)}catch(e){ctx=null}}
-play.onclick=()=>{setupAudio();if(ctx&&ctx.state==='suspended')ctx.resume();au.paused?au.play():au.pause()};
+play.onclick=()=>{setupAudio();if(ctx&&ctx.state!=='running')ctx.resume();au.paused?au.play():au.pause()};
 au.onplay=()=>{ico.innerHTML=PAUSE};au.onpause=au.onended=()=>{ico.innerHTML=PLAY};
 au.onloadedmetadata=()=>{dur.textContent=fmt(au.duration)};
 function paint(){const d=au.duration||1,p=au.currentTime/d*100;fill.style.width=p+'%';knob.style.left=p+'%';cur.textContent=fmt(au.currentTime);

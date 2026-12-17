@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja"><head><script src="../guard.js" data-ids="U1,U2,U3,U4,U5,U6"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex">
 <title>ブロマイドオプション</title>
@@ -81,7 +81,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
  <div id="rail"><div id="track"></div></div>
  <div id="foot"><div id="dots"></div><button id="to">宛名 <b id="toN">—</b> ✎</button></div>
  <div id="test"><button id="tDraw">1枚引く（テスト）</button><button id="tReset">リセット</button></div>
- <div id="nm"><div class="box"><h2>あなたの名前は？</h2><p>写真の裏に、この名前で書いてくれる</p><input id="nmIn" maxlength="8" placeholder="なまえ"><button id="nmOk">これでいい</button></div></div>
+ <div id="nm"><div class="box"><input id="nmIn" maxlength="8" placeholder="なまえ"><button id="nmOk">これでいい</button></div></div>
 </div>
 <script>
 const CH={
@@ -101,7 +101,7 @@ const qs=new URLSearchParams(location.search);
 let own=new Set();
 if(qs.has("all"))Object.values(CH).forEach(c=>c.ids.forEach(i=>own.add(i)));
 else if(qs.get("own"))qs.get("own").split(",").forEach(i=>own.add(i.trim()));
-else{const me=LS.get("dummy_me_v1",{});Object.keys((me&&me.coll)||{}).forEach(i=>own.add(i));LS.get("ykTest",[]).forEach(i=>own.add(i))}
+else{const me=LS.get("dummy_me_v1",{});Object.keys((me&&me.coll)||{}).forEach(i=>own.add(i));if(window.KUJI_DEBUG)LS.get("ykTest",[]).forEach(i=>own.add(i))}
 // acquisition order per character (message = order, not image)
 let order=LS.get("ykOrder",{a:[],m:[]});
 function syncOrder(){for(const k in CH){order[k]=order[k].filter(i=>own.has(i));CH[k].ids.forEach(i=>{if(own.has(i)&&!order[k].includes(i))order[k].push(i)})}LS.set("ykOrder",order)}
@@ -161,5 +161,5 @@ $("#tDraw").onclick=()=>{const all=Object.values(CH).flatMap(c=>c.ids).filter(i=
 $("#tReset").onclick=()=>{["ykTest","ykOrder","ykSeen","ykName","ykFlipped"].forEach(k=>localStorage.removeItem(k));location.reload()};
 document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
 addEventListener("resize",render);
-render();if(!name)openName();
+render();if(!name&&own.size)openName();
 </script></body></html>

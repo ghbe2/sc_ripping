@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sugar Cage RIP SERVICE</title>
+<title>Sugar Cage RIP SERVICE</title><meta property="og:type" content="website"><meta property="og:title" content="Sugar Cage RIP SERVICE"><meta property="og:description" content="しゅがけ1万人記念のWebくじ"><meta property="og:url" content="https://ripping.sugarcage.pet/"><meta property="og:image" content="https://ripping.sugarcage.pet/assets/ogp.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ai_be2"><meta name="twitter:image" content="https://ripping.sugarcage.pet/assets/ogp.jpg">
 <style>
 :root{--bg:#f4eefb;--ink:#2a1b52;--mute:#6c5a99;--hair:#e2d7f5;--card:#ffffff;--accent:#5b3fa6;--t1:#e9dff8;--t2:#d9c8f4;--t3:#c3a9ee;--pri:#5b3fa6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -44,7 +44,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .pp{position:absolute;width:92px;height:134px;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(42,27,82,.22));transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .45s,filter .45s}
 .pp img{width:100%;height:100%;display:block;pointer-events:none}
 .pp.take{filter:drop-shadow(0 26px 22px rgba(42,27,82,.45));opacity:0;pointer-events:none}
-.ptop{position:absolute;left:12px;right:12px;top:12px;background:#fff;border-radius:28px;padding:14px 16px;z-index:300;box-shadow:0 8px 24px rgba(42,27,82,.16);display:flex;align-items:center;gap:12px}
+.ptop{position:absolute;left:12px;right:12px;top:12px;background:#fff;border-radius:36px;padding:14px 16px;z-index:300;box-shadow:0 8px 24px rgba(42,27,82,.16);display:flex;align-items:center;gap:12px}
 .ptop b{font-size:26px;color:var(--ink);white-space:nowrap;font-weight:800}
 .pslots{display:grid;grid-template-columns:repeat(5,14px);gap:4px;flex:none}
 .pslots i{width:14px;height:20px;border-radius:4px;background:var(--t1);transition:transform .3s}
@@ -141,8 +141,8 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .slip .thumb.sv{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 60%),linear-gradient(150deg,#eef1f5,#c9d0db)}
 /* ずかん */
 #scColl{position:fixed;inset:0;z-index:15;background:var(--t2);overflow:hidden}
-#scColl .ptop{z-index:20}
-.cbk{width:38px;height:38px;border-radius:50%;border:none;background:var(--t1);color:var(--ink);font:inherit;font-weight:900;font-size:20px;cursor:pointer;flex:none}
+#scColl .ptop{z-index:20;height:72px;padding:0 22px 0 14px;box-sizing:border-box}
+.cbk{width:44px;height:44px;border-radius:50%;border:none;background:var(--t1);color:var(--ink);font:inherit;font-weight:900;font-size:20px;cursor:pointer;flex:none}
 #zTitle{font-size:22px}#zTitle small{font-size:13px;margin-left:2px}
 .ctabs{position:absolute;left:12px;right:12px;top:86px;display:flex;gap:6px;background:rgba(255,255,255,.5);border-radius:999px;padding:4px;z-index:20}
 .ctabs button{flex:1;height:36px;border:none;border-radius:999px;background:none;font:inherit;font-weight:800;font-size:13px;color:var(--mute);cursor:pointer}
@@ -198,9 +198,9 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #scCarton .ptop .plast{margin-left:auto}
 #scCarton .ptop{gap:10px}#scCarton #cTitle{display:none}
 /* 金銀はどの画面でもバーの右端の同じ位置。縦に2段で幅を取らない */
-#scCarton .ptop,#scTear .ptop,#scReveal .ptop{padding-right:112px}#scTear .ptop>b,#scReveal .ptop>b{font-size:22px}#scTear .ptop{gap:10px}#scTear .pslots{grid-template-columns:repeat(5,12px);gap:3px}#scTear .pslots i{width:12px;height:17px}
+#scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{padding-right:120px}#scTear .ptop>b,#scReveal .ptop>b{font-size:22px}#scTear .ptop{gap:10px}#scTear .pslots{grid-template-columns:repeat(5,12px);gap:3px}#scTear .pslots i{width:12px;height:17px}
 .ptop .wal{position:absolute;right:18px;top:50%;transform:translateY(-50%);gap:8px;margin:0}.ptop .wal>span{gap:4px}
-.ptop .wal b{font-size:17px;line-height:1;font-variant-numeric:tabular-nums}
+.ptop .wal b{font-size:17px;line-height:1;font-variant-numeric:tabular-nums}.ptop .wal .wg b{min-width:2ch}/* 桁が増えても金の位置が動かない */
 .ptop>b{font-variant-numeric:tabular-nums}
 .rhd{padding-right:90px}
 .gstrip{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 10px 10px 16px;margin-bottom:12px;font-weight:800}
@@ -432,15 +432,16 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 
 </div>
 <script>/* デバッグ：?fresh で、このサイトの保存（箱・集めた景品・名前・見た記録など）を全部消して、完全に最初の状態から始める */
-if(/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
+window.KUJI_DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);// 確認用の機能は本番では効かない
+if(KUJI_DEBUG&&/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
 <script src="prizes.js"></script>
 <script>
 (()=>{
 /* ================= 設定 ================= */
-const LINKS={collab:"https://x.com/",etsy:"https://www.etsy.com/shop/SugarCage",patreon:"https://www.patreon.com/sugarcage"};
+const LINKS={collab:"https://x.com/ai_be2",etsy:"https://www.etsy.com/shop/SugarCage",patreon:"https://www.patreon.com/sugarcage"};
 const SITE_URL=location.href.split('#')[0];
 const DEMO=false; // サンプル中：開くたびに集めた景品と金銀をリセット（本番は false）
-const REFILL_MIN=0, // ダミー：待ち時間なしで何度でも引ける
+const REFILL_MIN=3, // 次に引けるまで3分
 _RM=3, REFILL_MS=REFILL_MIN*60*1000, MAX_PICK=10, STUCK_RATE=0.2, SHOW_MAX=20;
 const RATE_GOLD=0.02, RATE_SILVER=0.05, SILVER_PER_GOLD=10, GOLD_TIERS="CDEFGHI";
 // 効果音ファイル（差し替え用）。パスを入れると合成音の代わりに鳴る
@@ -689,9 +690,9 @@ function pickPack(d){
   if(picks.length===need){setTimeout(async()=>{
     if(goldMode){PRE=goldDraw(need);me.gold-=need;saveMe();THIEF_PENDING=null;$("scCarton").classList.add("go");setTimeout(()=>{isGold=true;isThief=false;packCv=GOLDPACK;goldMode=false;startTear(need);},520);return;}
     let d;try{d=await Store.drawMany(need);}catch(e){buildCarton();return;}
-    if(d.res.length<need){me.draws+=need-d.res.length;saveMe();need=d.res.length;}PRE=d.res.map((r,i)=>{const x=Math.random();return{...r,ticket:window.__metal?(i===0?"g":i===1?"s":null):x<RATE_GOLD?"g":x<RATE_GOLD+RATE_SILVER?"s":null};});window.__metal=0;
-    if(window.__tier&&PRE[0]){PRE[0].tier=window.__tier;window.__tier=null;}
-    THIEF_PENDING=null;if(window.__thief){THIEF_PENDING={tier:"TC",thief:true,work:THIEF};window.__thief=0;}
+    if(d.res.length<need){me.draws+=need-d.res.length;saveMe();need=d.res.length;}PRE=d.res.map((r,i)=>{const x=Math.random();return{...r,ticket:KUJI_DEBUG&&window.__metal?(i===0?"g":i===1?"s":null):x<RATE_GOLD?"g":x<RATE_GOLD+RATE_SILVER?"s":null};});window.__metal=0;
+    if(KUJI_DEBUG&&window.__tier&&PRE[0]){PRE[0].tier=window.__tier;window.__tier=null;}
+    THIEF_PENDING=d.last?{tier:"TC",thief:true,work:THIEF}:null;if(KUJI_DEBUG&&window.__thief){THIEF_PENDING={tier:"TC",thief:true,work:THIEF};window.__thief=0;}// 箱を空にした人にピロートーク賞
     if(THIEF_PENDING)await thiefDrop();
     $("scCarton").classList.add("go");setTimeout(()=>{isGold=false;isThief=false;packCv=PACK;startTear(need);},520);},420);}
 }
@@ -815,8 +816,8 @@ async function finishPack(){if(T.state!=="idle")return;
   let r;
   if(isGold){r=PRE.shift()||{tier:"H",gold:true};}
   else if(isThief){r={...THIEF_PENDING};}
-  else{r=PRE.shift()||{tier:"H"};if(window.__ft){r.ticket=window.__ft;window.__ft=null;}}
-  if(window.__tier){r.tier=window.__tier;window.__tier=null;}T.result=r;results.push(r);renderTop();}
+  else{r=PRE.shift()||{tier:"H"};if(KUJI_DEBUG&&window.__ft){r.ticket=window.__ft;window.__ft=null;}}
+  if(KUJI_DEBUG&&window.__tier){r.tier=window.__tier;window.__tier=null;}T.result=r;results.push(r);renderTop();}
 function onCardStart(){
   const r=T.result;if(r.thief){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,"A",1.4);}if("AB".includes(r.tier)){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,r.tier,1);}if("AB".includes(r.tier))setTimeout(()=>sfx.aura(r.tier),350);
 }
@@ -855,7 +856,7 @@ const freeOf=t=>WORKS.filter(w=>w.tier===t&&!me.coll[w.id]);
 function slipHTML(r,dup){const w=r.work;if(r.thief)return `<div class="slip thief"><div class="tier">${TC_ICON}<small>${TC_EN}</small></div><div class="thumb" style="background-image:url(${w.img})"></div><div class="nm">${w.title}</div><span class="nw">NEW</span></div>`;
   const pool=w?[w]:freeOf(r.tier);
   const thumb=w?`<div class="thumb" style="background-image:url(${w.img})"></div>`:`<div class="thumb fan">${pool.slice(0,5).map((x,i,a)=>`<i style="background-image:url(${x.img});--k:${i-(a.length-1)/2}"></i>`).join("")}</div>`;
-  const nm=w?nmHTML(w.title):(JA?`${pool.length}種から選べる`:`Pick 1 of ${pool.length}`);
+  const nm=w?nmHTML(w.title):`<span class="kp">${((pool[0]||{}).title||"").split("（")[0]}</span>`;
   return `<div class="slip pic${frameCls(r,dup)}">${thumb}<div class="tier">${TL(r.tier)}</div><div class="nm">${nm}</div>${dup?"":'<span class="nw">NEW</span>'}${coinBadge(r,dup)}</div>`;}
 const coinBadge=(r,dup)=>{const g=r.ticket==="g",sv=r.ticket==="s"||dup;return g||sv?`<span class="cbg">${g?'<i class="coin g"></i>':""}${sv?'<i class="coin s"></i>':""}</span>`:"";};
 const nmHTML=t=>{t=t.replace("モンスターアクリル","モンスター<wbr>アクリル").replace("しゅがけキャンバス","しゅがけ<wbr>キャンバス").replace("大怪獣マウス","大怪獣<wbr>マウス");const i=t.indexOf("（");return i>0?`<span class="kp">${t.slice(0,i)}</span><small>${t.slice(i)}</small>`:t;};
@@ -1145,21 +1146,22 @@ function renderArtist(el,id){markSeen("i",collWs(id));const c=COLLABS[id],ws=WOR
     ${c.message?`<div class="apm"><small>MESSAGE</small><p>${c.message}</p></div>`:""}
     <div class="apw">${ws.map(w=>`<div class="pk2" data-id="${w.id}">${owned(w)?`<div class="ph2" style="background-image:url(${w.img})">${w.type==="music"?'<span class="mu">♪</span>':""}</div>`:`<div class="em">${TL(w.tier)}</div>`}</div>`).join("")}</div></div>`;
   el.querySelectorAll(".apl button").forEach(b=>b.onclick=()=>visit(b.dataset.u,"c_"+id));
-  el.querySelectorAll(".apw .pk2").forEach(d=>d.onclick=()=>collGo("prize",d.dataset.id));}
+  el.querySelectorAll(".apw .pk2").forEach(d=>d.onclick=()=>{const w=d.dataset.id==="TC"?THIEF:WORKS.find(x=>x.id===d.dataset.id);if(!w||!owned(w))return;if(w.exp)openExp(w.exp);else collGo("prize",w.id)});}
 function renderColl(){
   const [view,arg]=cStack[cStack.length-1],root=cStack.length===1,el=$("cBody"),have=WORKS.filter(owned).length;
   $("cBack").innerHTML=root?"×":'<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("cTabs").style.display=root?"":"none";el.className="cbody"+(root?"":" csub");el.scrollTop=0;$("cBar").innerHTML="";
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
-    el.innerHTML=`<div class="gstrip"><span><i class="coin g"></i><b>${me.gold}</b></span><span><i class="ring" style="--p:${me.silver/SILVER_PER_GOLD*100}%"><i class="coin s"></i></i></span></div><div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
+    el.innerHTML=`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
       return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)?'<i class="nb"></i>':""}</div>`;}).join("")+`</div>`;
-    el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ex=(WORKS.find(w=>w.tier===d.dataset.t)||{}).exp;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>collGo("prize","TC");
+    // 持っていない景品のページは開かない
+    el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ws=WORKS.filter(w=>w.tier===d.dataset.t),ex=(ws[0]||{}).exp;if(!ws.some(owned))return;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>{if(owned(THIEF))openExp(THIEF.exp)};
 }
   if(view==="tier"){const t=arg,ws=WORKS.filter(w=>w.tier===t);markSeen("i",ws);$("zTitle").innerHTML=`${TL(t)}<small></small>`;$("cRight").textContent=`${ws.filter(owned).length} / ${ws.length}`;
     const pockets=[...ws];while(pockets.length%3||pockets.length<3)pockets.push(null);
     el.innerHTML=`<div class="binder">${pockets.map(w=>w?`<div class="pk2" data-id="${w.id}">${owned(w)?`<div class="ph2" style="background-image:url(${w.img})">${w.type==="music"?'<span class="mu">♪</span>':""}</div>`:`<div class="em">${TL(t)}</div>`}</div>`:`<div class="pk2 none"></div>`).join("")}</div>
       <div class="tnav"><span data-d="-1">‹</span>${TIERS.map(x=>`<span data-x="${x}" class="${x===t?"on":""}">${TL(x)}</span>`).join("")}<span data-d="1">›</span></div>`;
-    el.querySelectorAll(".pk2[data-id]").forEach(d=>d.onclick=()=>collGo("prize",d.dataset.id));
+    el.querySelectorAll(".pk2[data-id]").forEach(d=>d.onclick=()=>{const w=WORKS.find(x=>x.id===d.dataset.id);if(!w||!owned(w))return;if(w.exp)openExp(w.exp);else collGo("prize",w.id)});
     const jump=x=>{if(x&&x!==t)collGo("tier",x,true);};
     el.querySelectorAll(".tnav span").forEach(s=>s.onclick=()=>jump(s.dataset.x||TIERS[RANK(t)+ +s.dataset.d]));
     let sx=null;el.onpointerdown=e=>{sx=e.clientX;};el.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60)jump(TIERS[RANK(t)+(dx<0?1:-1)]);};}
@@ -1170,7 +1172,7 @@ function renderColl(){
       <div class="pzc${ok?"":" lock"}" style="${ok?`background-image:url(${w.img})`:""}">${ok?"":`<span>?</span>`}${ok&&mu&&w.audio?`<button class="play" id="cPlay">▶</button><div class="prog"><i id="cProg"></i></div>`:""}</div>
       <div class="pzt">${ok?w.title:"？？？"}${mu?` <em>♪ ${CL.music}</em>`:""}</div>
       ${ok&&w.comment?`<p class="pzm">${w.comment}</p>`:""}
-      ${c?`<div class="cc" id="cCollab">${avatar(c,44)}<div><small>${CL.by}</small><b>${c.name}</b><span>@${c.handle}</span></div><i>↗</i></div>`:""}</div>`;
+      ${c?`<div class="cc" id="cCollab">${avatar(c,44)}<div><small>${CL.by}</small><b>${c.name}</b>${c.handle?`<span>@${c.handle}</span>`:""}</div><i>↗</i></div>`:""}</div>`;
     if(c)$("cCollab").onclick=()=>collGo("artist",w.collab);
     if(ok){const btns=mu?Object.entries(w.full||{}).filter(([k,u])=>u).slice(0,2).map(([k,u])=>[CL.listen(SVC[k]||k),u]):(c?[[CL.artist,mainLink(c)]]:[]);
       $("cBar").innerHTML=btns.map(([l,u],i)=>`<button class="btn${i===btns.length-1?" main":""}" data-u="${u}">${l} ↗</button>`).join("");
@@ -1195,9 +1197,14 @@ $("cBack").onclick=collBack;
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);}
- const fr=v.querySelector("iframe"),xb=v.querySelector("button"),close=()=>{fr.src="about:blank";v.style.display="none";if($("scColl").classList.contains("on")&&cStack.length)renderColl();};
+ const fr=v.querySelector("iframe"),xb=v.querySelector("button");
+ // ブラウザの戻る＝閉じる。iframe の移動は履歴に積まない
+ const shut=()=>{try{fr.contentWindow.location.replace("about:blank")}catch(e){fr.src="about:blank"}v.style.display="none";if($("scColl").classList.contains("on")&&cStack.length)renderColl();};
+ const close=()=>{if(history.state&&history.state.exp)history.back();else shut()};
+ openExp.shut=shut;
  xb.onclick=close;fr.onload=()=>{try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
- fr.src=u;v.style.display="flex";}
+ try{fr.contentWindow.location.replace(u)}catch(e){fr.src=u}v.style.display="flex";if(!(history.state&&history.state.exp))history.pushState({exp:1},"");}
+addEventListener("popstate",()=>{const v=$("expv");if(v&&v.style.display!=="none"&&openExp.shut)openExp.shut()});
 const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C10 4 6 4 7 8M12 9c2-5 6-5 5-1"/></svg>';
 const BOOK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>';
 
@@ -1226,13 +1233,13 @@ function boot(){PACK=makePack(false);GOLDPACK=makePack(true);GOLDURL=GOLDPACK.to
   if(me.pend.length){startSelect();}else showIntro();}
 let ld=0;const go=()=>{if(++ld===3)boot();};Remote.init().finally(go);[logo,PACKIMG].forEach(i=>{if(i.complete)go();else{i.onload=go;i.onerror=go;}});
 requestAnimationFrame(loopT);
-window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return shareBlob},startSelect,showResult,forceTicket(t){window.__ft=t;},T,me,get results(){return results},setD(d){T.d=d;},finish(){T.d=1;finishPack();},giveGold(){me.gold++;renderTop();}};
+if(KUJI_DEBUG)window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return shareBlob},startSelect,showResult,forceTicket(t){window.__ft=t;},T,me,get results(){return results},setD(d){T.d=d;},finish(){T.d=1;finishPack();},giveGold(){me.gold++;renderTop();}};
 
 
 // ===== 金銀の財布（上のバー）と、コインが飛んでいく演出 =====
 function renderWallet(){document.querySelectorAll(".wal").forEach(w=>{w.querySelector(".wg b").textContent=me.gold;
   w.querySelector(".ring").style.setProperty("--p",(me.silver/SILVER_PER_GOLD*100)+"%");});}
-document.querySelectorAll("#scCarton .ptop,#scTear .ptop,#scReveal .ptop").forEach(p=>{const w=document.createElement("div");
+document.querySelectorAll("#scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop").forEach(p=>{const w=document.createElement("div");
   w.innerHTML=`<span class="wg"><i class="coin g"></i><b></b></span><span class="ws"><i class="ring"><i class="coin s"></i></i></span>`;
   w.className="wal";p.appendChild(w);}); // どの画面もバーの中の右側
 renderWallet();
@@ -1242,7 +1249,7 @@ function flyCoin(src,k,cb){const wal=[...document.querySelectorAll(".wal")].find
   const an=c.animate([{transform:"translate(0,0) scale(0)"},{transform:"translate(0,-24px) scale(1.25)",offset:.3},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.55)`}],{duration:820,easing:"cubic-bezier(.5,0,.3,1)"});
   an.onfinish=()=>{c.remove();cb();wal.classList.remove("hit-"+k);void wal.offsetWidth;wal.classList.add("hit-"+k);sfx.coin&&sfx.coin(k==="g");};}
 // ===== めくる演出だけの試験（URL末尾 #reveal）=====
-if(location.hash==="#reveal"){
+if(KUJI_DEBUG&&location.hash==="#reveal"){
   // 段階：A＝最強（3.5秒）、B（2.5秒）、C（1.6秒）。音は段階ごとに選べる（この端末に保存）
   const SUS=[["ドックン（今）",""],["候補1","rc1"],["候補2","rc2"]];
   const RV=[["ぽっぴろ（今）","../assets/sfx/reveal.mp3"],["候補A","../assets/sfx/cand/rv1.mp3"],["候補B","../assets/sfx/cand/rv2.mp3"],["候補C","../assets/sfx/cand/rv3.mp3"],["候補D","../assets/sfx/cand/rv4.mp3"]];
