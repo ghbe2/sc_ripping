@@ -430,6 +430,8 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 <canvas id="fx"></canvas>
 
 </div>
+<script>/* デバッグ：?fresh で、このサイトの保存（箱・集めた景品・名前・見た記録など）を全部消して、完全に最初の状態から始める */
+if(/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
 <script src="prizes.js"></script>
 <script>
 (()=>{
@@ -1029,10 +1031,7 @@ async function doShare(){
   const line=TIERS.filter(t=>cnt[t]).map(t=>`${TL(t)}×${cnt[t]}`).join(" ");
   const text=L.shareText(results.length,line,results.some(r=>r.thief));
   const done=()=>{skipWait();};
-  const file=shareBlob&&new File([shareBlob],"sugarcage-kuji.png",{type:"image/png"});
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:text+"\n"+SITE_URL});done();}catch(e){}return;}
-  // PC等：画像を保存して、𝕏の投稿画面を開く（画像はそこで添付）
-  if(file){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="sugarcage-kuji.png";a.click();toast(JA?"画像を保存したよ。投稿に添付してね":"Image saved. Add it to your post!");}
+  // シェアは𝕏専用：いつも𝕏の投稿画面を開く
   window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SITE_URL),"_blank","noopener");done();
 }
 function setAgain(){const b=$("bAgain");if(!b)return;b.onclick=()=>{if(!ready())return;me.draws>0?goCarton():openDice();};refreshWait();}
@@ -1052,8 +1051,7 @@ const ready=()=>me.draws>0||Date.now()>=me.next;
 const canSkip=()=>!ready()&&!me.links[me.cycle+"share"];
 function skipWait(){if(!me.links[me.cycle+"share"]){me.links[me.cycle+"share"]=1;me.next=0;saveMe();}refreshWait();}
 async function shareInvite(){const text=JA?"しゅがけ1万人記念「リップサービス」、引いてみて！\n#しゅがけくじ":"Try Sugar Cage RIP SERVICE!\n#SugarCageKuji";
-  let ok=false;if(navigator.share){try{await navigator.share({text,url:SITE_URL});ok=true;}catch(e){}}
-  else{window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SITE_URL),"_blank","noopener");ok=true;}
+  let ok=false;{window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SITE_URL),"_blank","noopener");ok=true;}
   if(ok)skipWait();}
 function refreshWait(){const left=me.next-Date.now(),w=!ready();
   // イントロ
@@ -1192,9 +1190,9 @@ $("cBack").onclick=collBack;
 // 体験ページ（各賞の部屋）を全面で開く
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
-  DEV.appendChild(v);v.querySelector("button").onclick=()=>{v.querySelector("iframe").src="about:blank";v.style.display="none";};}
- const fr=v.querySelector("iframe"),xb=v.querySelector("button"),close=()=>{fr.src="about:blank";v.style.display="none";};
- fr.onload=()=>{try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
+  DEV.appendChild(v);}
+ const fr=v.querySelector("iframe"),xb=v.querySelector("button"),close=()=>{fr.src="about:blank";v.style.display="none";if($("scColl").classList.contains("on")&&cStack.length)renderColl();};
+ xb.onclick=close;fr.onload=()=>{try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
  fr.src=u;v.style.display="flex";}
 const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C10 4 6 4 7 8M12 9c2-5 6-5 5-1"/></svg>';
 const BOOK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>';

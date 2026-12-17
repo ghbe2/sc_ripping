@@ -116,7 +116,7 @@ const ar=IM.map((m,k)=>{const a=document.createElement("div");a.className="art";
 function dims(k){const L=st[k].L,r=IM[k].r;return r>=1?{w:L,h:L/r,L}:{w:L*r,h:L,L}}
 const TH=[.07,.085,.1,.12,.11],FN=["黒","白","オーク","金","ウォールナット"];
 function place(k){const a=ar[k],d=dims(k),s=st[k];
- a.className="art s"+s.f+(sel===k?" sel":"")+(own[k]?"":" empty")+(a.classList.contains("drag")?" drag":"")+(typeof fall!=="undefined"&&fall[k]?" fallen":"");
+ a.style.display=own[k]?"":"none";a.className="art s"+s.f+(sel===k?" sel":"")+(own[k]?"":" empty")+(a.classList.contains("drag")?" drag":"")+(typeof fall!=="undefined"&&fall[k]?" fallen":"");
  a.style.left=(s.x-d.w/2)/W*100+"%";a.style.top=(s.y-d.h/2)/H*100+"%";a.style.width=d.w/W*100+"%";a.style.height=d.h/H*100+"%";
  const px=wall.clientWidth/W,t=d.L*TH[s.f]*px;a.style.setProperty("--t",t+"px");a.style.setProperty("--sl",(t*1.22)+"px");a.style.setProperty("--mt",Math.max(6,d.L*.06*px)+"px");
 a.style.zIndex=a.classList.contains("drag")?20:4+(s.z||0)}
@@ -126,7 +126,7 @@ function all(){const ce=document.getElementById("cnt");if(ce)ce.textContent=own.
 let zc=10;
 function topU(){const w=wall.clientWidth||400;return Math.max(110,150*W/w)}
 function clampPos(k){const d=dims(k),s=st[k],m=14;s.x=Math.max(d.w/2+m,Math.min(W-d.w/2-m,s.x));s.y=Math.max(topU()+d.h*.6,Math.min(H*.89-d.h/2,s.y))}
-function settle(k,kick){st[k].z=++zc;const old=st[k].t;st[k].t=+(Math.random()*3-1.5).toFixed(2);th[k]+=(old-st[k].t)*Math.PI/180;om[k]+=kick;all()}
+function settle(k,kick){st[k].z=++zc;st[k].m=1;const old=st[k].t;st[k].t=+(Math.random()*3-1.5).toFixed(2);th[k]+=(old-st[k].t)*Math.PI/180;om[k]+=kick;all()}
 // 吊り位置（上辺の中央）を固定したまま大きさを変える
 function resizeTo(k,L){const d0=dims(k),top=st[k].y-d0.h/2;st[k].L=Math.max(LMIN,Math.min(LMAX,L));const d=dims(k);st[k].y=top+d.h/2;clampPos(k);place(k);drawWires()}
 function bind(a,k){const pts=new Map();let p=null,pin=null;const hd=a.querySelector(".hd"),fb=a.querySelector(".fb");
@@ -186,5 +186,18 @@ let lt=0;function tick(ts){const dt=Math.min(.04,(ts-(lt||ts))/1000);lt=ts;
 requestAnimationFrame(tick);
 // そよ風：ときどき、どれか一枚がかすかに揺れる
 setInterval(()=>{if(document.hidden)return;const k=Math.floor(Math.random()*IM.length);om[k]+=(Math.random()-.5)*.35},2600);
-addEventListener("resize",()=>{st.forEach((s,k)=>clampPos(k));all()});st.forEach((s,k)=>clampPos(k));all();
+addEventListener("resize",()=>{st.forEach((s,k)=>clampPos(k));all()});st.forEach((s,k)=>clampPos(k));
+// 最初の並び：持っている額だけを、重ならない位置に置く（自分で動かした額はそのまま）
+function box(k){const d=dims(k),s=st[k],m=22;return{x0:s.x-d.w/2-m,x1:s.x+d.w/2+m,y0:s.y-d.h/2-d.h*.16-m,y1:s.y+d.h/2+m}}
+const hit=(a,b)=>a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1;
+(function arrange(){const ks=[0,1,2,3,4].filter(k=>own[k]);const fixed=ks.filter(k=>st[k].m);const done=[...fixed];
+ for(const k of ks){if(st[k].m)continue;
+  if(st[k].p&&!done.some(j=>hit(box(k),box(j)))){done.push(k);continue}
+  const L0=DEF[k].L;let ok=false;
+  for(const L of[L0,L0*.85,L0*.72,L0*.6]){st[k].L=L;for(let y=topU()+80;y<H*.89&&!ok;y+=24)for(let x=120;x<=W-120&&!ok;x+=24){st[k].x=x;st[k].y=y;clampPos(k);if(!done.some(j=>hit(box(k),box(j))))ok=true}if(ok)break}
+  st[k].p=1;done.push(k)}
+ // 自分で動かした額がなければ、全体を壁の真ん中に寄せる
+ const auto=ks.filter(k=>!st[k].m);if(auto.length&&!fixed.length){const bs=auto.map(box),x0=Math.min(...bs.map(b=>b.x0)),x1=Math.max(...bs.map(b=>b.x1)),y0=Math.min(...bs.map(b=>b.y0)),y1=Math.max(...bs.map(b=>b.y1));
+  const dx=W/2-(x0+x1)/2,dy=Math.max(0,((topU()+H*.89)/2-(y0+y1)/2)*.6);auto.forEach(k=>{st[k].x+=dx;st[k].y+=dy;clampPos(k)})}})();
+all();
 </script></body></html>

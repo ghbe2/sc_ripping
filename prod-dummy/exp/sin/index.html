@@ -773,8 +773,10 @@ function homePose(c,rot){c.style.setProperty("--d",D+"px");c.style.transform="";
 function matchPersp(){const zs=book.parentElement,st=stage.getBoundingClientRect(),zr=zs.getBoundingClientRect();zs.style.perspective="1100px";zs.style.perspectiveOrigin=(st.left+st.width*.5-zr.left)+"px "+(st.top+st.height*.4-zr.top)+"px"}
 function openZ(k){if(!cards[k]._own){rock(cards[k],false);return}const tk=++ztok;
  const z=$("zoom");if(z.classList.contains("on"))return;
- const c=cards[k];zk=k;const Hh=Math.min(innerHeight*.56,520),S=Math.max(46,Hh/8),Dz=Math.min(Hh*.7,innerWidth*.84),tot=Hh*1.16+96;
- z.style.setProperty("--zh",Hh+"px");z.style.setProperty("--zt",Math.max(60,(innerHeight-tot)/2+Hh*.08)+"px");
+ // 取り出した本は、上の帯とfeat.の下に収める（かぶらない）
+ const fe=document.querySelector(".feat"),TOP=Math.max(160,(fe?fe.getBoundingClientRect().bottom:146)+16);
+ const c=cards[k];zk=k;const Hh=Math.max(180,Math.min(innerHeight*.56,520,(innerHeight-TOP-110)/1.3)),S=Math.max(46,Hh/8),Dz=Math.min(Hh*.7,innerWidth*.84),tot=Hh*1.16+96;
+ z.style.setProperty("--zh",Hh+"px");z.style.setProperty("--zt",Math.max(TOP+Hh*.13,(innerHeight-tot)/2+Hh*.08)+"px");// 奥行きの見え方で本は少し上に見えるぶん下げる
  book.style.cssText="width:"+S+"px;height:"+Hh+"px;--s:"+S+"px;--d:"+Dz+"px;--capf:"+(Math.max(8,cw*.18)*S/cw)+"px;--cs:"+(Math.max(16,cw*.34)*S/cw)+"px";book.className="book3d fade";
  HI=true;book.innerHTML=faces(k);HI=false;paint(book,k,S,Hh*.3/6);
  {const B=BAKE[k];if(B&&Math.abs(Dz/Hh-BAKER)<.04&&Math.abs(S/Hh-.125)<.005){const add=(cls,src,o)=>{const f=book.querySelector(".f3."+cls);const i=new Image();i.className="bkb "+(o?"o":"u");i.alt="";i.src=src;f.appendChild(i);f.classList.add("bkd")};

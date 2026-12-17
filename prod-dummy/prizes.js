@@ -3,7 +3,7 @@
    exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
-tierLabel: { A:"O", B:"A", C:"U", D:"D", E:"P", F:"S", G:"C", H:"B", I:"H" },
+tierLabel: { A:"O", B:"A", C:"Y", D:"D", E:"P", F:"S", G:"C", H:"B", I:"H" },
 
 collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
