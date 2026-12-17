@@ -39,6 +39,15 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #mode{position:absolute;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:14;display:none;place-items:center}
 #mode.on{display:grid}
 #mode svg{width:24px;height:24px}
+.lt{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:14px;z-index:12;pointer-events:none}
+.lt.on{display:flex}
+.lt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s,box-shadow .3s}
+.lt i.on{background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 16px 4px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.33s)}
+.lt i.pop{animation:pop .6s ease-out}
+.lt.done i.on{animation:tw .9s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
+@keyframes tw{50%{filter:brightness(1.5);transform:scale(1.15)}}
+@keyframes pop{0%{transform:scale(3)}100%{transform:scale(1)}}
+.spk{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:13;transition:transform .7s cubic-bezier(.5,0,.6,1)}
 .burst{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff;pointer-events:none;z-index:13;animation:burst .7s ease-out forwards}
 @keyframes burst{to{transform:scale(7);opacity:0}}
 #app.quake{animation:quake .9s linear}
@@ -48,6 +57,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 </style></head><body>
 <div id="app">
  <canvas id="sky"></canvas>
+ <div class="lt" id="lt"></div>
  <div id="layer"></div>
  <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">第『旧』惑星アストロラーベ</span><span class="t2">PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span><a class="av" href="https://x.com/haiz_ai" target="_blank" rel="noopener" aria-label="廃材 on X">𝕏</a></div>
@@ -86,16 +96,17 @@ let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem("skyFound"
 const P9={ra:4.0,dec:3.0};// 第9惑星の予測（おうし座〜オリオン座の方向）
 let HITS=[];
 const BIMG={Mercury:"mercury.webp",Venus:"venus.webp",Mars:"mars.webp",Saturn:"saturn.webp",Earth:"earth.webp",Jupiter:"jupiter.webp",Uranus:"uranus.webp",Neptune:"neptune.webp"};
-function buildSeal(){}
-const UI="line";
+function buildSeal(){$("#lt").innerHTML=SEAL.map((k,i)=>`<i data-k="${k[0]}" style="--c:${k[1]};--i:${i}"></i>`).join("")}
+const COL=Object.fromEntries(SEAL);let pend=null;
 const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆"};
 let order=[];try{order=JSON.parse(localStorage.getItem("skyOrder")||"[]")}catch(e){}
 found.forEach(n=>{if(!order.includes(n))order.push(n)});
-function paintSeal(){}
+function paintSeal(){const l=$("#lt");l.classList.toggle("on",own.size===4);l.classList.toggle("done",found.size>=8);l.querySelectorAll("i").forEach(d=>d.classList.toggle("on",found.has(d.dataset.k)&&d.dataset.k!==pend))}
 buildSeal();
 {const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
 function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
-function discover(name,x,y){if(found.has(name)||own.size<4)return;found.add(name);order=order.filter(n=>n!==name);order.push(name);try{localStorage.setItem("skyFound",JSON.stringify([...found]));localStorage.setItem("skyOrder",JSON.stringify(order))}catch(e){}burst(x,y);paintSeal();
+function fly(name,x,y){const d=$(`#lt i[data-k="${name}"]`);pend=name;paintSeal();const r=d.getBoundingClientRect(),a=app.getBoundingClientRect(),s=document.createElement("div");s.className="spk";s.style.background=COL[name];s.style.boxShadow=`0 0 10px 4px ${COL[name]}`;s.style.transform=`translate(${x}px,${y}px)`;app.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${r.left-a.left+r.width/2}px,${r.top-a.top+r.height/2}px) scale(.8)`}));setTimeout(()=>{s.remove();if(pend===name)pend=null;paintSeal();d.classList.add("pop");setTimeout(()=>d.classList.remove("pop"),650)},720)}
+function discover(name,x,y){if(found.has(name)||own.size<4)return;found.add(name);order=order.filter(n=>n!==name);order.push(name);try{localStorage.setItem("skyFound",JSON.stringify([...found]));localStorage.setItem("skyOrder",JSON.stringify(order))}catch(e){}burst(x,y);fly(name,x,y);
  if(found.size===8){setTimeout(()=>{app.classList.add("quake");$("#flash").style.opacity=.9;setTimeout(()=>$("#flash").style.opacity=0,250);setTimeout(()=>app.classList.remove("quake"),1000)},500)}}
 // タップで見つける
 let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
@@ -143,26 +154,18 @@ function frame(){
   const g=proj([B.f[0],B.f[1],-1]);}
  HITS=[];
  // 足元の地球
- {const q=proj([0,0,-1]);if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r:W*1.1*Math.min(1.6,q.z*1.2)});const im=IMG.earth;if(q.z>0&&im.complete){const r=W*1.1*Math.min(1.6,q.z*1.2);cx.globalAlpha=Math.min(1,q.z*1.5);cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.globalAlpha=1}}
- if(own.size===4)X.forEach(p=>{const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r;cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
+ {const q=proj([0,0,-1]);if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r:W*1.1*Math.min(1.6,q.z*1.2)});const im=IMG.earth;if(q.z>0&&im.complete){const r=W*1.1*Math.min(1.6,q.z*1.2);cx.globalAlpha=Math.min(1,q.z*1.5);if(found.has("Earth")){cx.shadowColor="rgba(120,200,255,.55)";cx.shadowBlur=40}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;cx.globalAlpha=1}}
+ if(own.size===4)X.forEach(p=>{const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r;if(found.has(p.body)){cx.shadowColor=COL[p.body];cx.shadowBlur=28}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
  // 第9惑星（8つ見つけた人だけ）
  if(found.size>=8){const d=new Date(),h=Astronomy.Horizon(d,obs,P9.ra,P9.dec,"normal"),az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180,v=[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)];const q=proj(v),im=IMG.p9;
   if(q.z>0&&im.complete){const r=W*.2,pu=1+Math.sin(performance.now()/500)*.05;cx.save();cx.shadowColor="#c9b8ff";cx.shadowBlur=40;cx.drawImage(im,q.x-r*pu,q.y-r*pu,r*2*pu,r*2*pu);cx.restore()}
   P9.v=v;const ar=$("#a_p9"),vis=q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H;
   if(vis)ar.style.display="none";else{let dx=dot(v,B.r),dy=-dot(v,B.u);const ang=Math.atan2(dy,dx),T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
    ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}}
- const vecOf=n=>n==="Earth"?[0,0,-1]:(P.find(p=>p.body===n)||X.find(p=>p.body===n)||{}).v;
- if(own.size===4&&UI==="line"){const seq=order.filter(n=>found.has(n)).map(vecOf).filter(Boolean);if(found.size>=8&&P9.v)seq.push(P9.v);
-  cx.save();cx.lineCap="round";cx.shadowColor="rgba(255,255,255,.9)";cx.shadowBlur=10;
-  for(let i=0;i+1<seq.length;i++){const a=seq[i],c=seq[i+1],d=Math.acos(Math.max(-1,Math.min(1,dot(a,c)))),n=Math.max(8,Math.ceil(d*40));
-   cx.beginPath();let pen=false;for(let k=0;k<=n;k++){const t=k/n,s1=Math.sin((1-t)*d)/Math.sin(d||1e-6),s2=Math.sin(t*d)/Math.sin(d||1e-6),v=d<1e-4?a:[a[0]*s1+c[0]*s2,a[1]*s1+c[1]*s2,a[2]*s1+c[2]*s2],q=proj(v);
-    if(q.z>0.02){pen?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y);pen=true}else pen=false}
-   const last=found.size>=8&&i===seq.length-2;cx.setLineDash(last?[2,10]:[]);cx.strokeStyle=last?"rgba(220,200,255,.95)":"rgba(255,255,255,.75)";cx.lineWidth=last?3:2;cx.stroke()}
-  cx.restore()}
   const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
-  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=1;ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
+  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=1;el.style.filter=found.has(p.body)?`drop-shadow(0 0 10px ${COL[p.body]}) drop-shadow(0 0 4px ${COL[p.body]})`:"";ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
   else{el.style.display="none";// 画面の端に方向の印
    let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
    const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
