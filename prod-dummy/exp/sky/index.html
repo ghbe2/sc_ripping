@@ -158,7 +158,7 @@ function frame(){
  const size=Math.min(W*.62,280);
  P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
   const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
-  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=p.alt<0?.55:1;ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
+  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=1;ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
   else{el.style.display="none";// 画面の端に方向の印
    let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
    const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
