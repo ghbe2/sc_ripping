@@ -110,6 +110,8 @@ function buildSeal(){$("#lt").innerHTML=SEAL.map((k,i)=>`<i data-k="${k[0]}" sty
 const COL=Object.fromEntries(SEAL);let pend=null;
 const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆"};
 function paintSeal(){const l=$("#lt");l.classList.add("on");l.classList.toggle("done",found.has("P9")&&pend!=="P9");const here=new Set([...P.filter(p=>own.has(p.id)).map(p=>p.body),...shown.keys(),...(found.size>=8?["P9"]:[])]);l.querySelectorAll("i").forEach(d=>{const k=d.dataset.k,on=found.has(k)&&k!==pend;d.classList.toggle("on",on);d.classList.toggle("here",!on&&here.has(k))})}
+// ?end で、全部そろって惑星が動いている最後の場面から見られる（確認用）
+if(qs.has("end")){SEAL.forEach(k=>found.add(k[0]));Object.values(NEXT).forEach(b=>shown.set(b,-1e5));$("#neb").style.transition="none";$("#neb").classList.add("on");ORB0=performance.now()}
 buildSeal();paintSeal();
 {const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
 function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
