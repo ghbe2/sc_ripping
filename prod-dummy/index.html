@@ -185,6 +185,9 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .mim{width:48px;height:48px;border-radius:14px;background:center/cover;flex:none}
 #rStat{cursor:pointer}
 #scTear .pauto,#scReveal .pauto{z-index:20}
+.nb{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff4fa0;box-shadow:0 0 0 2.5px #fff,0 0 10px 2px rgba(255,79,160,.75);pointer-events:none;animation:nbp 1.6s ease-in-out infinite}
+@keyframes nbp{50%{transform:scale(1.25)}}
+.ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}
 .ibook{position:absolute;top:12px;right:12px;z-index:450;width:72px;height:72px;border-radius:28px;border:none;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;font:inherit;font-weight:800;font-size:10px;letter-spacing:.02em;box-shadow:0 8px 24px rgba(42,27,82,.2)}
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
 #scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{right:92px;height:72px;min-height:0;padding-top:0;padding-bottom:0;box-sizing:border-box}
@@ -516,7 +519,7 @@ const Store={key:"dummy_box_v7",
 /* ================= 個人 ================= */
 let me=(()=>{try{return JSON.parse(localStorage.getItem("dummy_me_v1"))||{}}catch(e){return{}}})();
 me.draws??=0;me.next??=0;me.next=0;me.coll??={};me.links??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
-const saveMe=()=>{try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}};
+const saveMe=()=>{try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}try{paintNB()}catch(e){}};
 
 /* ================= 音 ================= */
 let AC=null,OUT=null,REV=null,muted=false;const BUF={};
@@ -1108,13 +1111,20 @@ let cStack=[],cPrev="scCarton",cAudio=null;
 function visit(url,key){if(!url)return;window.open(url,"_blank","noopener");if(key&&!me.links[me.cycle+key]){me.links[me.cycle+key]=1;me.next=0;saveMe();}}
 function avatar(c,size){if(!c)return"";if(c.avatar)return`<span class="av" style="width:${size}px;height:${size}px;background:url(${c.avatar}) center 20%/cover"></span>`;
   const hue=[...c.name].reduce((a,ch)=>a+ch.charCodeAt(0),0)%360;return`<span class="av" style="width:${size}px;height:${size}px;background:hsl(${hue} 55% 82%);font-size:${size*.42}px">${c.name.slice(0,1)}</span>`;}
-function openColl(view="top",arg){cPrev=[...document.querySelectorAll(".scene")].find(s=>s.classList.contains("on"))?.id||"scCarton";cStack=[];collGo(view,arg);scene("scColl");}
+function openColl(view="top",arg){markSeen("b",ALLW());cPrev=[...document.querySelectorAll(".scene")].find(s=>s.classList.contains("on"))?.id||"scCarton";cStack=[];collGo(view,arg);scene("scColl");}
 function collGo(view,arg,replace){stopAudio();if(replace)cStack.pop();cStack.push([view,arg]);renderColl();}
 function collBack(){stopAudio();cStack.pop();if(!cStack.length){scene(cPrev);if(cPrev==="scResult")setAgain();return;}renderColl();}
 function stopAudio(){if(cAudio){cAudio.pause();cAudio=null;}}
 const owned=w=>!!me.coll[w.id];
+// 未閲覧バッジ：一度見たものは二度と出さない（b=プライズボタン, i=各プライズ）
+let SEEN=(()=>{try{const o=JSON.parse(localStorage.getItem("kujiSeen_v1"));if(o&&o.b&&o.i)return o}catch(e){}return{b:{},i:{}}})();
+const ALLW=()=>[...WORKS,THIEF];
+function markSeen(k,ws){let ch=false;ws.filter(owned).forEach(w=>{if(!SEEN[k][w.id]){SEEN[k][w.id]=1;ch=true}});if(ch){try{localStorage.setItem("kujiSeen_v1",JSON.stringify(SEEN))}catch(e){}}paintNB()}
+const hasNew=(k,ws)=>ws.some(w=>owned(w)&&!SEEN[k][w.id]);
+const collWs=id=>ALLW().filter(w=>w.collab===id);
+function paintNB(){const b=$("gPrize");if(!b)return;const on=hasNew("b",ALLW());let d=b.querySelector(".nb");if(on&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on&&d)d.remove()}
 const LINKN={x:"X",pixiv:"pixiv",suno:"Suno",spotify:"Spotify",youtube:"YouTube",site:"Web",booth:"BOOTH",skeb:"Skeb"};
-function renderArtist(el,id){const c=COLLABS[id],ws=WORKS.filter(w=>w.collab===id);
+function renderArtist(el,id){markSeen("i",collWs(id));const c=COLLABS[id],ws=WORKS.filter(w=>w.collab===id);
   $("zTitle").innerHTML=c.name;$("cRight").textContent="";
   el.innerHTML=`<div class="ap">
     <div class="aph" style="${c.cover?`--img:url(${c.cover})`:""}"></div>
@@ -1144,7 +1154,7 @@ function renderColl(){
     el.querySelectorAll(".tnav span").forEach(s=>s.onclick=()=>jump(s.dataset.x||TIERS[RANK(t)+ +s.dataset.d]));
     let sx=null;el.onpointerdown=e=>{sx=e.clientX;};el.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60)jump(TIERS[RANK(t)+(dx<0?1:-1)]);};}
   else{el.onpointerdown=el.onpointerup=null;}
-  if(view==="prize"){const w=arg==="TC"?THIEF:WORKS.find(x=>x.id===arg),c=COLLABS[w.collab],ok=owned(w),mu=w.type==="music";
+  if(view==="prize"){const w=arg==="TC"?THIEF:WORKS.find(x=>x.id===arg),c=COLLABS[w.collab],ok=owned(w),mu=w.type==="music";markSeen("i",[w]);
     $("zTitle").innerHTML=w.tier==="TC"?`${TC_ICON} <small>${TC_EN}</small>`:`${TL(w.tier)}<small></small>`;$("cRight").textContent=w.tier==="TC"?"":w.id;
     el.innerHTML=`<div class="pz">
       <div class="pzc${ok?"":" lock"}" style="${ok?`background-image:url(${w.img})`:""}">${ok?"":`<span>?</span>`}${ok&&mu&&w.audio?`<button class="play" id="cPlay">▶</button><div class="prog"><i id="cProg"></i></div>`:""}</div>
@@ -1161,7 +1171,7 @@ function renderColl(){
       cAudio.onpause=()=>{pb.textContent="▶";};cAudio.onended=()=>{pb.textContent="▶";cAudio=null;};};}
   if(view==="artists"){$("zTitle").innerHTML=CL.artists;$("cRight").textContent=Object.keys(COLLABS).length;
     el.innerHTML=`<div class="alist">`+Object.entries(COLLABS).map(([id,c])=>{const ws=WORKS.filter(w=>w.collab===id);
-      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} <em class="${c.kind}">${CL[c.kind]||""}</em></b><span>@${c.handle}</span>${c.bio?`<p>${c.bio}</p>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span></div>`;}).join("")+`</div>`;
+      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} <em class="${c.kind}">${CL[c.kind]||""}</em></b><span>@${c.handle}</span>${c.bio?`<p>${c.bio}</p>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span>${hasNew("i",collWs(id))?'<i class="nb"></i>':""}</div>`;}).join("")+`</div>`;
     el.querySelectorAll(".ar").forEach(d=>d.onclick=()=>collGo("artist",d.dataset.id));}
   if(view==="artist"){renderArtist(el,arg);}
   if(view==="mine"){$("zTitle").innerHTML=CL.mine;$("cRight").textContent="";
@@ -1172,7 +1182,7 @@ function renderColl(){
 }
 $("cBack").onclick=collBack;
 // 体験ページ（各賞の部屋）を全面で開く
-function openExp(u){stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
+function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);v.querySelector("button").onclick=()=>{v.querySelector("iframe").src="about:blank";v.style.display="none";};}
  const fr=v.querySelector("iframe"),xb=v.querySelector("button"),close=()=>{fr.src="about:blank";v.style.display="none";};
@@ -1181,7 +1191,7 @@ function openExp(u){stopAudio();let v=$("expv");if(!v){v=document.createElement(
 const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C10 4 6 4 7 8M12 9c2-5 6-5 5-1"/></svg>';
 const BOOK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>';
 
-{const b=$("gPrize");b.innerHTML=GIFT+`<span>${CL.coll}</span>`;b.onclick=e=>{e.stopPropagation();document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on"));openColl();};}[...$("cTabs").children].forEach(b=>b.textContent=CL[b.dataset.v==="top"?"coll":b.dataset.v]);
+{const b=$("gPrize");b.innerHTML=GIFT+`<span>${CL.coll}</span>`;paintNB();b.onclick=e=>{e.stopPropagation();document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on"));openColl();};}[...$("cTabs").children].forEach(b=>b.textContent=CL[b.dataset.v==="top"?"coll":b.dataset.v]);
 [...$("cTabs").children].forEach(b=>b.onclick=()=>{cStack=[];collGo(b.dataset.v);});
 
 /* ================= テスト用パネル（テスト版だけ） ================= */
