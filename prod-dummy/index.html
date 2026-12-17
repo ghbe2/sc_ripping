@@ -134,7 +134,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .slip.pic .thumb.fan{background:radial-gradient(circle at 50% 42%,#4b3a86,#2a1b52 75%)}
 .slip.pic .thumb.fan i{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:3/4;background:center/cover;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:translate(-50%,-50%) translateX(calc(var(--k)*30%)) translateY(calc(var(--k)*var(--k)*4%)) rotate(calc(var(--k)*8deg))}
 .slip.pic .tier{position:absolute;left:6%;top:5%;font-size:1.3em;background:#fff;border-radius:999px;padding:.12em .5em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.slip.pic .nm{position:absolute;left:0;right:0;bottom:0;margin:0;padding:18% 8% 7%;max-width:none;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(20,10,40,.85))}
+.slip.pic .nm{position:absolute;left:0;right:0;bottom:0;margin:0;padding:18% 8% 7%;max-width:none;white-space:normal;line-height:1.25;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(20,10,40,.85))}
 .slip .thumb.q{display:flex;align-items:center;justify-content:center;font-size:2.4em;font-weight:900;color:var(--t3);background:var(--t1)}
 .slip.sv{background:linear-gradient(150deg,#ffffff,#e4e8ef 45%,#b4bcc9 80%,#e9edf3)}
 .slip.sv .tier{color:#5b6475}
@@ -877,10 +877,10 @@ const freeOf=t=>WORKS.filter(w=>w.tier===t&&!me.coll[w.id]);
 function slipHTML(r,dup){const w=r.work;if(r.thief)return `<div class="slip thief"><div class="tier">${TC_ICON}<small>${TC_EN}</small></div><div class="thumb" style="background-image:url(${w.img})"></div><div class="nm">${w.title}</div><span class="nw">NEW</span></div>`;
   const pool=w?[w]:freeOf(r.tier);
   const thumb=w?`<div class="thumb" style="background-image:url(${w.img})"></div>`:`<div class="thumb fan">${pool.slice(0,5).map((x,i,a)=>`<i style="background-image:url(${x.img});--k:${i-(a.length-1)/2}"></i>`).join("")}</div>`;
-  const nm=w?nmHTML(w.title):`<span class="kp">${((pool[0]||{}).title||"").split("（")[0]}</span>`;
+  const nm=nmHTML(w?w.title:((pool[0]||{}).title||"").split("（")[0]);
   return `<div class="slip pic${frameCls(r,dup)}">${thumb}<div class="tier">${TL(r.tier)}</div><div class="nm">${nm}</div>${dup?"":'<span class="nw">NEW</span>'}${coinBadge(r,dup)}</div>`;}
 const coinBadge=(r,dup)=>{const g=r.ticket==="g",sv=r.ticket==="s"||dup;return g||sv?`<span class="cbg">${g?'<i class="coin g"></i>':""}${sv?'<i class="coin s"></i>':""}</span>`:"";};
-const nmHTML=t=>{t=t.replace("モンスターアクリル","モンスター<wbr>アクリル").replace("しゅがけキャンバス","しゅがけ<wbr>キャンバス").replace("大怪獣マウス","大怪獣<wbr>マウス");const i=t.indexOf("（");return i>0?`<span class="kp">${t.slice(0,i)}</span><small>${t.slice(i)}</small>`:t;};
+const nmHTML=t=>{t=t.replace("モンスターアクリル","モンスター<wbr>アクリル").replace("しゅがけキャンバス","しゅがけ<wbr>キャンバス").replace("大怪獣マウス","大怪獣<wbr>マウス").replace("惑星アストロ","惑星<wbr>アストロ").replace("ブロマイドオプ","ブロマイド<wbr>オプ");const i=t.indexOf("（");return i>0?`<span class="kp">${t.slice(0,i)}</span><small>${t.slice(i)}</small>`:`<span class="kp">${t}</span>`;};
 function frameCls(r,dup){return "";const m=r.ticket;if(m==="g"&&dup)return " fr-gs";if(m==="g")return " fr-g";if(m==="s")return " fr-s";if(dup)return " fr-s fx";return "";}
 function startReveal(){
   scene("scReveal");opened=0;auto=false;
