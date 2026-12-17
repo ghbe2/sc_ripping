@@ -1146,7 +1146,7 @@ function renderArtist(el,id){markSeen("i",collWs(id));const c=COLLABS[id],ws=WOR
   el.querySelectorAll(".apw .pk2").forEach(d=>d.onclick=()=>collGo("prize",d.dataset.id));}
 function renderColl(){
   const [view,arg]=cStack[cStack.length-1],root=cStack.length===1,el=$("cBody"),have=WORKS.filter(owned).length;
-  $("cBack").textContent=root?"×":"‹";$("cTabs").style.display=root?"":"none";el.className="cbody"+(root?"":" csub");el.scrollTop=0;$("cBar").innerHTML="";
+  $("cBack").innerHTML=root?"×":'<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("cTabs").style.display=root?"":"none";el.className="cbody"+(root?"":" csub");el.scrollTop=0;$("cBar").innerHTML="";
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
     el.innerHTML=`<div class="gstrip"><span><i class="coin g"></i><b>${me.gold}</b></span><span><i class="ring" style="--p:${me.silver/SILVER_PER_GOLD*100}%"><i class="coin s"></i></i></span></div><div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);

@@ -38,7 +38,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .front{background:#141214;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45)}
 .front img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px;-webkit-user-drag:none;pointer-events:none}
 .front::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.28) 45%,transparent 55%);pointer-events:none}
-.back{transform:rotateY(180deg);background:#fbf7ef url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+.card .back{transform:rotateY(180deg);background:#fbf7ef url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
  box-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45);padding:8%;display:flex;flex-direction:column;justify-content:center;font-family:"Yomogi","Klee One",cursive;color:#23324f}
 .back .print{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:#b9ad9d}
 .msg{position:relative;font-size:calc(var(--cw)*.056);line-height:1.65;margin-top:-6%}
@@ -75,7 +75,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 #test button{font-size:10px;padding:5px 8px;border-radius:6px;border:1px dashed #bba;background:#fffa;color:#6a5d50}
 </style></head><body>
 <div id="app">
- <div class="top"><button class="back" aria-label="戻る">‹</button><h1><span class="t1">ブロマイドオプション</span><span class="t2">裏返して読む</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="top"><button class="back" aria-label="戻る"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1><span class="t1">ブロマイドオプション</span><span class="t2">裏返して読む</span></h1><span class="cnt" id="cnt"></span></div>
  <div class="feat"><span class="ft">feat.</span><span class="fn">ユウキちゃん</span><a class="av" href="https://x.com/nykycm" target="_blank" rel="noopener" aria-label="ユウキちゃん on X">𝕏</a></div>
  <div id="tabs"><button class="tab on" data-c="a">アウネ<small id="ca"></small></button><button class="tab" data-c="m">瑞珠<small id="cm"></small></button></div>
  <div id="rail"><div id="track"></div></div>
@@ -145,7 +145,7 @@ $("#rail").addEventListener("pointerup",e=>{const dx=e.clientX-sx;
  if(s!==idx){idx=s;move();return}
  if(sl.classList.contains("empty"))return;
  if(!name){openName();return}
- const card=sl.querySelector(".card");card.classList.toggle("flip");if(!LS.get("ykFlipped",0)){LS.set("ykFlipped",1);document.querySelectorAll(".slot.peek").forEach(x=>x.classList.remove("peek"))}
+ const card=sl.querySelector(".card");if(sl.classList.contains("peek")){const cur=getComputedStyle(card).transform;document.querySelectorAll(".slot.peek").forEach(x=>x.classList.remove("peek"));card.style.transform=cur;void card.offsetWidth;card.style.transform=""}card.classList.toggle("flip");if(!LS.get("ykFlipped",0))LS.set("ykFlipped",1);
 });
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.c;idx=0;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
 function openName(){$("#nmIn").value=name;$("#nm").classList.add("on");setTimeout(()=>$("#nmIn").focus(),50)}
