@@ -473,7 +473,8 @@ const TCN=KD.thief||{},TC_JA=TCN.name_ja||"泥棒猫賞",TC_EN=TCN.name_en||"THI
 const THIEF=(()=>{const t=KD.thief||{id:"TC",title:"泥棒猫賞",img:"../assets/logo.png"};const c=COLLABS[t.collab];return{...t,tier:"TC",artist:c?(c.handle?"@"+c.handle:c.name):"",url:c?Object.values(c.links||{})[0]||"":""};})();
 const WORKS=KD.prizes.map(p=>{const c=COLLABS[p.collab];return{...p,artist:c?(c.handle?"@"+c.handle:c.name):"",url:c?Object.values(c.links||{})[0]||"":""};});
 const TOTAL=WORKS.reduce((a,w)=>a+w.count,0);
-const TIERS=Object.keys(PLAN).sort(), RANK=t=>TIERS.indexOf(t);
+// 並びは封入数の少ない順（レアほど先）。同じ数なら内部の記号順
+const TOT=t=>PLAN[t].reduce((a,b)=>a+b,0),TIERS=Object.keys(PLAN).sort((a,b)=>TOT(a)-TOT(b)||(a<b?-1:1)), RANK=t=>TIERS.indexOf(t);
 const $=id=>document.getElementById(id);
 const TL=t=>(KD.tierLabel&&KD.tierLabel[t])||t;
 
