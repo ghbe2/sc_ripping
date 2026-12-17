@@ -66,6 +66,7 @@ mine: [
   { label:"X",        desc:"毎日の新作イラスト",   url:"https://x.com/ai_be2" },
   { label:"pixiv",    desc:"イラストまとめ",       url:"https://www.pixiv.net/users/122385675" },
   { label:"Patreon",  desc:"高画質・限定イラスト", url:"https://www.patreon.com/sugarcage" },
+  { label:"SUZURI",   desc:"Tシャツ・グッズ",      url:"https://suzuri.jp/be2" },
   { label:"Etsy",     desc:"壁紙セット",           url:"https://www.etsy.com/shop/SugarCage" },
 ],
 };
