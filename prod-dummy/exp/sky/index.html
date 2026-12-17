@@ -89,7 +89,7 @@ document.querySelector(".back").onclick=()=>history.length>1?history.back():null
 let obs=new Astronomy.Observer(35.68,139.76,0);
 // 惑星の方角（東・北・上の単位ベクトル）
 // そろって宇宙の色が変わったら、惑星が本当の軌道どおりに早回しで動き出す（空の日周回転は止めたまま）
-let ORB0=0;const ORBV=2*86400;// 1秒で2日ぶん
+let ORB0=0;const ORBV=10*86400;// 1秒で10日ぶん
 function simD(){if(!ORB0)return new Date();const e=Math.max(0,(performance.now()-ORB0)/1000),ramp=e<4?e*e/8:e-2;return new Date(Date.now()+ramp*ORBV*1000)}
 function pos(){const d=new Date(),sd=simD();return PL.map(p=>{const eq=Astronomy.Equator(p.body,sd,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");
  const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,az:h.azimuth,alt:h.altitude,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
