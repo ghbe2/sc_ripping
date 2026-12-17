@@ -158,9 +158,6 @@ function bindDrag(d,id){
   };
   d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
 }
-// proto: tap an empty hex to insert
-stage.addEventListener('click',e=>{if(e.target.closest('.stand'))return;const r=stage.getBoundingClientRect(),n=nearest(e.clientX-r.left,e.clientY-r.top);
-  const id=order[n.k];if(n.d<G.W*.15&&!owned.has(id)){owned.add(id);drawBase();place(id,0);count()}});
 zoom.onclick=()=>zoom.classList.remove('on');
 
 geo();drawBase();order.forEach((id,i)=>{if(owned.has(id))place(id,250+i*170)});count();
