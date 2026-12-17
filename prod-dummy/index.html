@@ -370,10 +370,29 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 /* 選ぶ画面の左右ボタン */
 .sarr{position:absolute;top:calc((96px + 100% - 150px)/2 - 20px);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font:700 26px/38px sans-serif;box-shadow:0 4px 14px rgba(42,27,82,.2);z-index:5;transition:opacity .2s}
 .sarr.l{left:8px}.sarr.r{right:8px}.sarr.off{opacity:0;pointer-events:none}
+
+/* ===== 公開前のカウントダウン ===== */
+#cd{position:absolute;inset:0;z-index:100000;display:none;overflow:hidden;background:var(--bg)}
+body.cd #cd{display:block}
+#cd .cdpk{position:absolute;width:150px;filter:drop-shadow(0 12px 18px rgba(60,30,90,.22));animation:cdf 7s ease-in-out infinite}
+@keyframes cdf{50%{translate:0 -10px}}
+#cd .cdc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(84%,340px);background:#fff;border-radius:36px;padding:30px 22px 26px;text-align:center;box-shadow:0 20px 50px rgba(42,27,82,.22)}
+#cd .cdc>img{width:190px}
+#cd .cds{font-weight:800;letter-spacing:.3em;color:var(--mute);font-size:12px;margin-top:4px}
+#cd .cdt{font-weight:900;color:var(--ink);font-size:30px;margin-top:2px}
+#cd .cdtm{display:flex;justify-content:center;gap:10px;margin-top:20px}
+#cd .cdtm div{min-width:56px}
+#cd .cdtm b{display:block;font-size:34px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+#cd .cdtm small{display:block;margin-top:6px;font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
+#cd .cddt{margin-top:18px;font-weight:800;letter-spacing:.12em;color:var(--pri);font-size:13px}
 </style>
 </head>
 <body>
 <div id="device">
+<div id="cd"><img class="cdpk" src="../assets/pack_front.png" alt="" style="left:-34px;top:6%;rotate:-16deg"><img class="cdpk" src="../assets/pack_front.png" alt="" style="right:-40px;top:14%;rotate:14deg;animation-delay:-2s"><img class="cdpk" src="../assets/pack_front.png" alt="" style="left:-20px;bottom:6%;rotate:10deg;animation-delay:-4s"><img class="cdpk" src="../assets/pack_front.png" alt="" style="right:-26px;bottom:10%;rotate:-12deg;animation-delay:-1s">
+<div class="cdc"><img src="../assets/logo.png" alt="Sugar Cage"><div class="cds">10,000 THANKS</div><div class="cdt">RIP SERVICE</div>
+<div class="cdtm"><div><b id="cdD">0</b><small>DAYS</small></div><div><b id="cdH">00</b><small>HOURS</small></div><div><b id="cdM">00</b><small>MIN</small></div><div><b id="cdS">00</b><small>SEC</small></div></div>
+<div class="cddt">2026.12.19 SAT 20:00</div></div></div>
 <div class="app">
   <div class="stage">
     <div class="scene" id="scCarton">
@@ -1231,7 +1250,13 @@ function confetti(n){const cols=["#f6c9d3","#f2d690","#cfe7da","#ddd5f0"];const 
 let GOLDURL="";
 function boot(){PACK=makePack(false);GOLDPACK=makePack(true);GOLDURL=GOLDPACK.toDataURL("image/png");THIEFPACK=makeThiefPack();packCv=PACK;packURL=PACK.toDataURL("image/png");renderCardBack();renderTop();
   if(me.pend.length){startSelect();}else showIntro();}
-let ld=0;const go=()=>{if(++ld===3)boot();};Remote.init().finally(go);[logo,PACKIMG].forEach(i=>{if(i.complete)go();else{i.onload=go;i.onerror=go;}});
+// 公開は 2026/12/19 20:00（日本時間）。それまでは本番ではカウントダウンだけ（/prod-dummy/ は ?cd で見られる）
+const LAUNCH=Date.UTC(2026,11,19,11,0,0);
+if((!KUJI_DEBUG&&Date.now()<LAUNCH)||(KUJI_DEBUG&&/[?&]cd\b/.test(location.search))){document.body.classList.add("cd");
+ const pad=n=>String(n).padStart(2,"0"),tick=()=>{let r=Math.max(0,LAUNCH-Date.now());if(r<=0&&!KUJI_DEBUG){location.reload();return}
+  const d=Math.floor(r/864e5);r-=d*864e5;const h=Math.floor(r/36e5);r-=h*36e5;const m=Math.floor(r/6e4);r-=m*6e4;
+  $("cdD").textContent=d;$("cdH").textContent=pad(h);$("cdM").textContent=pad(m);$("cdS").textContent=pad(Math.floor(r/1e3))};tick();setInterval(tick,1000);}
+else{let ld=0;const go=()=>{if(++ld===3)boot();};Remote.init().finally(go);[logo,PACKIMG].forEach(i=>{if(i.complete)go();else{i.onload=go;i.onerror=go;}});}
 requestAnimationFrame(loopT);
 if(KUJI_DEBUG)window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return shareBlob},startSelect,showResult,forceTicket(t){window.__ft=t;},T,me,get results(){return results},setD(d){T.d=d;},finish(){T.d=1;finishPack();},giveGold(){me.gold++;renderTop();}};
 

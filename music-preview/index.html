@@ -9,7 +9,7 @@
  if(!DEBUG){var dirty=false;["own","all","end","test","debug","fresh"].forEach(function(k){if(qs.has(k)){qs.delete(k);dirty=true}});
   var h=/^#(tune|reveal)/.test(location.hash)?"":location.hash;if(h!==location.hash)dirty=true;
   if(dirty)history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+h)}
- var c={};try{var m=JSON.parse(localStorage.getItem("dummy_me_v1"))||{};c=m.coll||{};if((m.lastCandy||0)>0)c.TC=1}catch(e){}
+ var c={};["kuji_me_v1","dummy_me_v1"].forEach(function(k){try{var m=JSON.parse(localStorage.getItem(k))||{};Object.assign(c,m.coll||{})}catch(e){}});
  var ok=ids.some(function(i){return c[i]});
  if(DEBUG&&(qs.has("own")||qs.has("all")||qs.has("end")||qs.has("test")))ok=true;
  if(!ok){if(self!==top){document.documentElement.style.visibility="hidden"}else location.replace(new URL(home,location.href).href)}
