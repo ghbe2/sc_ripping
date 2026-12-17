@@ -192,7 +192,12 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
 #scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{right:92px;height:72px;min-height:0;padding-top:0;padding-bottom:0;box-sizing:border-box}
 #scCarton .ptop .plast{margin-left:auto}
-#scCarton .ptop{gap:10px}#scCarton #cTitle{display:none}#scCarton .ptop .wal{margin-left:6px}
+#scCarton .ptop{gap:10px}#scCarton #cTitle{display:none}
+/* 金銀はどの画面でもバーの右端の同じ位置。縦に2段で幅を取らない */
+#scCarton .ptop,#scTear .ptop,#scReveal .ptop{padding-right:88px}
+.ptop .wal{position:absolute;right:18px;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start;gap:7px;margin:0}
+.ptop .wal b{font-size:17px;line-height:1;font-variant-numeric:tabular-nums}
+.ptop>b{font-variant-numeric:tabular-nums}
 .rhd{padding-right:90px}
 .gstrip{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 10px 10px 16px;margin-bottom:12px;font-weight:800}
 .gstrip span{display:flex;align-items:center;gap:6px}.gstrip .coin{width:18px;height:18px;border:none}.gstrip small{color:var(--mute);font-size:11px}
