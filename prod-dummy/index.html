@@ -19,10 +19,14 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .app{max-width:420px;margin:0 auto;padding:14px 20px 24px;position:relative}
 
 /* 上部の情報（1行・枠なし） */
-.coin{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--ink);position:relative;flex:none}
-.coin::after{content:"";position:absolute;left:3px;top:2px;width:4px;height:3px;border-radius:50%;background:rgba(255,255,255,.9)}
-.coin.g{background:radial-gradient(circle at 35% 35%,#fff2c2,#efc35a 60%,#c99327)}
-.coin.s{background:radial-gradient(circle at 35% 35%,#fff,#dde2ea 60%,#a3acba)}
+.coin{display:inline-block;width:14px;height:14px;border-radius:50%;position:relative;flex:none}
+.coin::before{content:"";position:absolute;inset:14%;border-radius:50%;box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.75),inset 0 1px 0 1.3px rgba(0,0,0,.1)}
+.coin::after{content:"";position:absolute;inset:30%;background:rgba(255,255,255,.92);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.coin.g{background:linear-gradient(145deg,#ffe08a,#e9b84a 55%,#c98f22);box-shadow:0 1px 2px rgba(120,80,0,.35)}
+.coin.s{background:linear-gradient(145deg,#f4f6fa,#c9cfda 55%,#9aa3b2);box-shadow:0 1px 2px rgba(40,50,70,.3)}
+.ring{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9aa3b2 0 var(--p,0%),#ece6f7 var(--p,0%) 100%)}
+.ring::before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#fff}
+.ring .coin{width:19px!important;height:19px!important}
 .timer{font-variant-numeric:tabular-nums}
 .bump{animation:bump .4s cubic-bezier(.2,1.8,.3,1)}
 @keyframes bump{40%{transform:scale(1.35)}}
@@ -187,15 +191,15 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #scTear .pauto,#scReveal .pauto{z-index:20}
 .nb{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff4fa0;box-shadow:0 0 0 2.5px #fff,0 0 10px 2px rgba(255,79,160,.75);pointer-events:none;animation:nbp 1.6s ease-in-out infinite}
 @keyframes nbp{50%{transform:scale(1.25)}}
-.ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}
+.ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}.tile,.tctile{position:relative}.tile .nb{top:12px;left:calc(50% - 6px);z-index:3}.tctile .nb{top:10px;right:12px;z-index:3}
 .ibook{position:absolute;top:12px;right:12px;z-index:450;width:72px;height:72px;border-radius:28px;border:none;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;font:inherit;font-weight:800;font-size:10px;letter-spacing:.02em;box-shadow:0 8px 24px rgba(42,27,82,.2)}
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
 #scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{right:92px;height:72px;min-height:0;padding-top:0;padding-bottom:0;box-sizing:border-box}
 #scCarton .ptop .plast{margin-left:auto}
 #scCarton .ptop{gap:10px}#scCarton #cTitle{display:none}
 /* 金銀はどの画面でもバーの右端の同じ位置。縦に2段で幅を取らない */
-#scCarton .ptop,#scTear .ptop,#scReveal .ptop{padding-right:88px}
-.ptop .wal{position:absolute;right:18px;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start;gap:7px;margin:0}
+#scCarton .ptop,#scTear .ptop,#scReveal .ptop{padding-right:112px}#scTear .ptop>b,#scReveal .ptop>b{font-size:22px}#scTear .ptop{gap:10px}#scTear .pslots{grid-template-columns:repeat(5,12px);gap:3px}#scTear .pslots i{width:12px;height:17px}
+.ptop .wal{position:absolute;right:18px;top:50%;transform:translateY(-50%);gap:8px;margin:0}.ptop .wal>span{gap:4px}
 .ptop .wal b{font-size:17px;line-height:1;font-variant-numeric:tabular-nums}
 .ptop>b{font-variant-numeric:tabular-nums}
 .rhd{padding-right:90px}
@@ -351,10 +355,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .wal{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
 .wal.sub{position:absolute;left:12px;top:84px;z-index:300;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 6px 18px rgba(42,27,82,.14)}
 .wal>span{display:flex;align-items:center;gap:5px;font-weight:800;font-size:15px;color:var(--ink)}
-.wal .coin{width:18px;height:18px;border:none;box-shadow:0 0 0 1px rgba(42,27,82,.35)}
-.wal .sg{display:grid;grid-template-columns:repeat(5,5px);gap:2px}
-.wal .sg i{width:5px;height:5px;border-radius:50%;background:var(--t1)}
-.wal .sg i.f{background:#a3acba}
+.wal .coin{width:21px;height:21px}
 .wal.hit-g .wg,.wal.hit-s .ws{animation:coinHit .7s cubic-bezier(.2,1.6,.3,1)}
 @keyframes coinHit{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
 .wal.hit-g .wg .coin{animation:coinGlow .9s}.wal.hit-s .ws .coin{animation:coinGlowS .9s}
@@ -1146,11 +1147,11 @@ function renderColl(){
   $("cBack").textContent=root?"×":"‹";$("cTabs").style.display=root?"":"none";el.className="cbody"+(root?"":" csub");el.scrollTop=0;$("cBar").innerHTML="";
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
-    el.innerHTML=`<div class="gstrip"><span><i class="coin g"></i><b>${me.gold}</b></span><span><i class="coin s"></i><b>${me.silver}</b><small>/10</small></span></div><div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
-      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div></div>`;}).join("")+`</div>`;
+    el.innerHTML=`<div class="gstrip"><span><i class="coin g"></i><b>${me.gold}</b></span><span><i class="ring" style="--p:${me.silver/SILVER_PER_GOLD*100}%"><i class="coin s"></i></i></span></div><div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
+      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)?'<i class="nb"></i>':""}</div>`;}).join("")+`</div>`;
     el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ex=(WORKS.find(w=>w.tier===d.dataset.t)||{}).exp;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>collGo("prize","TC");
 }
-  if(view==="tier"){const t=arg,ws=WORKS.filter(w=>w.tier===t);$("zTitle").innerHTML=`${TL(t)}<small></small>`;$("cRight").textContent=`${ws.filter(owned).length} / ${ws.length}`;
+  if(view==="tier"){const t=arg,ws=WORKS.filter(w=>w.tier===t);markSeen("i",ws);$("zTitle").innerHTML=`${TL(t)}<small></small>`;$("cRight").textContent=`${ws.filter(owned).length} / ${ws.length}`;
     const pockets=[...ws];while(pockets.length%3||pockets.length<3)pockets.push(null);
     el.innerHTML=`<div class="binder">${pockets.map(w=>w?`<div class="pk2" data-id="${w.id}">${owned(w)?`<div class="ph2" style="background-image:url(${w.img})">${w.type==="music"?'<span class="mu">♪</span>':""}</div>`:`<div class="em">${TL(t)}</div>`}</div>`:`<div class="pk2 none"></div>`).join("")}</div>
       <div class="tnav"><span data-d="-1">‹</span>${TIERS.map(x=>`<span data-x="${x}" class="${x===t?"on":""}">${TL(x)}</span>`).join("")}<span data-d="1">›</span></div>`;
@@ -1226,9 +1227,9 @@ window.__kuji={thief(){window.__thief=1;},openColl,collGo,get shareBlob(){return
 
 // ===== 金銀の財布（上のバー）と、コインが飛んでいく演出 =====
 function renderWallet(){document.querySelectorAll(".wal").forEach(w=>{w.querySelector(".wg b").textContent=me.gold;
-  w.querySelector(".sg").innerHTML=Array.from({length:SILVER_PER_GOLD},(_,i)=>`<i class="${i<me.silver?"f":""}"></i>`).join("");});}
+  w.querySelector(".ring").style.setProperty("--p",(me.silver/SILVER_PER_GOLD*100)+"%");});}
 document.querySelectorAll("#scCarton .ptop,#scTear .ptop,#scReveal .ptop").forEach(p=>{const w=document.createElement("div");
-  w.innerHTML=`<span class="wg"><i class="coin g"></i><b></b></span><span class="ws"><i class="coin s"></i><span class="sg"></span></span>`;
+  w.innerHTML=`<span class="wg"><i class="coin g"></i><b></b></span><span class="ws"><i class="ring"><i class="coin s"></i></i></span>`;
   w.className="wal";p.appendChild(w);}); // どの画面もバーの中の右側
 renderWallet();
 function flyCoin(src,k,cb){const wal=[...document.querySelectorAll(".wal")].find(w=>w.offsetParent),tg=wal&&wal.querySelector((k==="g"?".wg":".ws")+" .coin");
