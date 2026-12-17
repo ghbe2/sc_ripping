@@ -3,7 +3,7 @@
    exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
-tierLabel: { A:"O", B:"A", C:"U", D:"D", E:"P", F:"S", G:"C", H:"B" },
+tierLabel: { A:"O", B:"A", C:"U", D:"D", E:"P", F:"S", G:"C", H:"B", I:"H" },
 
 collabs: {
   ogu:      { name:"おぐ", handle:"ogog777mo", kind:"music", avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
@@ -13,6 +13,7 @@ collabs: {
   beni:     { name:"Sugar Cage", handle:"", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{} },
   uta:      { name:"朝比奈詩", handle:"UtaAsahinaART", kind:"art", avatar:"", bio:"画面の中の子を、あなたの部屋の壁に。", links:{ x:"https://x.com/UtaAsahinaART" } },
   yuuki:    { name:"ユウキちゃん", handle:"nykycm", kind:"art", avatar:"", bio:"裏返すと、あなた宛てのひとこと。", links:{ x:"https://x.com/nykycm" } },
+  haizai:   { name:"廃材", handle:"haiz_ai", kind:"art", avatar:"", bio:"いまこの空にいる、旧支配者たちの惑星。", links:{ x:"https://x.com/haiz_ai" } },
   chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
@@ -50,6 +51,10 @@ prizes: [
   { id:"U6", tier:"C", count:3, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/Us6.webp", comment:"", exp:"exp/yuuki/" },
   { id:"D1", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ミラン）", collab:"daniel", img:"p/D1.webp", comment:"", exp:"exp/puni/" },
   { id:"D2", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ベルペット）", collab:"daniel", img:"p/D2.webp", comment:"", exp:"exp/puni/" },
+  { id:"H1", tier:"I", count:3, type:"art", title:"第『旧』惑星アストロラーベ（トウカ／火星）", collab:"haizai", img:"p/H1.webp", comment:"", exp:"exp/sky/" },
+  { id:"H2", tier:"I", count:3, type:"art", title:"第『旧』惑星アストロラーベ（ナオリ／金星）", collab:"haizai", img:"p/H2.webp", comment:"", exp:"exp/sky/" },
+  { id:"H3", tier:"I", count:3, type:"art", title:"第『旧』惑星アストロラーベ（リヅ／水星）", collab:"haizai", img:"p/H3.webp", comment:"", exp:"exp/sky/" },
+  { id:"H4", tier:"I", count:3, type:"art", title:"第『旧』惑星アストロラーベ（アキコ／土星）", collab:"haizai", img:"p/H4.webp", comment:"", exp:"exp/sky/" },
   { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/Bw1.webp", comment:"", exp:"exp/sticker/" },
   { id:"B2", tier:"H", count:3, type:"art", title:"しゅがけステッカー（マルガリティフェラ）", collab:"beni", img:"p/Bw2.webp", comment:"", exp:"exp/sticker/" },
   { id:"B3", tier:"H", count:3, type:"art", title:"しゅがけステッカー（モコクン）", collab:"beni", img:"p/Bw3.webp", comment:"", exp:"exp/sticker/" },

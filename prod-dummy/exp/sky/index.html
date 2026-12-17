@@ -79,10 +79,10 @@ const PL=[
  {id:"H4",body:"Saturn",img:"saturn.webp",col:"#e8c77a"}];
 const $=s=>document.querySelector(s),app=$("#app"),cv=$("#sky"),cx=cv.getContext("2d"),layer=$("#layer");
 const qs=new URLSearchParams(location.search);
-// 所持（サンプルは全員。?own=H2 で絞れる）
+// 所持：くじで引いた分だけ（?all で全員、?own=H2 で指定）
 let own=new Set(PL.map(p=>p.id));
 if(qs.get("own"))own=new Set(qs.get("own").split(","));
-else{try{const c=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll)||{};const o=PL.filter(p=>c[p.id]).map(p=>p.id);if(o.length&&!qs.has("all"))own=new Set(o)}catch(e){}}
+else if(!qs.has("all")&&!qs.has("end")){try{const c=(JSON.parse(localStorage.getItem("dummy_me_v1")||"{}").coll)||{};own=new Set(PL.filter(p=>c[p.id]).map(p=>p.id))}catch(e){own=new Set()}}
 $("#cnt").textContent=own.size+" / 4";
 document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
 // 観測地（許可がなければ東京）
