@@ -189,8 +189,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .mim{width:48px;height:48px;border-radius:14px;background:center/cover;flex:none}
 #rStat{cursor:pointer}
 #scTear .pauto,#scReveal .pauto{z-index:20}
-.nb{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff4fa0;box-shadow:0 0 0 2.5px #fff,0 0 10px 2px rgba(255,79,160,.75);pointer-events:none;animation:nbp 1.6s ease-in-out infinite}
-@keyframes nbp{50%{transform:scale(1.25)}}
+.nb{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff4fa0;box-shadow:0 0 0 2.5px #fff,0 0 10px 2px rgba(255,79,160,.75);pointer-events:none}
 .ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}.tile,.tctile{position:relative}.tile .nb{top:12px;left:calc(50% - 6px);z-index:3}.tctile .nb{top:10px;right:12px;z-index:3}
 .ibook{position:absolute;top:12px;right:12px;z-index:450;width:72px;height:72px;border-radius:28px;border:none;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;font:inherit;font-weight:800;font-size:10px;letter-spacing:.02em;box-shadow:0 8px 24px rgba(42,27,82,.2)}
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
@@ -534,8 +533,11 @@ function ac(){
     const len=AC.sampleRate*2,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5);}
     const cv=AC.createConvolver();cv.buffer=ir;REV=AC.createGain();REV.gain.value=.28;REV.connect(cv);cv.connect(comp);
     for(const k in SOUND_FILES)if(SOUND_FILES[k])fetch(SOUND_FILES[k]).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(b=>BUF[k]=b).catch(()=>{});}catch(e){}}
-  if(AC&&AC.state==="suspended")AC.resume();return AC;}
-function file(k,gain=.8,dur=0){if(!BUF[k]||muted)return false;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=gain;s.connect(g).connect(OUT);if(dur){const t=AC.currentTime;g.gain.setValueAtTime(gain,t+dur-.15);g.gain.linearRampToValueAtTime(0,t+dur);s.start(t,0,dur);}else s.start();return true;}
+  if(AC&&AC.state!=="running")AC.resume().catch(()=>{});return AC;}
+// iPhoneは別の音やページを挟むと止まる（interrupted）ので、触るたびに起こし直す
+["pointerdown","touchend"].forEach(ev=>document.addEventListener(ev,()=>{if(AC&&AC.state!=="running")AC.resume().catch(()=>{})},true));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().catch(()=>{})});
+function file(k,gain=.8,dur=0){if(!BUF[k]||muted)return false;ac();const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=gain;s.connect(g).connect(OUT);if(dur){const t=AC.currentTime;g.gain.setValueAtTime(gain,t+dur-.15);g.gain.linearRampToValueAtTime(0,t+dur);s.start(t,0,dur);}else s.start();return true;}
 function nz(dur,{type="bandpass",f=1500,f2=null,q=1,gain=.3,when=0,shape=2,rev=0}={}){const a=ac();if(!a||muted)return;const t=a.currentTime+when;
   const b=a.createBuffer(1,Math.max(1,a.sampleRate*dur|0),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,shape);
   const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;
@@ -1177,7 +1179,7 @@ function renderColl(){
       cAudio.onpause=()=>{pb.textContent="▶";};cAudio.onended=()=>{pb.textContent="▶";cAudio=null;};};}
   if(view==="artists"){$("zTitle").innerHTML=CL.artists;$("cRight").textContent=Object.keys(COLLABS).length;
     el.innerHTML=`<div class="alist">`+Object.entries(COLLABS).map(([id,c])=>{const ws=WORKS.filter(w=>w.collab===id);
-      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} <em class="${c.kind}">${CL[c.kind]||""}</em></b><span>@${c.handle}</span>${c.bio?`<p>${c.bio}</p>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span>${hasNew("i",collWs(id))?'<i class="nb"></i>':""}</div>`;}).join("")+`</div>`;
+      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} <em class="${c.kind}">${CL[c.kind]||""}</em></b><span>@${c.handle}</span>${c.bio?`<p>${c.bio}</p>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span></div>`;}).join("")+`</div>`;
     el.querySelectorAll(".ar").forEach(d=>d.onclick=()=>collGo("artist",d.dataset.id));}
   if(view==="artist"){renderArtist(el,arg);}
   if(view==="mine"){$("zTitle").innerHTML=CL.mine;$("cRight").textContent="";
