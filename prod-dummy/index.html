@@ -348,6 +348,12 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .links .btn{flex:none}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.xlc{position:absolute;inset:0;z-index:100002;display:grid;place-items:center;pointer-events:none;background:rgba(30,16,60,.18);animation:xlcBg .3s ease-out}
+.xlc-in{display:flex;flex-direction:column;align-items:center;gap:10px;animation:xlcPop .6s cubic-bezier(.2,1.6,.4,1) both}
+.xlc .coin{width:96px;height:96px;box-shadow:0 10px 30px rgba(40,50,70,.35);animation:xlcSpin 1s cubic-bezier(.2,.7,.3,1) both}
+.xlc b{font-size:22px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:4px 16px;box-shadow:0 6px 18px rgba(42,27,82,.3)}
+.xlc.go{transition:opacity .6s,background .6s;opacity:0;background:transparent}.xlc.go .xlc-in{transition:transform .6s cubic-bezier(.5,0,.8,.4);transform:translateY(-260px) scale(.3)}
+@keyframes xlcBg{from{background:transparent}}@keyframes xlcPop{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes xlcSpin{from{transform:rotateY(720deg)}to{transform:rotateY(0)}}
 .toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:100001;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;display:none;align-items:center;gap:6px}
 .toast.on{display:flex;animation:landIn .45s cubic-bezier(.2,1.6,.3,1)}
 
@@ -1144,8 +1150,13 @@ let cStack=[],cPrev="scCarton",cAudio=null;
 // コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
 const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
-function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();const v=$("expv");$("toast").style.top=v&&v.style.display!=="none"?"156px":"";toast(`<span class="coin s"></span> +1`);}else saveMe();xlPaint();}
+function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();xlCoinQ++;setTimeout(()=>{if(xlCoinQ&&!document.hidden)xlCoinShow()},1500);}else saveMe();xlPaint();}
 const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)));
+// 銀をもらったら、Xから戻ってきた瞬間に画面の真ん中で見せる
+let xlCoinQ=0;
+function xlCoinShow(){if(!xlCoinQ)return;const n=xlCoinQ;xlCoinQ=0;const o=document.createElement("div");o.className="xlc";o.innerHTML=`<div class="xlc-in"><span class="coin s"></span><b>+${n}</b></div>`;DEV.appendChild(o);
+  setTimeout(()=>o.classList.add("go"),1500);setTimeout(()=>o.remove(),2200);}
+addEventListener("visibilitychange",()=>{if(!document.hidden&&xlCoinQ)setTimeout(xlCoinShow,250)});addEventListener("focus",()=>{if(xlCoinQ)setTimeout(xlCoinShow,250)});
 function xlPaint(){const T=$("cTabs");if(!T)return;const on={top:xlOwnedExpPend()||hasNew("b",ALLW()),artists:xlPendC().length>0,mine:xlPendM().length>0};
   [...T.children].forEach(b=>{let d=b.querySelector(".nb");if(on[b.dataset.v]&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on[b.dataset.v]&&d)d.remove()});}
 window.__xlink={done:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);return id?xlDone("c:"+id):true},
