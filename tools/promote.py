@@ -32,3 +32,13 @@ for root,_,files in os.walk(os.path.join(R,"exp")):
         if f.endswith((".html",".js")) and not f.endswith(".min.js"):
             rw(os.path.join(root,f),keys)
 print("promoted prod-dummy -> /")
+
+# 3) 本番と同じ見た目の事前確認ページ /preview/（公開前だけ・箱はその端末だけ・公開後はトップへ飛ぶ）
+s=open(os.path.join(R,"index.html"),encoding="utf-8").read()
+assert "<head>" in s and "(!KUJI_DEBUG&&Date.now()<LAUNCH)" in s and "async init(){" in s
+s=s.replace("<head>",'<head><base href="/"><script>if(Date.now()>=Date.UTC(2026,11,19,11,0,0))location.replace("/")</script>',1)
+s=s.replace("(!KUJI_DEBUG&&Date.now()<LAUNCH)","false")
+s=s.replace("async init(){","async init(){return false;",1)
+os.makedirs(os.path.join(R,"preview"),exist_ok=True)
+open(os.path.join(R,"preview","index.html"),"w",encoding="utf-8").write(s)
+print("wrote /preview/")
