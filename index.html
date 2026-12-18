@@ -1150,13 +1150,13 @@ let cStack=[],cPrev="scCarton",cAudio=null;
 // コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
 const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
-function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();xlCoinQ++;setTimeout(()=>{if(xlCoinQ&&!document.hidden)xlCoinShow()},1500);}else saveMe();xlPaint();}
+function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
 const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)));
 // 銀をもらったら、Xから戻ってきた瞬間に画面の真ん中で見せる
-let xlCoinQ=0;
+let xlCoinQ=0,xlAway=false;
 function xlCoinShow(){if(!xlCoinQ)return;const n=xlCoinQ;xlCoinQ=0;const o=document.createElement("div");o.className="xlc";o.innerHTML=`<div class="xlc-in"><span class="coin s"></span><b>+${n}</b></div>`;DEV.appendChild(o);
   setTimeout(()=>o.classList.add("go"),1500);setTimeout(()=>o.remove(),2200);}
-addEventListener("visibilitychange",()=>{if(!document.hidden&&xlCoinQ)setTimeout(xlCoinShow,250)});addEventListener("focus",()=>{if(xlCoinQ)setTimeout(xlCoinShow,250)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(xlCoinQ)xlAway=true}else if(xlCoinQ&&xlAway)setTimeout(xlCoinShow,400)});addEventListener("blur",()=>{if(xlCoinQ)xlAway=true});addEventListener("focus",()=>{if(xlCoinQ&&xlAway&&!document.hidden)setTimeout(xlCoinShow,400)});
 function xlPaint(){const T=$("cTabs");if(!T)return;const on={top:xlOwnedExpPend()||hasNew("b",ALLW()),artists:xlPendC().length>0,mine:xlPendM().length>0};
   [...T.children].forEach(b=>{let d=b.querySelector(".nb");if(on[b.dataset.v]&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on[b.dataset.v]&&d)d.remove()});}
 window.__xlink={done:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);return id?xlDone("c:"+id):true},
