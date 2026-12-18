@@ -786,7 +786,7 @@ function openZ(k){if(!cards[k]._own){rock(cards[k],false);return}const tk=++ztok
  book.style.cssText="width:"+S+"px;height:"+Hh+"px;--s:"+S+"px;--d:"+Dz+"px;--capf:"+(Math.max(8,cw*.18)*S/cw)+"px;--cs:"+(Math.max(16,cw*.34)*S/cw)+"px";book.className="book3d fade";
  HI=true;book.innerHTML=faces(k);HI=false;paint(book,k,S,Hh*.3/6);
  {const B=BAKE[k];if(B&&Math.abs(Dz/Hh-BAKER)<.04&&Math.abs(S/Hh-.125)<.005){const add=(cls,src,o)=>{const f=book.querySelector(".f3."+cls);const i=new Image();i.className="bkb "+(o?"o":"u");i.alt="";i.src=src;f.appendChild(i);f.classList.add("bkd")};
-  add("spv",B.spv_full);add("sps",B.sps_full);add("cv",B.cv_under);add("cv",B.cv_over,1);add("cs",B.cs_over,1)}}
+  add("spv",B.spv_full);add("sps",B.sps_full);add("cv",B.cv_under);add("cv",B.cv_over,1)}}// しゅがけ側（cs）は焼き込み画像を使わず、そのままの文字で出す（iPhoneで正面に止まると焼き込みが消えるため）
  zR=c._fr?0:180;book.style.transition="none";book.style.transform="rotateY("+zR+"deg)";
  z.classList.add("closing");z.classList.add("on");matchPersp();fitLines();
  // 棚の本が霧の向こうを通って手元まで出てくる
