@@ -1150,6 +1150,7 @@ function xlPaint(){const T=$("cTabs");if(!T)return;const on={top:xlOwnedExpPend(
   [...T.children].forEach(b=>{let d=b.querySelector(".nb");if(on[b.dataset.v]&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on[b.dataset.v]&&d)d.remove()});}
 window.__xlink={done:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);return id?xlDone("c:"+id):true},
   tap:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);if(id)xlTap("c:"+id)}};
+function goX(id){const c=COLLABS[id];if(!c)return;const u=(c.links&&c.links.x)||(c.handle?"https://x.com/"+c.handle:"");if(!u)return;visit(u,"c_"+id);xlTap("c:"+id);if($("scColl").classList.contains("on"))renderColl();}
 function visit(url,key){if(!url)return;window.open(url,"_blank","noopener");if(key&&!me.links[me.cycle+key]){me.links[me.cycle+key]=1;me.next=0;saveMe();}}
 function avatar(c,size){if(!c)return"";if(c.avatar)return`<span class="av" style="width:${size}px;height:${size}px;background:url(${c.avatar}) center 20%/cover"></span>`;
   const hue=[...c.name].reduce((a,ch)=>a+ch.charCodeAt(0),0)%360,xi=c.handle?`<img src="https://unavatar.io/x/${c.handle}?fallback=false" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover">`:"";
@@ -1206,7 +1207,7 @@ function renderColl(){
       <div class="pzt">${ok?w.title:"？？？"}${mu?` <em>♪ ${CL.music}</em>`:""}</div>
       ${ok&&w.comment?`<p class="pzm">${w.comment}</p>`:""}
       ${c?`<div class="cc" id="cCollab">${avatar(c,44)}<div><small>${CL.by}</small><b>${c.name}</b>${c.handle?`<span>@${c.handle}</span>`:""}</div><i>↗</i></div>`:""}</div>`;
-    if(c)$("cCollab").onclick=()=>collGo("artist",w.collab);
+    if(c)$("cCollab").onclick=()=>goX(w.collab);
     if(ok){const btns=mu?Object.entries(w.full||{}).filter(([k,u])=>u).slice(0,2).map(([k,u])=>[CL.listen(SVC[k]||k),u]):(c?[[CL.artist,mainLink(c)]]:[]);
       $("cBar").innerHTML=btns.map(([l,u],i)=>`<button class="btn${i===btns.length-1?" main":""}" data-u="${u}">${l} ↗</button>`).join("");
       $("cBar").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.u.startsWith("exp:"))openExp(b.dataset.u.slice(4));else{visit(b.dataset.u,"c_"+w.collab);if(/x\.com\//.test(b.dataset.u))xlTap("c:"+w.collab)}});}
@@ -1217,7 +1218,7 @@ function renderColl(){
   if(view==="artists"){$("zTitle").innerHTML=CL.artists;$("cRight").textContent="";
     el.innerHTML=`<div class="alist">`+Object.entries(COLLABS).filter(([id,c])=>!c.hidden).sort((a,b)=>a[0]<b[0]?-1:1).map(([id,c])=>{const ws=WORKS.filter(w=>w.collab===id);
       return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} ${kinds(c)}</b>${c.handle?`<span>@${c.handle}</span>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span>${xlDone("c:"+id)?"":'<i class="nb"></i>'}</div>`;}).join("")+`</div>`;
-    el.querySelectorAll(".ar").forEach(d=>d.onclick=()=>collGo("artist",d.dataset.id));}
+    el.querySelectorAll(".ar").forEach(d=>d.onclick=()=>goX(d.dataset.id));}
   if(view==="artist"){renderArtist(el,arg);}
   if(view==="mine"){$("zTitle").innerHTML=CL.mine;$("cRight").textContent="";
     el.innerHTML=`<div class="mlist"><img class="mlogo" src="../assets/logo.png" alt="">`+MINE.map((m,i)=>`<div class="mi" data-i="${i}">${m.img?`<span class="mim" style="background-image:url(${m.img})"></span>`:""}<div><b>${m.label}</b><span>${m.desc||""}</span></div><i>↗</i>${XL_M.includes(m.label)&&!xlDone("m:"+m.label)?'<i class="nb"></i>':""}</div>`).join("")+`</div>`;
