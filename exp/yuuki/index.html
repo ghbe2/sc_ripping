@@ -33,7 +33,7 @@ body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.35,.1,.2,1)}
 .card.flip{transform:rotateY(180deg)}
 .slot.peek .card:not(.flip){animation:peek 3.2s ease-in-out infinite}
-@keyframes peek{0%,62%,100%{transform:rotateY(0)}72%{transform:rotateY(-38deg)}80%{transform:rotateY(-30deg)}88%{transform:rotateY(4deg)}94%{transform:rotateY(0)}}
+@keyframes peek{0%,62%,100%{transform:rotateY(0)}72%{transform:rotateY(38deg)}80%{transform:rotateY(30deg)}88%{transform:rotateY(-4deg)}94%{transform:rotateY(0)}}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden}
 .front{background:#141214;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45)}
 .front img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px;-webkit-user-drag:none;pointer-events:none}
