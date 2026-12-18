@@ -144,11 +144,11 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #scColl .ptop{z-index:20;height:72px;padding:0 22px 0 14px;box-sizing:border-box}
 .cbk{width:44px;height:44px;border-radius:50%;border:none;background:var(--t1);color:var(--ink);font:inherit;font-weight:900;font-size:20px;cursor:pointer;flex:none}
 #zTitle{font-size:22px}#zTitle small{font-size:13px;margin-left:2px}
-.ctabs{position:absolute;left:12px;right:12px;top:86px;display:flex;gap:6px;background:rgba(255,255,255,.5);border-radius:999px;padding:4px;z-index:20}
+.ctabs{position:absolute;left:12px;right:12px;top:96px;display:flex;gap:6px;background:rgba(255,255,255,.5);border-radius:999px;padding:4px;z-index:20}
 .ctabs button{flex:1;height:36px;border:none;border-radius:999px;background:none;font:inherit;font-weight:800;font-size:13px;color:var(--mute);cursor:pointer}
 .ctabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(42,27,82,.1)}
-.cbody{position:absolute;left:0;right:0;top:136px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:4px 14px 100px}
-.cbody.csub{top:86px}
+.cbody{position:absolute;left:0;right:0;top:146px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:4px 14px 100px}
+.cbody.csub{top:96px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{height:136px;border-radius:26px;background:#fff;position:relative;padding:12px 14px;overflow:hidden;cursor:pointer}
 .tile[style*="--img"]{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.92)),var(--img) center 20%/cover}
@@ -245,9 +245,9 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .slip.thief{background:linear-gradient(160deg,#2a1446,#4b2370 55%,#1d0f33);color:#efc35a}
 .slip.thief .tier{color:#efc35a;font-size:2em}.slip.thief .tier small{display:block;font-size:.34em;margin:2px 0 0}
 .slip.thief .thumb{box-shadow:0 0 0 2px #efc35a}.slip.thief .nm{color:#f3dfa5}
-.tctile{height:96px;border-radius:26px;margin-bottom:12px;background:linear-gradient(135deg,#2a1446,#4b2370 60%,#1d0f33);color:#efc35a;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;position:relative;overflow:hidden}
-.tctile[style*="--img"]::after{content:"";position:absolute;right:0;top:0;bottom:0;width:45%;background:var(--img) center 20%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);opacity:.8}
-.tctile b{font-size:22px;font-weight:900;position:relative;z-index:1}.tctile span{font-size:12px;font-weight:800;color:#f3dfa5;position:relative;z-index:1}
+.tctile{height:136px;border-radius:26px;margin-bottom:0;background:linear-gradient(135deg,#2a1446,#4b2370 60%,#1d0f33);color:#efc35a;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;position:relative;overflow:hidden}
+.tctile[style*="--img"]::after{content:"";position:absolute;right:0;top:0;bottom:0;width:65%;background:var(--img) center 20%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);opacity:.8}
+.tctile b{font-size:19px;line-height:1.15;font-weight:900;position:relative;z-index:1}.tctile span{font-size:12px;font-weight:800;color:#f3dfa5;position:relative;z-index:1}
 .btn.gold{background:linear-gradient(135deg,#fff6d6,#efc35a 60%,#c99327);color:#5a3d00}
 .btn.gold small{display:inline;font-size:12px;opacity:.8;margin-left:2px}
 .gnote{font-size:11px;color:var(--mute);font-weight:800}
@@ -1176,8 +1176,8 @@ function renderColl(){
   $("cBack").innerHTML=root?"×":'<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';$("cTabs").style.display=root?"":"none";el.className="cbody"+(root?"":" csub");el.scrollTop=0;$("cBar").innerHTML="";
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
-    el.innerHTML=`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div><div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
-      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)?'<i class="nb"></i>':""}</div>`;}).join("")+`</div>`;
+    el.innerHTML=`<div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
+      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)?'<i class="nb"></i>':""}</div>`;}).join("")+`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div></div>`;
     // 持っていない景品のページは開かない
     el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ws=WORKS.filter(w=>w.tier===d.dataset.t),ex=(ws[0]||{}).exp;if(!ws.some(owned))return;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>{if(owned(THIEF))openExp(THIEF.exp)};
 }
