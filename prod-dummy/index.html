@@ -191,7 +191,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 #rStat{cursor:pointer}
 #scTear .pauto,#scReveal .pauto{z-index:20}
 .nb{position:absolute;width:11px;height:11px;border-radius:50%;background:#ff4fa0;pointer-events:none}
-.ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}.tile,.tctile{position:relative}.tile .nb{top:7px;right:7px;z-index:3}.tctile .nb{top:10px;right:12px;z-index:3}
+.ibook .nb{top:4px;right:4px}.ar{position:relative}.ar .nb{top:11px;left:56px}.tile,.tctile{position:relative}.tile .nb{top:7px;right:7px;z-index:3}.tctile .nb{top:10px;right:12px;z-index:3}.ctabs button{position:relative}.ctabs .nb{top:5px;right:12px}.mi{position:relative}.mi .nb{top:10px;right:12px}.apl button{position:relative}.apl .nb{top:-2px;right:-2px}
 .ibook{position:absolute;top:12px;right:12px;z-index:450;width:72px;height:72px;border-radius:28px;border:none;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;font:inherit;font-weight:800;font-size:10px;letter-spacing:.02em;box-shadow:0 8px 24px rgba(42,27,82,.2)}
 #device.incoll #gPrize,#device.incoll #thiefChip{display:none}
 #scCarton .ptop,#scTear .ptop,#scReveal .ptop,#scSelect .ptop{right:92px;height:72px;min-height:0;padding-top:0;padding-bottom:0;box-sizing:border-box}
@@ -348,7 +348,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(../assets/pack
 .links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .links .btn{flex:none}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:30}
-.toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;display:none;align-items:center;gap:6px}
+.toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:100001;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;display:none;align-items:center;gap:6px}
 .toast.on{display:flex;animation:landIn .45s cubic-bezier(.2,1.6,.3,1)}
 
 /* 金銀の財布（上のバー） */
@@ -548,7 +548,7 @@ const Store={key:"dummy_box_v9",
 
 /* ================= 個人 ================= */
 let me=(()=>{try{return JSON.parse(localStorage.getItem("dummy_me_v1"))||{}}catch(e){return{}}})();
-me.draws??=0;me.next??=0;me.next=0;me.coll??={};me.links??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
+me.draws??=0;me.next??=0;me.next=0;me.coll??={};me.links??={};me.xl??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
 const saveMe=()=>{try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}try{paintNB()}catch(e){}};
 
 /* ================= 音 ================= */
@@ -1136,11 +1136,20 @@ function goGold(){goldMode=true;scene("scCarton");buildCarton();$("scCarton").cl
 function goCarton(){goldMode=false;if(me.draws<=0){showIntro();return;}scene("scCarton");buildCarton();$("scCarton").classList.remove("idle");}
 
 /* ================= ⑦ ずかん（全賞 → 賞のバインダー → 景品ページ）／なかま／しゅがけ ================= */
-const CL=JA?{useGold:"OPEN GOLD",sound:"SOUND",coll:"PRIZES",artists:"COLLABS",mine:"SUGAR CAGE",notyet:"まだ開放されていません",listen:s=>`Listen on ${s}`,artist:"ARTIST PAGE",by:"COLLAB",prizes:"PRIZES",art:"ART",music:"MUSIC"}
-           :{useGold:"OPEN GOLD",sound:"SOUND",coll:"PRIZES",artists:"COLLABS",mine:"SUGAR CAGE",notyet:"Not unlocked yet",listen:s=>`Listen on ${s}`,artist:"ARTIST PAGE",by:"COLLAB",prizes:"PRIZES",art:"ART",music:"MUSIC"};
+const CL=JA?{useGold:"OPEN GOLD",sound:"SOUND",coll:"PRIZES",artists:"COLLABS",mine:"Sugar Cage",notyet:"まだ開放されていません",listen:s=>`Listen on ${s}`,artist:"ARTIST PAGE",by:"COLLAB",prizes:"PRIZES",art:"ART",music:"MUSIC"}
+           :{useGold:"OPEN GOLD",sound:"SOUND",coll:"PRIZES",artists:"COLLABS",mine:"Sugar Cage",notyet:"Not unlocked yet",listen:s=>`Listen on ${s}`,artist:"ARTIST PAGE",by:"COLLAB",prizes:"PRIZES",art:"ART",music:"MUSIC"};
 const SVC={suno:"Suno",spotify:"Spotify",youtube:"YouTube",x:"X",pixiv:"pixiv",site:"Web"};
 const mainLink=c=>c?Object.values(c.links||{})[0]||"":"";
 let cStack=[],cPrev="scCarton",cAudio=null;
+// コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
+const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
+const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
+function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();const v=$("expv");$("toast").style.top=v&&v.style.display!=="none"?"156px":"";toast(`<span class="coin s"></span> +1`);}else saveMe();xlPaint();}
+const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)));
+function xlPaint(){const T=$("cTabs");if(!T)return;const on={top:xlOwnedExpPend()||hasNew("b",ALLW()),artists:xlPendC().length>0,mine:xlPendM().length>0};
+  [...T.children].forEach(b=>{let d=b.querySelector(".nb");if(on[b.dataset.v]&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on[b.dataset.v]&&d)d.remove()});}
+window.__xlink={done:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);return id?xlDone("c:"+id):true},
+  tap:h=>{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);if(id)xlTap("c:"+id)}};
 function visit(url,key){if(!url)return;window.open(url,"_blank","noopener");if(key&&!me.links[me.cycle+key]){me.links[me.cycle+key]=1;me.next=0;saveMe();}}
 function avatar(c,size){if(!c)return"";if(c.avatar)return`<span class="av" style="width:${size}px;height:${size}px;background:url(${c.avatar}) center 20%/cover"></span>`;
   const hue=[...c.name].reduce((a,ch)=>a+ch.charCodeAt(0),0)%360,xi=c.handle?`<img src="https://unavatar.io/x/${c.handle}?fallback=false" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover">`:"";
@@ -1158,7 +1167,7 @@ const ALLW=()=>[...WORKS,THIEF];
 function markSeen(k,ws){let ch=false;ws.filter(owned).forEach(w=>{if(!SEEN[k][w.id]){SEEN[k][w.id]=1;ch=true}});if(ch){try{localStorage.setItem("kujiSeen_v1",JSON.stringify(SEEN))}catch(e){}}paintNB()}
 const hasNew=(k,ws)=>ws.some(w=>owned(w)&&!SEEN[k][w.id]);
 const collWs=id=>ALLW().filter(w=>w.collab===id);
-function paintNB(){const b=$("gPrize");if(!b)return;const on=hasNew("b",ALLW());let d=b.querySelector(".nb");if(on&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on&&d)d.remove()}
+function paintNB(){const b=$("gPrize");if(!b)return;const on=hasNew("b",ALLW());let d=b.querySelector(".nb");if(on&&!d)b.insertAdjacentHTML("beforeend",'<i class="nb"></i>');if(!on&&d)d.remove();try{xlPaint()}catch(e){}}
 const LINKN={x:"X",pixiv:"pixiv",suno:"Suno",spotify:"Spotify",youtube:"YouTube",site:"Web",booth:"BOOTH",skeb:"Skeb"};
 function renderArtist(el,id){markSeen("i",collWs(id));const c=COLLABS[id],ws=WORKS.filter(w=>w.collab===id);
   $("zTitle").innerHTML=c.name;$("cRight").textContent="";
@@ -1166,10 +1175,10 @@ function renderArtist(el,id){markSeen("i",collWs(id));const c=COLLABS[id],ws=WOR
     <div class="aph" style="${c.cover?`--img:url(${c.cover})`:""}"></div>
     <div class="apa">${avatar(c,96)}</div>
     <div class="apn"><b>${c.name}</b>${c.handle?`<span>@${c.handle}</span>`:""}<div>${kinds(c)}</div></div>
-    <div class="apl">${Object.entries(c.links||{}).filter(([k,u])=>u).map(([k,u])=>`<button data-u="${u}">${LINKN[k]||k} ↗</button>`).join("")}</div>
+    <div class="apl">${Object.entries(c.links||{}).filter(([k,u])=>u).map(([k,u])=>`<button data-u="${u}" data-k="${k}">${LINKN[k]||k} ↗${k==="x"&&!xlDone("c:"+id)?'<i class="nb"></i>':""}</button>`).join("")}</div>
     ${c.message?`<div class="apm"><small>MESSAGE</small><p>${c.message}</p></div>`:""}
     <div class="apw">${ws.map(w=>`<div class="pk2" data-id="${w.id}">${owned(w)?`<div class="ph2" style="background-image:url(${w.img})">${w.type==="music"?'<span class="mu">♪</span>':""}</div>`:`<div class="em">${TL(w.tier)}</div>`}</div>`).join("")}</div></div>`;
-  el.querySelectorAll(".apl button").forEach(b=>b.onclick=()=>visit(b.dataset.u,"c_"+id));
+  el.querySelectorAll(".apl button").forEach(b=>b.onclick=()=>{visit(b.dataset.u,"c_"+id);if(b.dataset.k==="x"){xlTap("c:"+id);const d=b.querySelector(".nb");if(d)d.remove()}});
   el.querySelectorAll(".apw .pk2").forEach(d=>d.onclick=()=>{const w=d.dataset.id==="TC"?THIEF:WORKS.find(x=>x.id===d.dataset.id);if(!w||!owned(w))return;if(w.exp)openExp(w.exp);else collGo("prize",w.id)});}
 function renderColl(){
   const [view,arg]=cStack[cStack.length-1],root=cStack.length===1,el=$("cBody"),have=WORKS.filter(owned).length;
@@ -1177,7 +1186,7 @@ function renderColl(){
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
     el.innerHTML=`<div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
-      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)?'<i class="nb"></i>':""}</div>`;}).join("")+`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div></div>`;
+      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)||ws.some(w=>w.exp&&owned(w)&&w.collab&&COLLABS[w.collab]&&!COLLABS[w.collab].hidden&&!xlDone("c:"+w.collab))?'<i class="nb"></i>':""}</div>`;}).join("")+`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div></div>`;
     // 持っていない景品のページは開かない
     el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ws=WORKS.filter(w=>w.tier===d.dataset.t),ex=(ws[0]||{}).exp;if(!ws.some(owned))return;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>{if(owned(THIEF))openExp(THIEF.exp)};
 }
@@ -1200,23 +1209,27 @@ function renderColl(){
     if(c)$("cCollab").onclick=()=>collGo("artist",w.collab);
     if(ok){const btns=mu?Object.entries(w.full||{}).filter(([k,u])=>u).slice(0,2).map(([k,u])=>[CL.listen(SVC[k]||k),u]):(c?[[CL.artist,mainLink(c)]]:[]);
       $("cBar").innerHTML=btns.map(([l,u],i)=>`<button class="btn${i===btns.length-1?" main":""}" data-u="${u}">${l} ↗</button>`).join("");
-      $("cBar").querySelectorAll("button").forEach(b=>b.onclick=()=>b.dataset.u.startsWith("exp:")?openExp(b.dataset.u.slice(4)):visit(b.dataset.u,"c_"+w.collab));}
+      $("cBar").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.u.startsWith("exp:"))openExp(b.dataset.u.slice(4));else{visit(b.dataset.u,"c_"+w.collab);if(/x\.com\//.test(b.dataset.u))xlTap("c:"+w.collab)}});}
     const pb=$("cPlay");if(pb)pb.onclick=e=>{e.stopPropagation();if(cAudio){stopAudio();pb.textContent="▶";$("cProg").style.width="0";return;}
       cAudio=new Audio(w.audio);cAudio.volume=muted?0:1;cAudio.play().catch(()=>{});pb.textContent="❚❚";
       cAudio.ontimeupdate=()=>{if(cAudio)$("cProg").style.width=(cAudio.currentTime/(Math.min(30,cAudio.duration)||1)*100)+"%";if(cAudio&&cAudio.currentTime>=30)cAudio.pause();};
       cAudio.onpause=()=>{pb.textContent="▶";};cAudio.onended=()=>{pb.textContent="▶";cAudio=null;};};}
-  if(view==="artists"){$("zTitle").innerHTML=CL.artists;$("cRight").textContent=Object.values(COLLABS).filter(c=>!c.hidden).length;
+  if(view==="artists"){$("zTitle").innerHTML=CL.artists;$("cRight").textContent="";
     el.innerHTML=`<div class="alist">`+Object.entries(COLLABS).filter(([id,c])=>!c.hidden).sort((a,b)=>a[0]<b[0]?-1:1).map(([id,c])=>{const ws=WORKS.filter(w=>w.collab===id);
-      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} ${kinds(c)}</b>${c.handle?`<span>@${c.handle}</span>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span></div>`;}).join("")+`</div>`;
+      return `<div class="ar" data-id="${id}">${avatar(c,52)}<div class="ai"><b>${c.name} ${kinds(c)}</b>${c.handle?`<span>@${c.handle}</span>`:""}<div class="aw">${ws.map(w=>`<i class="${owned(w)?"on":""}">${TL(w.tier)}</i>`).join("")}</div></div><span class="go">↗</span>${xlDone("c:"+id)?"":'<i class="nb"></i>'}</div>`;}).join("")+`</div>`;
     el.querySelectorAll(".ar").forEach(d=>d.onclick=()=>collGo("artist",d.dataset.id));}
   if(view==="artist"){renderArtist(el,arg);}
   if(view==="mine"){$("zTitle").innerHTML=CL.mine;$("cRight").textContent="";
-    el.innerHTML=`<div class="mlist"><img class="mlogo" src="../assets/logo.png" alt="">`+MINE.map((m,i)=>`<div class="mi" data-i="${i}">${m.img?`<span class="mim" style="background-image:url(${m.img})"></span>`:""}<div><b>${m.label}</b><span>${m.desc||""}</span></div><i>↗</i></div>`).join("")+`</div>`;
-    el.querySelector(".mlist").insertAdjacentHTML("beforeend",`<div class="mi" id="cSnd"><div><b>${CL.sound}</b></div><i style="font-size:20px">${muted?"🔇":"🔊"}</i></div>`);
-    el.querySelectorAll(".mi[data-i]").forEach(d=>d.onclick=()=>visit(MINE[d.dataset.i].url,"m_"+MINE[d.dataset.i].label));
-    $("cSnd").onclick=()=>{muted=!muted;renderColl();};}
+    el.innerHTML=`<div class="mlist"><img class="mlogo" src="../assets/logo.png" alt="">`+MINE.map((m,i)=>`<div class="mi" data-i="${i}">${m.img?`<span class="mim" style="background-image:url(${m.img})"></span>`:""}<div><b>${m.label}</b><span>${m.desc||""}</span></div><i>↗</i>${XL_M.includes(m.label)&&!xlDone("m:"+m.label)?'<i class="nb"></i>':""}</div>`).join("")+`</div>`;
+    el.querySelectorAll(".mi[data-i]").forEach(d=>d.onclick=()=>{const m=MINE[d.dataset.i];visit(m.url,"m_"+m.label);if(XL_M.includes(m.label)){xlTap("m:"+m.label);const x=d.querySelector(".nb");if(x)x.remove()}});}
+  xlPaint();
 }
 $("cBack").onclick=collBack;
+// 体験ページ内の feat. のXアイコンにもバッジ（一覧と共有）
+function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){const st=doc.createElement("style");st.id="xlcss";st.textContent="a[data-xl]{position:relative}a[data-xl] .xlnb{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ff4fa0;pointer-events:none}";doc.head.appendChild(st);}
+  doc.querySelectorAll('a[href*="x.com/"]').forEach(a=>{const h=(a.getAttribute("href").match(/x\.com\/([^/?#]+)/)||[])[1];if(!h)return;const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);if(!id)return;
+    a.dataset.xl=id;let d=a.querySelector(".xlnb");if(!xlDone("c:"+id)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
+    if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap("c:"+id);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
@@ -1226,7 +1239,7 @@ function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w
  const shut=()=>{try{fr.contentWindow.location.replace("about:blank")}catch(e){fr.src="about:blank"}v.style.display="none";if($("scColl").classList.contains("on")&&cStack.length)renderColl();};
  const close=()=>{if(history.state&&history.state.exp)history.back();else shut()};
  openExp.shut=shut;
- xb.onclick=close;fr.onload=()=>{try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
+ xb.onclick=close;fr.onload=()=>{try{xlFeat(fr.contentDocument)}catch(e){}try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
  try{fr.contentWindow.location.replace(u)}catch(e){fr.src=u}v.style.display="flex";if(!(history.state&&history.state.exp))history.pushState({exp:1},"");}
 addEventListener("popstate",()=>{const v=$("expv");if(v&&v.style.display!=="none"&&openExp.shut)openExp.shut()});
 const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C10 4 6 4 7 8M12 9c2-5 6-5 5-1"/></svg>';
