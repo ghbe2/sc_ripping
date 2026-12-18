@@ -749,7 +749,7 @@ function startTear(n){
   nextPack();
 }
 function nextPack(){
-  Object.assign(T,{d:0,state:"idle",fly:0,out:0,slideIn:0,drag:null,shake:0,result:null,stuckDone:false,path:null,scars:[]});
+  Object.assign(T,{landed:false,d:0,state:"idle",fly:0,out:0,slideIn:0,drag:null,shake:0,result:null,stuckDone:false,path:null,scars:[]});
   T.stopAt=T.auto?1.2:Math.random()<STUCK_RATE?(.32+Math.random()*.25):1.2;
   $("tCount").textContent=`${T.i+1} / ${T.n}`;
 }
@@ -804,7 +804,7 @@ function drawTear(t){
     ctx.restore();}
   ctx.restore();
   // 引き出したカード → 右下の山へ
-  if(T.state==="out"&&T.out>.55&&T.i<T.n){
+  if(T.state==="out"&&T.out>.55&&T.i<T.n&&!T.landed){
     const k=easeIO(Math.min(1,(T.out-.55)/.45));const m=$("stack").getBoundingClientRect(),cr=cv.getBoundingClientRect();
     const x0=PX+(-PW*.45+cx+SLIDE+CW/2)*SC,y0=PY+(cy+CH/2)*SC,x1=m.left-cr.left+m.width/2,y1=m.top-cr.top+m.height/2;
     const s0=SC,s1=m.width/CW,sc=s0+(s1-s0)*k;
@@ -850,7 +850,7 @@ async function finishPack(){if(T.state!=="idle")return;
 function onCardStart(){
   const r=T.result;if(r.thief){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,"A",1.4);}if(!r.thief&&fxLv(r.tier)){const cr=cv.getBoundingClientRect();burstFX(cr.left+PX+PW*SC/2,cr.top+PY+PH*SC*.45,fxLv(r.tier),1);setTimeout(()=>sfx.aura(fxLv(r.tier)),350);}
 }
-function onCardEnd(){
+function onCardEnd(){T.landed=true;
   const r=T.result,tier=fxLv(r.thief?"TC":r.tier),shine=!!tier;
   const c=document.createElement("div");c.className="sc"+""+(shine?" aura-"+tier:"");c.style.transform=`rotate(${(T.i%2?.08:-.06)*57}deg)`;$("stack").appendChild(c);
   const sl=$("tslots").children[T.i];sl.className="c"+(shine?" aura-"+tier:"");
@@ -1150,7 +1150,7 @@ let cStack=[],cPrev="scCarton",cAudio=null;
 // コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
 const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
-function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
+function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")||k.startsWith("m:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
 const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)));
 // 銀をもらったら、Xから戻ってきた瞬間に画面の真ん中で見せる
 let xlCoinQ=0,xlAway=false;
