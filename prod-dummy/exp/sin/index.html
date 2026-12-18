@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><script src="../guard.js" data-ids="P1,P2,P3,P4,P5,P6,P7"></script><script>try{const c=(function(){const q=new URLSearchParams(location.search).get('own');if(q){const o={};q.split(',').forEach(k=>o[k.trim()]=1);return o}try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})();localStorage.setItem('sinOwn',JSON.stringify([1,2,3,4,5,6,7].map(k=>c['P'+k]?1:0)))}catch(e){}</script><meta charset="utf-8">
+<html lang="ja"><head><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("ios")</script><script src="../guard.js" data-ids="P1,P2,P3,P4,P5,P6,P7"></script><script>try{const c=(function(){const q=new URLSearchParams(location.search).get('own');if(q){const o={};q.split(',').forEach(k=>o[k.trim()]=1);return o}try{const m=JSON.parse(localStorage.getItem('dummy_me_v1'))||{};return m.coll||{}}catch(e){return{}}})();localStorage.setItem('sinOwn',JSON.stringify([1,2,3,4,5,6,7].map(k=>c['P'+k]?1:0)))}catch(e){}</script><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SIN CALENDAR</title>
@@ -383,7 +383,8 @@ body:not(.manual) .mon{display:none}
 @keyframes kD{from{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}to{transform:rotateY(180.01deg) translateZ(calc(var(--d)/2))}}
 .zoom.on #book .f3.cv{animation:kA 60s linear infinite alternate}
 .zoom.on #book .f3.cs{animation:kB 60s linear infinite alternate}
-#book .bk.s .bs-plate.dk .art{clip-path:inset(0 0 24.6% 0);-webkit-clip-path:inset(0 0 24.6% 0)}/* iPhone: 動く絵が帯（あらすじ）の上に描かれて文字が消えるのを防ぐ。帯の下には絵を置かない */
+#book .bk.s .bs-plate.dk .art{clip-path:inset(0 0 24.6% 0);-webkit-clip-path:inset(0 0 24.6% 0)}
+.ios .zoom.on #book .bk.s .bs-plate.dk .pbg,.ios .zoom.on #book .bk.s .bs-plate.dk .pbg.b2{animation:none!important;will-change:auto}/* iPhone: 動く絵が帯（あらすじ）の上に描かれて文字が消えるのを防ぐ。帯の下には絵を置かない */
 .zoom.on #book .f3.spv{animation:kC 60s linear infinite alternate}
 .zoom.on #book .f3.sps{animation:kD 60s linear infinite alternate}
 .book3d .f3{transition:opacity .35s ease;clip-path:var(--cp)}
