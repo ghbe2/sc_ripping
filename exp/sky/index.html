@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja"><head><script src="../guard.js" data-ids="H1,H2,H3,H4"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>第『旧』惑星アストロラーベ</title>
+<script src="astronomy.browser.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","M PLUS Rounded 1c",sans-serif;background:#05060f}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:#05060f}
+@media (min-width:600px){body{display:grid;place-items:center}#app{width:390px;height:min(844px,calc(100vh - 40px));border-radius:44px;box-shadow:0 0 0 10px #121016,0 30px 80px rgba(0,0,0,.5)}}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;left:0;top:0;will-change:transform;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,240,210,.35))}
+.pl img{display:block;width:100%;height:auto}
+.ar{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;opacity:.9}
+.ar .b{position:absolute;inset:6px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 12px rgba(0,0,0,.5)}
+.ar .t{position:absolute;left:50%;top:50%;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid #fff;margin:-6px 0 0 -8px;transform-origin:8px 6px}
+/* 共通ヘッダー */
+.top{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:72px;background:#fff;border-radius:36px;display:flex;align-items:center;gap:12px;padding:0 22px 0 14px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.top .back{width:44px;height:44px;border-radius:50%;border:none;background:#efe7fb;color:#5b3fa8;font:900 20px/1 inherit;display:grid;place-items:center;padding:0}
+.top h1{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;color:#2a1b52}
+.top h1 .t1{font-size:16px;font-weight:900;white-space:nowrap;letter-spacing:-.02em}
+.top h1 .t2{font-size:12px;font-weight:700;color:#9a8db6;letter-spacing:.08em}
+.top .cnt{font-weight:900;font-size:16px;color:#9a8db6}
+.feat{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;white-space:nowrap}
+.feat .ft{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.06em}
+.feat .fn{font-size:17px;font-weight:900}
+.feat .av{text-decoration:none;width:38px;height:38px;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+#go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;border:0;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:20;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+#go::before,#go::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:ring 2.4s ease-out infinite}
+#go::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+#go svg{width:68px;height:68px}
+#veil{position:absolute;inset:0;background:rgba(5,6,15,.55);z-index:15;transition:opacity .5s}
+#veil.hide{opacity:0;pointer-events:none}
+#go.hide{display:none}
+#mode{position:absolute;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5);z-index:14;display:none;place-items:center}
+#mode.on{display:grid}
+#mode svg{width:24px;height:24px}
+.lt{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:14px;z-index:12;pointer-events:none}
+.lt.on{display:flex}
+.lt i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);opacity:0;transition:background .3s,box-shadow .3s,opacity .4s}
+.lt i.here{opacity:.42;background:var(--c)}
+.lt i.on{opacity:1;background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 16px 4px var(--c);animation:tw 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.33s)}
+.lt i.pop{animation:pop .6s ease-out}
+.lt.done i.on{background:#fff;box-shadow:0 0 4px 1px var(--c),0 0 9px 2px var(--c);animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}
+@keyframes tw{50%{filter:brightness(1.5);transform:scale(1.15)}}
+@keyframes pop{0%{transform:scale(3)}100%{transform:scale(1)}}
+.spk{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:13;transition:transform .7s cubic-bezier(.5,0,.6,1)}
+.burst{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff;pointer-events:none;z-index:13;animation:burst .7s ease-out forwards}
+@keyframes burst{to{transform:scale(7);opacity:0}}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:39;transition:opacity .7s ease}
+#neb{position:absolute;inset:0;opacity:0;transition:opacity 4s ease;background:radial-gradient(ellipse 80% 55% at 25% 18%,rgba(170,90,230,.55),transparent 70%),radial-gradient(ellipse 70% 50% at 85% 75%,rgba(70,110,240,.45),transparent 70%),radial-gradient(ellipse 60% 40% at 60% 45%,rgba(240,110,190,.22),transparent 70%),linear-gradient(170deg,#1c0b38,#2b0f4a 55%,#120a2e)}
+#neb.on{opacity:1}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40;transition:opacity .8s}
+#test{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;font:10px monospace;color:#9ab;background:#0008;padding:4px 6px;border-radius:6px;white-space:pre;display:none}
+</style></head><body>
+<div id="app">
+ <div id="neb"></div>
+ <canvas id="sky"></canvas>
+ <div class="lt" id="lt"></div>
+ <div id="layer"></div>
+ <div class="top"><button class="back" aria-label="戻る"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9.5 2 2.5 9l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1><span class="t1">第『旧』惑星アストロラーベ</span><span class="t2">THE GREAT PLANET NINE</span></h1><span class="cnt" id="cnt"></span></div>
+ <div class="feat"><span class="ft">feat.</span><span class="fn">廃材</span><a class="av" href="https://x.com/haiz_ai" target="_blank" rel="noopener" aria-label="廃材 on X">𝕏</a></div>
+ <div id="veil"></div>
+ <button id="go" aria-label="空を見る"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg></button>
+ <button id="mode" aria-label="切り替え"></button>
+ <div id="dim"></div>
+ <div id="flash"></div>
+ <div id="test"></div>
+</div>
+<script>
+const PL=[
+ {id:"H1",body:"Mars",img:"mars.webp",col:"#e0505a"},
+ {id:"H2",body:"Venus",img:"venus.webp",col:"#f5b13c"},
+ {id:"H3",body:"Mercury",img:"mercury.webp",col:"#c9d3e3"},
+ {id:"H4",body:"Saturn",img:"saturn.webp",col:"#e8c77a"}];
+const $=s=>document.querySelector(s),app=$("#app"),cv=$("#sky"),cx=cv.getContext("2d"),layer=$("#layer");
+const qs=new URLSearchParams(location.search);
+// 所持：くじで引いた分だけ（?all で全員、?own=H2 で指定）
+let own=new Set(PL.map(p=>p.id));
+if(qs.get("own"))own=new Set(qs.get("own").split(","));
+else if(!qs.has("all")&&!qs.has("end")){try{const c=(JSON.parse(localStorage.getItem("kuji_me_v1")||"{}").coll)||{};own=new Set(PL.filter(p=>c[p.id]).map(p=>p.id))}catch(e){own=new Set()}}
+$("#cnt").textContent=own.size+" / 4";
+document.querySelector(".back").onclick=()=>history.length>1?history.back():null;
+// 観測地（許可がなければ東京）
+let obs=new Astronomy.Observer(35.68,139.76,0);
+// 惑星の方角（東・北・上の単位ベクトル）
+// そろって宇宙の色が変わったら、惑星が本当の軌道どおりに早回しで動き出す（空の日周回転は止めたまま）
+let ORB0=0;const ORBV=10*86400;// 1秒で10日ぶん
+function simD(){if(!ORB0)return new Date();const e=Math.max(0,(performance.now()-ORB0)/1000),ramp=e<4?e*e/8:e-2;return new Date(Date.now()+ramp*ORBV*1000)}
+function pos(){const d=new Date(),sd=simD();return PL.map(p=>{const eq=Astronomy.Equator(p.body,sd,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");
+ const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,az:h.azimuth,alt:h.altitude,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
+let P=pos();setInterval(()=>P=pos(),30000);
+// 4人そろうと出る、キャラなしの惑星（仮の球）
+const EX=[{body:"Jupiter",img:"jupiter.webp",r:.16},{body:"Uranus",img:"uranus.webp",r:.11},{body:"Neptune",img:"neptune.webp",r:.11}];
+const IMG={};["jupiter","uranus","neptune","earth","p9"].forEach(k=>{const i=new Image();i.src=k+".webp";IMG[k]=i});
+// 8つの印（見つけた星が灯る）
+const SEAL=[["Mercury","#c9d3e3"],["Venus","#f5b13c"],["Earth","#2aa8f0"],["Mars","#e0505a"],["Jupiter","#55e0cf"],["Saturn","#e8c77a"],["Uranus","#9fdcea"],["Neptune","#2f63d6"],["P9","#c9b8ff"]];
+let found=new Set();
+// タップした子の「次の惑星」が現れる（入り直すと最初から）
+const NEXT={Venus:"Earth",Mars:"Jupiter",Saturn:"Uranus",Mercury:"Neptune"};const shown=new Map();
+const pop=b=>{const t=shown.get(b);if(t==null)return 0;const k=Math.min(1,(performance.now()-t)/700),c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+const P9={ra:4.0,dec:3.0};// 第9惑星の予測（おうし座〜オリオン座の方向）
+let HITS=[];
+const BIMG={Mercury:"mercury.webp",Venus:"venus.webp",Mars:"mars.webp",Saturn:"saturn.webp",Earth:"earth.webp",Jupiter:"jupiter.webp",Uranus:"uranus.webp",Neptune:"neptune.webp"};
+function buildSeal(){$("#lt").innerHTML=SEAL.map((k,i)=>`<i data-k="${k[0]}" style="--c:${k[1]};--i:${i}"></i>`).join("")}
+const COL=Object.fromEntries(SEAL);let pend=null;
+const GLY={Mercury:"☿",Venus:"♀",Earth:"♁",Mars:"♂",Jupiter:"♃",Saturn:"♄",Uranus:"♅",Neptune:"♆"};
+function paintSeal(){const l=$("#lt");l.classList.add("on");l.classList.toggle("done",found.has("P9")&&pend!=="P9");const here=new Set([...P.filter(p=>own.has(p.id)).map(p=>p.body),...shown.keys(),...(found.size>=8?["P9"]:[])]);l.querySelectorAll("i").forEach(d=>{const k=d.dataset.k,on=found.has(k)&&k!==pend;d.classList.toggle("on",on);d.classList.toggle("here",!on&&here.has(k))})}
+// ?end で、全部そろって惑星が動いている最後の場面から見られる（確認用）
+if(qs.has("end")){SEAL.forEach(k=>found.add(k[0]));Object.values(NEXT).forEach(b=>shown.set(b,-1e5));$("#neb").style.transition="none";$("#neb").classList.add("on");ORB0=performance.now()}
+buildSeal();paintSeal();
+{const a=document.createElement("div");a.className="ar";a.id="a_p9";a.innerHTML=`<div class="b" style="background-image:url(p9.webp)"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)}
+function burst(x,y){const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";app.appendChild(b);setTimeout(()=>b.remove(),800)}
+function fly(name,x,y){const d=$(`#lt i[data-k="${name}"]`);pend=name;paintSeal();const r=d.getBoundingClientRect(),a=app.getBoundingClientRect(),s=document.createElement("div");s.className="spk";s.style.background=COL[name];s.style.boxShadow=`0 0 10px 4px ${COL[name]}`;s.style.transform=`translate(${x}px,${y}px)`;app.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${r.left-a.left+r.width/2}px,${r.top-a.top+r.height/2}px) scale(.8)`}));setTimeout(()=>{s.remove();if(pend===name)pend=null;paintSeal();d.classList.add("pop");setTimeout(()=>d.classList.remove("pop"),650)},720)}
+function discover(name,x,y){if(found.has(name))return;found.add(name);burst(x,y);fly(name,x,y);const nx=NEXT[name];if(nx&&!shown.has(nx))setTimeout(()=>{shown.set(nx,performance.now());paintSeal()},450);
+ if(name==="P9"){setTimeout(()=>{$("#flash").style.opacity=1;$("#neb").classList.add("on");setTimeout(()=>ORB0=performance.now(),4000);setTimeout(()=>$("#flash").style.opacity=0,400)},700)}
+ if(found.size===8&&name!=="P9"){P9T=performance.now()+3000;setTimeout(()=>{$("#dim").style.transition="opacity 1.8s ease";$("#dim").style.opacity=.78},900);setTimeout(()=>{$("#dim").style.transition="opacity 3s ease";$("#dim").style.opacity=0;if(navigator.vibrate)navigator.vibrate([20,80,40])},3400);setTimeout(()=>$("#dim").style.transition="",6600)}}
+let P9T=0;
+// タップで見つける
+let tap=null;app.addEventListener("pointerdown",e=>{tap={x:e.clientX,y:e.clientY}},true);
+app.addEventListener("pointerup",e=>{if(!tap)return;const r=app.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12){tap=null;return}tap=null;
+ // 重なっていたら、まだ触っていない星のうち一番手前の1つだけ反応する
+ const hs=HITS.filter(t=>Math.hypot(t.x-x,t.y-y)<t.r&&!found.has(t.name)),h=hs[hs.length-1];if(h)discover(h.name,x,y)},true);
+function exPos(){const d=new Date(),sd=simD();return EX.map(p=>{const eq=Astronomy.Equator(p.body,sd,obs,true,true);const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,"normal");const az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180;return{...p,v:[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)]}})}
+let X=exPos();setInterval(()=>X=exPos(),30000);
+function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+// DOM
+PL.forEach(p=>{const d=document.createElement("div");d.className="pl";d.id="p_"+p.id;d.innerHTML=`<img src="${p.img}" alt="">`;d.style.display="none";layer.appendChild(d);
+ const a=document.createElement("div");a.className="ar";a.id="a_"+p.id;a.innerHTML=`<div class="b" style="background-image:url(${p.img})"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
+// 向き：センサー or 指でドラッグ
+let R=null,azOff=0,haveOff=false,sensor=false;
+let yaw=180,pitch=15;// 指操作用（南の少し上を見る）
+function matFromEuler(a,b,g){a*=Math.PI/180;b*=Math.PI/180;g*=Math.PI/180;const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ return[[ca*cg-sa*sb*sg,-cb*sa,cg*sa*sb+ca*sg],[cg*sa+ca*sb*sg,ca*cb,sa*sg-ca*cg*sb],[-cb*sg,sb,cb*cg]]}
+let useSensor=true,lastOri=false;
+function onOri(e){if(e.alpha==null)return;lastOri=true;if(!useSensor){R=matFromEuler(e.alpha,e.beta,e.gamma);return}sensor=true;R=matFromEuler(e.alpha,e.beta,e.gamma);
+ if(e.webkitCompassHeading!=null&&e.webkitCompassAccuracy>=0){const o=e.webkitCompassHeading-(360-e.alpha);const t=((o%360)+360)%360;
+  if(!haveOff){azOff=t;haveOff=true}else{let d=((t-azOff+540)%360)-180;azOff=(azOff+d*.08+360)%360}}}
+function camBasis(){
+ if(sensor&&R){// 端末座標→地上座標。背面カメラ＝-Z、画面上＝Y、画面右＝X
+  const col=i=>[R[0][i],R[1][i],R[2][i]];let f=col(2).map(x=>-x),u=col(1),r=col(0);
+  const th=-azOff*Math.PI/180,rot=v=>[v[0]*Math.cos(th)-v[1]*Math.sin(th),v[0]*Math.sin(th)+v[1]*Math.cos(th),v[2]];
+  return{f:rot(f),u:rot(u),r:rot(r)}}
+ const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const f=[Math.cos(p)*Math.sin(y),Math.cos(p)*Math.cos(y),Math.sin(p)];
+ const r=[Math.cos(y),-Math.sin(y),0];const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return{f,u,r}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+let drag=null;
+app.addEventListener("pointerdown",e=>{if(sensor||e.target.closest(".top,.feat,#go,#mode"))return;drag={x:e.clientX,y:e.clientY,yaw,pitch}});
+addEventListener("pointermove",e=>{if(!drag)return;yaw=(drag.yaw-(e.clientX-drag.x)*.18+360)%360;pitch=Math.max(-85,Math.min(85,drag.pitch+(e.clientY-drag.y)*.18))});
+addEventListener("pointerup",()=>drag=null);
+// 背景の星（指操作のとき）
+const STARS=Array.from({length:500},()=>{const z=Math.random()*2-1,t=Math.random()*Math.PI*2,r=Math.sqrt(1-z*z);return{v:[r*Math.cos(t),r*Math.sin(t),z],m:Math.random()}});
+function frame(){
+ if(ORB0){P=pos();X=exPos()}
+ const W=app.clientWidth,H=app.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const B=camBasis(),F=(H/2)/Math.tan(30*Math.PI/180);// 縦の画角60度
+ const proj=v=>{const z=dot(v,B.f);return{z,x:W/2+dot(v,B.r)/z*F,y:H/2-dot(v,B.u)/z*F}};
+ {// 星空と地平線
+  STARS.forEach(s=>{const p=proj(s.v);if(p.z>0.05&&p.x>-2&&p.x<W+2&&p.y>-2&&p.y<H+2){cx.fillStyle=`rgba(255,255,255,${.25+s.m*.6})`;cx.fillRect(p.x,p.y,s.m>.9?2:1,s.m>.9?2:1)}});
+  cx.beginPath();let st=false;for(let a=0;a<=360;a+=2){const r=a*Math.PI/180,p=proj([Math.sin(r),Math.cos(r),0]);if(p.z>0.02){st?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y);st=true}else st=false}
+  cx.strokeStyle="rgba(140,170,255,.35)";cx.lineWidth=1.5;cx.stroke();
+  // 地面を暗く
+  const g=proj([B.f[0],B.f[1],-1]);}
+ HITS=[];
+ // 足元の地球
+ if(shown.has("Earth")){const q=proj([0,0,-1]),k=pop("Earth"),r=W*1.1*Math.min(1.6,q.z*1.2)*k;if(q.z>0)HITS.push({name:"Earth",x:q.x,y:q.y,r});const im=IMG.earth;if(q.z>0&&im.complete){cx.globalAlpha=Math.min(1,q.z*1.5);if(found.has("Earth")){cx.shadowColor="rgba(120,200,255,.55)";cx.shadowBlur=40}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;cx.globalAlpha=1}}
+ X.forEach(p=>{if(!shown.has(p.body))return;const q=proj(p.v),im=IMG[p.img.split(".")[0]];if(q.z>0&&im.complete){const r=W*p.r*pop(p.body);if(found.has(p.body)){cx.shadowColor=COL[p.body];cx.shadowBlur=28}cx.drawImage(im,q.x-r,q.y-r,r*2,r*2);cx.shadowBlur=0;HITS.push({name:p.body,x:q.x,y:q.y,r:r*1.3})}});
+ // 第9惑星（8つ見つけた人だけ）
+ if(found.size>=8){const d=new Date(),h=Astronomy.Horizon(d,obs,P9.ra,P9.dec,"normal"),az=h.azimuth*Math.PI/180,al=h.altitude*Math.PI/180,v=[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)];const q=proj(v),im=IMG.p9;
+  {const e=(performance.now()-P9T)/1000;if(P9T&&e>0&&e<4.2){[0,.6].forEach(dl=>{const t=(e-dl)/3.2;if(t>0&&t<1){const R=(W*.15)+t*W*1.4;cx.save();cx.globalAlpha=(1-t)*(1-t)*.8;cx.strokeStyle="#d9c8ff";cx.lineWidth=10*(1-t)+1;cx.shadowColor="#b99cff";cx.shadowBlur=30;cx.beginPath();cx.arc(q.z>0?q.x:W/2+dot(v,B.r)*W,q.z>0?q.y:H/2-dot(v,B.u)*H,R,0,7);cx.stroke();cx.restore()}})}}
+  if(P9T&&performance.now()<P9T){}else if(q.z>0&&im.complete){const e=(performance.now()-P9T)/2200,k=P9T?Math.min(1,e):1,pk=1-Math.pow(1-k,3),r=W*.2*pk,pu=1+Math.sin(performance.now()/500)*.05;cx.save();cx.shadowColor="#c9b8ff";cx.shadowBlur=40;cx.drawImage(im,q.x-r*pu,q.y-r*pu,r*2*pu,r*2*pu);cx.restore();HITS.push({name:"P9",x:q.x,y:q.y,r})}
+  P9.v=v;const ar=$("#a_p9"),vis=(P9T&&performance.now()<P9T)||(q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H);
+  if(vis)ar.style.display="none";else{let dx=dot(v,B.r),dy=-dot(v,B.u);const ang=Math.atan2(dy,dx),T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
+   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}}
+  const size=Math.min(W*.62,280);
+ P.forEach(p=>{const el=$("#p_"+p.id),ar=$("#a_"+p.id);if(!own.has(p.id)){el.style.display=ar.style.display="none";return}
+  const q=proj(p.v);const vis=q.z>0&&q.x>-size&&q.x<W+size&&q.y>-size&&q.y<H+size;
+  if(vis){const sc=Math.max(.35,Math.min(1,q.z));el.style.display="block";el.style.width=size+"px";el.style.transform=`translate(${q.x-size/2}px,${q.y-size*.45}px) scale(${sc})`;el.style.opacity=1;el.style.filter=found.has(p.body)?`drop-shadow(0 0 10px ${COL[p.body]}) drop-shadow(0 0 4px ${COL[p.body]})`:"";ar.style.display="none";HITS.push({name:p.body,x:q.x,y:q.y,r:size*.45*sc})}
+  else{el.style.display="none";// 画面の端に方向の印
+   let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
+   const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
+   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}});
+ if(qs.has("test"))$("#test").textContent=P.map(p=>`${p.body.padEnd(8)} az${p.az.toFixed(0).padStart(4)} alt${p.alt.toFixed(0).padStart(4)}`).join("\n")+`\nsensor:${sensor} off:${azOff.toFixed(0)}`;
+ requestAnimationFrame(frame)}
+if(qs.has("test"))$("#test").style.display="block";
+requestAnimationFrame(frame);
+// 開始：向き・位置の許可
+const ICON={hand:'<svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg>',comp:'<svg viewBox="0 0 24 24" fill="none" stroke="#2a1b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#2a1b52"/></svg>'};
+function setMode(sen){useSensor=sen;if(!sen&&sensor){const B=camBasis();pitch=Math.asin(Math.max(-1,Math.min(1,B.f[2])))*180/Math.PI;yaw=(Math.atan2(B.f[0],B.f[1])*180/Math.PI+360)%360}sensor=sen&&lastOri;$("#mode").innerHTML=sen?ICON.hand:ICON.comp}
+$("#mode").onclick=e=>{e.stopPropagation();setMode(!useSensor)};
+$("#go").onclick=async()=>{$("#go").classList.add("hide");$("#veil").classList.add("hide");
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const s=await DeviceOrientationEvent.requestPermission();if(s!=="granted")throw 0}
+  setTimeout(()=>{if(lastOri){$("#mode").classList.add("on");setMode(true)}},800);
+  if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onOri);else addEventListener("deviceorientation",onOri)}catch(e){}
+ try{navigator.geolocation.getCurrentPosition(p=>{obs=new Astronomy.Observer(p.coords.latitude,p.coords.longitude,p.coords.altitude||0);P=pos()},()=>{},{enableHighAccuracy:false,timeout:8000})}catch(e){}
+};
+</script></body></html>

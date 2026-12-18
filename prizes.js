@@ -1,84 +1,72 @@
-/* =====================================================================
-   しゅがけくじ 景品データ（このファイルだけ書き換えればOK）
-   ---------------------------------------------------------------------
-   ■ COLLABS … コラボ相手
-     キー        : 半角英数のID（景品の collab から参照する）
-     name        : 表示名
-     handle      : @ を除いたID（表示用）
-     kind        : "art"（イラスト） / "music"（音楽）
-     avatar      : アイコン画像のパス（正方形）。空なら頭文字を表示
-     bio         : 一言紹介（1〜2行）
-     cover       : 個別ページの上に敷く横長の画像（任意）
-     message     : 1万人記念に寄せた一言（任意）
-     links       : 使うものだけ書く。いちばん上がメインリンクになる
-                   x / pixiv / suno / spotify / youtube / booth / skeb / site
-
-   ■ PRIZES … 景品（A〜H賞）。合計 count が箱の枚数（いまは100）
-     id          : "A1" "H3" など（賞＋番号）
-     tier        : "A"〜"H"
-     count       : 箱に入れる枚数
-     type        : "art"（イラスト） / "music"（オルゴール・楽曲）
-     title       : 作品名
-     collab      : COLLABS のキー
-     img         : 画像（3:4 推奨）。music はジャケット画像
-     comment     : 作品コメント（任意・2〜3行まで）
-     audio       : 試聴ファイル（music のみ。30秒前後の mp3）
-     full        : フルで聴く先（music のみ）{ suno:"URL", spotify:"URL" }
-                   書いたものだけボタンになる（最大2つ）
-
-   ■ THIEF … 泥棒猫賞（箱を空にした人だけの専用景品）
-     id:"TC" 固定 / name_ja・name_en（賞の名前）/ icon（絵文字1つ）/ title / collab / img / comment
-
-   ■ MINE … しゅがけ（べに）のコンテンツ一覧
-     label / desc / url / img（任意）
-   ===================================================================== */
+/* ダミー本番用の景品データ（2026-11-30）
+   内部の tier は演出の強さ（A＝最強、E〜G＝通常）。表示はコラボ相手の頭文字（tierLabel）
+   exp … 図鑑の OPEN で開く体験ページ */
 window.KUJI_DATA = {
 
+tierLabel: { A:"O", B:"A", C:"Y", D:"D", E:"P", F:"S", G:"C", H:"B", I:"H" },
+
 collabs: {
-  c01: { name:"Collab 01", handle:"collab_01", kind:"art",   avatar:"", bio:"サンプルのコラボ作家さん。", links:{ x:"https://x.com/" } },
-  c02: { name:"ゆめみ堂（サンプル）", handle:"yumemido_sample", kind:"art", avatar:"assets/mayuu.jpg", cover:"assets/riu.jpg",
-         bio:"パステルと少しの毒が好きなイラストレーター。しゅがけのキャラを描くのは今回がはじめて。",
-         message:"1万人おめでとうございます！ずっと見てた世界にお邪魔できてうれしいです。B賞の子は、いちばん描きたかった表情で描きました。",
-         links:{ x:"https://x.com/", pixiv:"https://www.pixiv.net/", booth:"https://booth.pm/" } },
-  c03: { name:"Collab 03", handle:"collab_03", kind:"music", avatar:"", bio:"Suno で曲を作っているサンプルの音楽家さん。", links:{ suno:"https://suno.com/", spotify:"https://open.spotify.com/", x:"https://x.com/" } },
-  c04: { name:"Collab 04", handle:"collab_04", kind:"art",   avatar:"", bio:"サンプルのコラボ作家さん。", links:{ x:"https://x.com/" } },
-  c05: { name:"Collab 05", handle:"collab_05", kind:"art",   avatar:"", bio:"サンプルのコラボ作家さん。", links:{ x:"https://x.com/" } },
-  c06: { name:"Collab 06", handle:"collab_06", kind:"music", avatar:"", bio:"オルゴールアレンジのサンプル。", links:{ suno:"https://suno.com/", x:"https://x.com/" } },
+  ogu:      { name:"おぐ", handle:"ogog777mo", kind:"art", kinds:["art","music"], avatar:"", bio:"モコクンのキャラソン『キャンディ・ガール』。", links:{ x:"https://x.com/ogog777mo" } },
+  pinon:    { name:"ピノン", handle:"pinon_ai", kind:"art", avatar:"", bio:"七つの大罪のヴィランズ。しゅがけ大罪編と背中合わせの本棚。", links:{ x:"https://x.com/pinon_ai" } },
+  shirogoma:{ name:"しろごましお", handle:"a_sihrogoma_i", kind:"art", avatar:"", bio:"ダンシングモンスターのアクリルスタンド。", links:{ x:"https://x.com/a_sihrogoma_i" } },
+  daniel:   { name:"ダニエル", handle:"danierunobobu", kind:"art", kinds:["art"], avatar:"", bio:"つつくと、ぷにっ。", links:{ x:"https://x.com/danierunobobu" } },
+  beni:     { name:"Sugar Cage", hidden:true, handle:"ai_be2", kind:"art", avatar:"", bio:"べにから、1万人のみんなへ。しゅがけオリジナル。", links:{ x:"https://x.com/ai_be2" } },
+  uta:      { name:"朝比奈詩", handle:"UtaAsahinaART", kind:"art", kinds:["art","music"], avatar:"", bio:"画面の中の子を、あなたの部屋の壁に。", links:{ x:"https://x.com/UtaAsahinaART" } },
+  yuuki:    { name:"ユウキちゃん", handle:"nykycm", kind:"art", avatar:"", bio:"裏返すと、あなた宛てのひとこと。", links:{ x:"https://x.com/nykycm" } },
+  haizai:   { name:"廃材", handle:"haiz_ai", kind:"art", kinds:["art","game"], avatar:"", bio:"いまこの空にいる、旧支配者たちの惑星。", links:{ x:"https://x.com/haiz_ai" } },
+  chata:    { name:"ちゃた", handle:"chata_AIart", kind:"art", avatar:"", bio:"部屋の壁に飾る、額入りの5枚。", links:{ x:"https://x.com/chata_AIart" } },
 },
 
-thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"🌙", title:"ピロートーク賞 (TBD)", collab:"c02", img:"assets/riu.jpg", comment:"箱を空にした人だけがもらえる、専用の豪華版。" },
+thief: { id:"TC", name_ja:"ピロートーク賞", name_en:"PILLOW TALK", icon:"🌙", title:"大怪獣マウスパッド 2枚セット（ミラン＆ベルペット）", collab:"daniel", img:"p/TC.webp", comment:"箱を空にした人だけがもらえる、専用の景品。", exp:"exp/puni/" },
 
 prizes: [
-  { id:"A1", tier:"A", count:2, type:"art",   title:"A1 (TBD)", collab:"c01", img:"assets/bani.jpg",      comment:"" },
-  { id:"B1", tier:"B", count:5, type:"art",   title:"B1 (TBD)", collab:"c02", img:"assets/riu.jpg",       comment:"" },
-  { id:"C1", tier:"C", count:8, type:"art",   title:"C1 (TBD)", collab:"c04", img:"assets/rako.jpg",      comment:"" },
-  { id:"D1", tier:"D", count:5, type:"art",   title:"D1 (TBD)", collab:"c05", img:"assets/minari.jpg",    comment:"" },
-  { id:"D2", tier:"D", count:5, type:"art",   title:"D2 (TBD)", collab:"c01", img:"assets/pafu.jpg",      comment:"" },
-  { id:"E1", tier:"E", count:5, type:"art",   title:"E1 (TBD)", collab:"c02", img:"assets/mayuu.jpg",     comment:"" },
-  { id:"E2", tier:"E", count:5, type:"music", title:"E2 オルゴール (TBD)", collab:"c06", img:"assets/yuunarina.jpg", comment:"試聴のサンプル音源です。",
-    audio:"assets/prizes/sample_music.mp3", full:{ suno:"https://suno.com/" } },
-  { id:"E3", tier:"E", count:5, type:"art",   title:"E3 (TBD)", collab:"c04", img:"assets/mokokun.jpg",   comment:"" },
-  { id:"F1", tier:"F", count:4, type:"art",   title:"F1 (TBD)", collab:"c05", img:"assets/bani.jpg",      comment:"" },
-  { id:"F2", tier:"F", count:4, type:"art",   title:"F2 (TBD)", collab:"c01", img:"assets/riu.jpg",       comment:"" },
-  { id:"F3", tier:"F", count:4, type:"art",   title:"F3 (TBD)", collab:"c02", img:"assets/rako.jpg",      comment:"" },
-  { id:"F4", tier:"F", count:4, type:"art",   title:"F4 (TBD)", collab:"c04", img:"assets/minari.jpg",    comment:"" },
-  { id:"G1", tier:"G", count:4, type:"art",   title:"G1 (TBD)", collab:"c05", img:"assets/pafu.jpg",      comment:"" },
-  { id:"G2", tier:"G", count:4, type:"art",   title:"G2 (TBD)", collab:"c01", img:"assets/mayuu.jpg",     comment:"" },
-  { id:"G3", tier:"G", count:4, type:"music", title:"G3 (TBD)", collab:"c03", img:"assets/yuunarina.jpg", comment:"試聴のサンプル音源です。",
-    audio:"assets/prizes/sample_music.mp3", full:{ suno:"https://suno.com/", spotify:"https://open.spotify.com/" } },
-  { id:"G4", tier:"G", count:4, type:"art",   title:"G4 (TBD)", collab:"c02", img:"assets/mokokun.jpg",   comment:"" },
-  { id:"G5", tier:"G", count:4, type:"art",   title:"G5 (TBD)", collab:"c04", img:"assets/bani.jpg",      comment:"" },
-  { id:"H1", tier:"H", count:4, type:"art",   title:"H1 (TBD)", collab:"c05", img:"assets/riu.jpg",       comment:"" },
-  { id:"H2", tier:"H", count:4, type:"art",   title:"H2 (TBD)", collab:"c01", img:"assets/rako.jpg",      comment:"" },
-  { id:"H3", tier:"H", count:4, type:"art",   title:"H3 (TBD)", collab:"c02", img:"assets/minari.jpg",    comment:"" },
-  { id:"H4", tier:"H", count:4, type:"art",   title:"H4 (TBD)", collab:"c04", img:"assets/pafu.jpg",      comment:"" },
-  { id:"H5", tier:"H", count:4, type:"art",   title:"H5 (TBD)", collab:"c05", img:"assets/mayuu.jpg",     comment:"" },
-  { id:"H6", tier:"H", count:4, type:"art",   title:"H6 (TBD)", collab:"c01", img:"assets/yuunarina.jpg", comment:"" },
+  { id:"O1", tier:"A", count:2, type:"music", title:"キャンディ・ガール（モコクン テーマソングCD）", collab:"ogu", img:"p/O1.webp", comment:"", exp:"music-preview/" },
+
+  { id:"P1", tier:"E", count:2, type:"art", title:"開かない本 傲慢の書/傲慢の章",       collab:"pinon", img:"p/P1.webp", comment:"", exp:"exp/sin/" },
+  { id:"P2", tier:"E", count:2, type:"art", title:"開かない本 強欲の書/強欲の章", collab:"pinon", img:"p/P2.webp", comment:"", exp:"exp/sin/" },
+  { id:"P3", tier:"E", count:2, type:"art", title:"開かない本 嫉妬の書/嫉妬の章",             collab:"pinon", img:"p/P3.webp", comment:"", exp:"exp/sin/" },
+  { id:"P4", tier:"E", count:2, type:"art", title:"開かない本 憤怒の書/憤怒の章",        collab:"pinon", img:"p/P4.webp", comment:"", exp:"exp/sin/" },
+  { id:"P5", tier:"E", count:2, type:"art", title:"開かない本 色欲の書/色欲の章",  collab:"pinon", img:"p/P5.webp", comment:"", exp:"exp/sin/" },
+  { id:"P6", tier:"E", count:2, type:"art", title:"開かない本 暴食の書/暴食の章",      collab:"pinon", img:"p/P6.webp", comment:"", exp:"exp/sin/" },
+  { id:"P7", tier:"E", count:2, type:"art", title:"開かない本 怠惰の書/怠惰の章", collab:"pinon", img:"p/P7.webp", comment:"", exp:"exp/sin/" },
+
+  { id:"S1", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（ユキヒョウ）", collab:"shirogoma", img:"p/S1.webp", comment:"", exp:"exp/stage/" },
+  { id:"S2", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（ユゥナリナ）", collab:"shirogoma", img:"p/S2.webp", comment:"", exp:"exp/stage/" },
+  { id:"S3", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（フェネック）", collab:"shirogoma", img:"p/S3.webp", comment:"", exp:"exp/stage/" },
+  { id:"S4", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（バーニ）", collab:"shirogoma", img:"p/S4.webp", comment:"", exp:"exp/stage/" },
+  { id:"S5", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（イワトビペンギン）", collab:"shirogoma", img:"p/S5.webp", comment:"", exp:"exp/stage/" },
+  { id:"S6", tier:"F", count:2, type:"art", title:"ダンシングモンスターアクリルスタンド（mAAn）", collab:"shirogoma", img:"p/S6.webp", comment:"", exp:"exp/stage/" },
+
+  { id:"C1", tier:"G", count:2, type:"art", title:"しゅがけキャンバスアート（トウカ）", collab:"chata", img:"p/C1.webp", comment:"", exp:"exp/chata/" },
+  { id:"C2", tier:"G", count:2, type:"art", title:"しゅがけキャンバスアート（マルガリティフェラ）", collab:"chata", img:"p/C2.webp", comment:"", exp:"exp/chata/" },
+  { id:"C3", tier:"G", count:2, type:"art", title:"しゅがけキャンバスアート（デロルス）", collab:"chata", img:"p/C3.webp", comment:"", exp:"exp/chata/" },
+  { id:"C4", tier:"G", count:2, type:"art", title:"しゅがけキャンバスアート（バーニ）", collab:"chata", img:"p/C4.webp", comment:"", exp:"exp/chata/" },
+  { id:"C5", tier:"G", count:2, type:"art", title:"しゅがけキャンバスアート（ぱふ）", collab:"chata", img:"p/C5.webp", comment:"", exp:"exp/chata/" },
+  { id:"A1", tier:"B", count:2, type:"art", title:"高貴なる翼（依鳥オウ）", collab:"uta", img:"p/A1.webp", comment:"", exp:"exp/ou/" },
+  { id:"U1", tier:"C", count:2, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us1.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U2", tier:"C", count:2, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us2.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U3", tier:"C", count:2, type:"art", title:"ブロマイドオプション（アウネ）", collab:"yuuki", img:"p/Us3.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U4", tier:"C", count:2, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/Us4.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U5", tier:"C", count:2, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/Us5.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"U6", tier:"C", count:2, type:"art", title:"ブロマイドオプション（瑞珠）", collab:"yuuki", img:"p/Us6.webp", comment:"", exp:"exp/yuuki/" },
+  { id:"D1", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ミラン）", collab:"daniel", img:"p/D1.webp", comment:"", exp:"exp/puni/" },
+  { id:"D2", tier:"D", count:3, type:"figure", title:"大怪獣マウスパッド（ベルペット）", collab:"daniel", img:"p/D2.webp", comment:"", exp:"exp/puni/" },
+  { id:"H1", tier:"I", count:2, type:"art", title:"第『旧』惑星アストロラーベ（トウカ／火星）", collab:"haizai", img:"p/H1.webp", comment:"", exp:"exp/sky/" },
+  { id:"H2", tier:"I", count:2, type:"art", title:"第『旧』惑星アストロラーベ（ナオリ／金星）", collab:"haizai", img:"p/H2.webp", comment:"", exp:"exp/sky/" },
+  { id:"H3", tier:"I", count:2, type:"art", title:"第『旧』惑星アストロラーベ（リヅ／水星）", collab:"haizai", img:"p/H3.webp", comment:"", exp:"exp/sky/" },
+  { id:"H4", tier:"I", count:2, type:"art", title:"第『旧』惑星アストロラーベ（アキコ／土星）", collab:"haizai", img:"p/H4.webp", comment:"", exp:"exp/sky/" },
+  { id:"B1", tier:"H", count:3, type:"art", title:"しゅがけステッカー（バーニ）", collab:"beni", img:"p/Bw1.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B2", tier:"H", count:3, type:"art", title:"しゅがけステッカー（マルガリティフェラ）", collab:"beni", img:"p/Bw2.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B3", tier:"H", count:3, type:"art", title:"しゅがけステッカー（モコクン）", collab:"beni", img:"p/Bw3.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B4", tier:"H", count:3, type:"art", title:"しゅがけステッカー（mAAn）", collab:"beni", img:"p/Bw4.webp", comment:"", exp:"exp/sticker/" },
+  { id:"B5", tier:"H", count:3, type:"art", title:"しゅがけステッカー（アルバ）", collab:"beni", img:"p/Bw5.webp", comment:"", exp:"exp/sticker/" },
 ],
 
 mine: [
-  { label:"X",        desc:"毎日の新作イラスト",           url:"https://x.com/" },
-  { label:"Patreon",  desc:"高画質・限定イラスト",         url:"https://www.patreon.com/sugarcage" },
-  { label:"Etsy",     desc:"壁紙セット",                   url:"https://www.etsy.com/shop/SugarCage" },
+  { label:"X",        desc:"毎日の新作イラスト",   url:"https://x.com/ai_be2" },
+  { label:"pixiv",    desc:"イラストまとめ",       url:"https://www.pixiv.net/users/122385675" },
+  { label:"Patreon",  desc:"高画質・限定イラスト", url:"https://www.patreon.com/sugarcage" },
+  { label:"SUZURI",   desc:"Tシャツ・グッズ",      url:"https://suzuri.jp/be2" },
+  { label:"Etsy",     desc:"壁紙セット",           url:"https://www.etsy.com/shop/SugarCage" },
 ],
 };
