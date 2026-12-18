@@ -1244,6 +1244,7 @@ function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){
     if(!key)return;a.dataset.xl=key;let d=a.querySelector(".xlnb");if(!xlDone(key)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
     if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap(key);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
+const BUILD="__BUILD__";// 公開のたびに変わる。景品ページが古いまま表示されないように
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);}
@@ -1253,7 +1254,7 @@ function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w
  const close=()=>{if(history.state&&history.state.exp)history.back();else shut()};
  openExp.shut=shut;
  xb.onclick=close;fr.onload=()=>{try{xlFeat(fr.contentDocument)}catch(e){}try{const b=fr.contentDocument.querySelector(".back");xb.style.display=b?"none":"";if(b)b.onclick=e=>{e.preventDefault();close();};}catch(e){}};
- try{fr.contentWindow.location.replace(u)}catch(e){fr.src=u}v.style.display="flex";if(!(history.state&&history.state.exp))history.pushState({exp:1},"");}
+ const uu=u+(u.indexOf("?")<0?"?":"&")+"b="+BUILD;try{fr.contentWindow.location.replace(uu)}catch(e){fr.src=uu}v.style.display="flex";if(!(history.state&&history.state.exp))history.pushState({exp:1},"");}
 addEventListener("popstate",()=>{const v=$("expv");if(v&&v.style.display!=="none"&&openExp.shut)openExp.shut()});
 const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C10 4 6 4 7 8M12 9c2-5 6-5 5-1"/></svg>';
 const BOOK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>';
