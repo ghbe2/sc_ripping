@@ -452,6 +452,7 @@ body.cd #cd{display:block}
 </div>
 <script>/* デバッグ：?fresh で、このサイトの保存（箱・集めた景品・名前・見た記録など）を全部消して、完全に最初の状態から始める */
 window.KUJI_DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);// 確認用の機能は本番では効かない
+if(!KUJI_DEBUG){try{if(!localStorage.getItem("kuji_reset_v1")){localStorage.clear();localStorage.setItem("kuji_reset_v1","1")}}catch(e){}}// 本番の初回だけ、テスト中の保存（景品・名前・配置など）を全部消す
 if(KUJI_DEBUG&&/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
 <script src="prizes.js"></script>
 <script>
@@ -1255,9 +1256,9 @@ let GOLDURL="";
 function boot(){PACK=makePack(false);GOLDPACK=makePack(true);GOLDURL=GOLDPACK.toDataURL("image/png");THIEFPACK=makeThiefPack();packCv=PACK;packURL=PACK.toDataURL("image/png");renderCardBack();renderTop();
   if(me.pend.length){startSelect();}else showIntro();}
 // 公開は 2026/12/19 20:00（日本時間）。それまでは本番ではカウントダウンだけ（/prod-dummy/ は ?cd で見られる）
-const LAUNCH=Date.UTC(2026,11,19,11,0,0);
+const CDT=KUJI_DEBUG&&new URLSearchParams(location.search).get("cd"),LAUNCH=CDT&&+CDT>0?Date.now()+CDT*1000:Date.UTC(2026,11,19,11,0,0);// ?cd=10 → 10秒後に終わる（確認用）
 if((!KUJI_DEBUG&&Date.now()<LAUNCH)||(KUJI_DEBUG&&/[?&]cd\b/.test(location.search))){document.body.classList.add("cd");
- const pad=n=>String(n).padStart(2,"0"),tick=()=>{let r=Math.max(0,LAUNCH-Date.now());if(r<=0&&!KUJI_DEBUG){location.reload();return}
+ const pad=n=>String(n).padStart(2,"0"),tick=()=>{let r=Math.max(0,LAUNCH-Date.now());if(r<=0&&(!KUJI_DEBUG||CDT>0)){if(KUJI_DEBUG){const q=new URLSearchParams(location.search);q.delete("cd");location.replace(location.pathname+(q.size?"?"+q:""))}else location.reload();return}
   const d=Math.floor(r/864e5);r-=d*864e5;const h=Math.floor(r/36e5);r-=h*36e5;const m=Math.floor(r/6e4);r-=m*6e4;
   $("cdD").textContent=d;$("cdH").textContent=pad(h);$("cdM").textContent=pad(m);$("cdS").textContent=pad(Math.floor(r/1e3))};tick();setInterval(tick,1000);}
 else{let ld=0;const go=()=>{if(++ld===3)boot();};Remote.init().finally(go);[logo,PACKIMG].forEach(i=>{if(i.complete)go();else{i.onload=go;i.onerror=go;}});}

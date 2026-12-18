@@ -452,6 +452,7 @@ body.cd #cd{display:block}
 </div>
 <script>/* デバッグ：?fresh で、このサイトの保存（箱・集めた景品・名前・見た記録など）を全部消して、完全に最初の状態から始める */
 window.KUJI_DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);// 確認用の機能は本番では効かない
+if(!KUJI_DEBUG){try{if(!localStorage.getItem("kuji_reset_v1")){localStorage.clear();localStorage.setItem("kuji_reset_v1","1")}}catch(e){}}// 本番の初回だけ、テスト中の保存（景品・名前・配置など）を全部消す
 if(KUJI_DEBUG&&/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
 <script src="prizes.js"></script>
 <script>
