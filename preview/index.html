@@ -996,7 +996,7 @@ $("car").addEventListener("scroll",()=>requestAnimationFrame(onCar),{passive:tru
   car.addEventListener("pointerup",end);car.addEventListener("pointercancel",end);
   addEventListener("keydown",e=>{if(!$("scSelect").classList.contains("on"))return;if(e.key==="ArrowRight")go(selIdx+1);if(e.key==="ArrowLeft")go(selIdx-1);});})();
 $("bPick").onclick=()=>{const w=selList[selIdx];if(!w||me.coll[w.id])return;ac();const k=$("car").children[selIdx];k.classList.add("got");setTimeout(()=>choose(w,false),420);};
-function choose(w,autoPick){selCur.work=w;me.coll[w.id]=1;saveMe();if(autoPick)nextSelect();else{sfx.aura&&fxLv(selCur.tier)&&sfx.aura(fxLv(selCur.tier));nextSelect();}}
+function choose(w,autoPick){selCur.work=w;me.coll[w.id]=1;saveMe();nextSelect();}
 
 /* ================= ⑥ リザルト（全部のせて1枚でシェア） ================= */
 let shareBlob=null;
@@ -1151,7 +1151,7 @@ let cStack=[],cPrev="scCarton",cAudio=null;
 const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
 function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")||k.startsWith("m:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
-const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)));
+const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)))||(!xlDone("m:SUZURI")&&WORKS.some(w=>w.exp&&/sticker/.test(w.exp)&&owned(w)));
 // 銀をもらったら、Xから戻ってきた瞬間に画面の真ん中で見せる
 let xlCoinQ=0,xlAway=false;
 function xlCoinShow(){if(!xlCoinQ)return;const n=xlCoinQ;xlCoinQ=0;const o=document.createElement("div");o.className="xlc";o.innerHTML=`<div class="xlc-in"><span class="coin s"></span><b>+${n}</b></div>`;DEV.appendChild(o);
@@ -1198,7 +1198,7 @@ function renderColl(){
   if(root)[...$("cTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if(view==="top"){$("zTitle").innerHTML=CL.coll;$("cRight").textContent=`${have} / ${WORKS.length}`;
     el.innerHTML=`<div class="tgrid">`+TIERS.map(t=>{const ws=WORKS.filter(w=>w.tier===t),n=ws.filter(owned).length,c=ws.find(owned);
-      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)||ws.some(w=>w.exp&&owned(w)&&w.collab&&COLLABS[w.collab]&&!COLLABS[w.collab].hidden&&!xlDone("c:"+w.collab))?'<i class="nb"></i>':""}</div>`;}).join("")+`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div></div>`;
+      return `<div class="tile" data-t="${t}" style="${c?`--img:url(${c.img})`:""}"><b>${TL(t)}</b><span class="tn">${n}/${ws.length}</span>${n===ws.length?'<span class="cmp">COMPLETE</span>':""}<div class="tb">${ws.map(w=>`<i class="${owned(w)?"on":""}"></i>`).join("")}</div>${hasNew("i",ws)||ws.some(w=>w.exp&&owned(w)&&w.collab&&COLLABS[w.collab]&&!COLLABS[w.collab].hidden&&!xlDone("c:"+w.collab))||(!xlDone("m:SUZURI")&&ws.some(w=>w.exp&&/sticker/.test(w.exp)&&owned(w)))?'<i class="nb"></i>':""}</div>`;}).join("")+`<div class="tctile" id="tcTile" style="${owned(THIEF)?`--img:url(${THIEF.img})`:""}"><b>${TC_ICON} ${TC_EN}</b>${owned(THIEF)?"<span>✓</span>":""}${hasNew("i",[THIEF])?'<i class="nb"></i>':""}</div></div>`;
     // 持っていない景品のページは開かない
     el.querySelectorAll(".tile").forEach(d=>d.onclick=()=>{const ws=WORKS.filter(w=>w.tier===d.dataset.t),ex=(ws[0]||{}).exp;if(!ws.some(owned))return;if(ex)openExp(ex);else collGo("tier",d.dataset.t)});$("tcTile").onclick=()=>{if(owned(THIEF))openExp(THIEF.exp)};
 }
@@ -1239,9 +1239,10 @@ function renderColl(){
 $("cBack").onclick=collBack;
 // 体験ページ内の feat. のXアイコンにもバッジ（一覧と共有）
 function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){const st=doc.createElement("style");st.id="xlcss";st.textContent="a[data-xl]{position:relative}a[data-xl] .xlnb{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ff4fa0;pointer-events:none}";doc.head.appendChild(st);}
-  doc.querySelectorAll('a[href*="x.com/"]').forEach(a=>{const h=(a.getAttribute("href").match(/x\.com\/([^/?#]+)/)||[])[1];if(!h)return;const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);if(!id)return;
-    a.dataset.xl=id;let d=a.querySelector(".xlnb");if(!xlDone("c:"+id)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
-    if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap("c:"+id);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
+  doc.querySelectorAll('a[href*="x.com/"],a[href*="suzuri.jp"]').forEach(a=>{const u=a.getAttribute("href")||"";let key=null;
+    if(/suzuri\.jp/.test(u))key="m:SUZURI";else{const h=(u.match(/x\.com\/([^/?#]+)/)||[])[1];if(!h)return;if(h.toLowerCase()==="ai_be2")key="m:X";else{const id=Object.keys(COLLABS).find(i=>(COLLABS[i].handle||"").toLowerCase()===h.toLowerCase()&&!COLLABS[i].hidden);if(id)key="c:"+id}}
+    if(!key)return;a.dataset.xl=key;let d=a.querySelector(".xlnb");if(!xlDone(key)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
+    if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap(key);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';

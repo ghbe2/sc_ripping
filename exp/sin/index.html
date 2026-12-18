@@ -374,7 +374,7 @@ body:not(.manual) .mon{display:none}
 #book .f3{will-change:transform}
 #book .f3.bkd>:not(.bkb){visibility:hidden}
 #book .f3.bkd>.bkb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:visible}
-#book .f3.bkd>.bkb.u{z-index:-1}#book .f3.cs.bkd{background:#000}#book .f3.bkd>.bkb.o{z-index:30}
+#book .f3.bkd>.bkb.u{z-index:-1}#book .f3.cs.bkd{background:#000}#book .f3.bkd>.bkb.o{z-index:30;transform:translateZ(1px);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #book .f3.cv.bkd .bv-win img,#book .f3.cs.bkd .art{visibility:visible}
 /* iPhone対策：見えていない面の描画を捨てさせないため、手元の本の面をごくわずかに動かし続ける（実験） */
 @keyframes kA{from{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}to{transform:rotateY(90.01deg) translateZ(calc(var(--s)/2))}}
