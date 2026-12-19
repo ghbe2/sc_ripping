@@ -150,7 +150,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(assets/pack_fr
 .cbody{position:absolute;left:0;right:0;top:146px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:4px 14px 100px}
 .cbody.csub{top:96px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{height:136px;border-radius:26px;background:#fff;position:relative;padding:12px 14px;overflow:hidden;cursor:pointer}
+.tile{height:136px;border-radius:18px;background:#fff;position:relative;padding:12px 14px;overflow:hidden;cursor:pointer}
 .tile[style*="--img"]{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.92)),var(--img) center 20%/cover}
 .tile b{font-size:56px;font-weight:900;line-height:1}
 .tile .tn{position:absolute;right:14px;top:16px;font-weight:900;font-size:15px}
@@ -245,7 +245,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(assets/pack_fr
 .slip.thief{background:linear-gradient(160deg,#2a1446,#4b2370 55%,#1d0f33);color:#efc35a}
 .slip.thief .tier{color:#efc35a;font-size:2em}.slip.thief .tier small{display:block;font-size:.34em;margin:2px 0 0}
 .slip.thief .thumb{box-shadow:0 0 0 2px #efc35a}.slip.thief .nm{color:#f3dfa5}
-.tctile{height:136px;border-radius:26px;margin-bottom:0;background:linear-gradient(135deg,#2a1446,#4b2370 60%,#1d0f33);color:#efc35a;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;position:relative;overflow:hidden}
+.tctile{height:136px;border-radius:18px;margin-bottom:0;background:linear-gradient(135deg,#2a1446,#4b2370 60%,#1d0f33);color:#efc35a;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;position:relative;overflow:hidden}
 .tctile[style*="--img"]::after{content:"";position:absolute;right:0;top:0;bottom:0;width:65%;background:var(--img) center 20%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);opacity:.8}
 .tctile b{font-size:19px;line-height:1.15;font-weight:900;position:relative;z-index:1}.tctile span{font-size:12px;font-weight:800;color:#f3dfa5;position:relative;z-index:1}
 .btn.gold{background:linear-gradient(135deg,#fff6d6,#efc35a 60%,#c99327);color:#5a3d00}
@@ -1244,7 +1244,7 @@ function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){
     if(!key)return;a.dataset.xl=key;let d=a.querySelector(".xlnb");if(!xlDone(key)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
     if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap(key);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
-const BUILD="1797650983";// 公開のたびに変わる。景品ページが古いまま表示されないように
+const BUILD="1797651060";// 公開のたびに変わる。景品ページが古いまま表示されないように
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);}
