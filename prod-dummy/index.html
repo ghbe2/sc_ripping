@@ -554,6 +554,8 @@ const Store={key:"dummy_box_v9",
 
 /* ================= 個人 ================= */
 let me=(()=>{try{return JSON.parse(localStorage.getItem("dummy_me_v1"))||{}}catch(e){return{}}})();
+// 確認用：?give=O1,D1 でその景品を持っている状態にする（確認用ページだけ）
+if(KUJI_DEBUG){const g=new URLSearchParams(location.search).get("give");if(g){me.coll=me.coll||{};g.split(",").forEach(id=>{if(id)me.coll[id]=1});try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}}}
 me.draws??=0;me.next??=0;me.next=0;me.coll??={};me.links??={};me.xl??={};me.cycle??=0;me.bonus??={};me.lastCandy??=0;me.gold??=0;me.silver??=0;me.pend??=[];if(DEMO){me.coll={};me.pend=[];me.silver=0;me.gold=0;}
 const saveMe=()=>{try{localStorage.setItem("dummy_me_v1",JSON.stringify(me))}catch(e){}try{paintNB()}catch(e){}};
 
