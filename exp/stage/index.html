@@ -172,7 +172,24 @@ function patIcon(P){// 上の台座と同じ計算で並べる（六角の格子
  return '<svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="'+pts.map(hx).join("")+'" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.2"/></svg>'}
 const pb=document.createElement('button');pb.id='pat';pb.setAttribute('aria-label','台座の並び');pb.innerHTML=patIcon(PATS[pat]);document.getElementById('app').appendChild(pb);
 pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.onclick=e=>{e.stopPropagation();pat=(pat+1)%PATS.length;pb.innerHTML=patIcon(PATS[pat]);try{localStorage.setItem('dancerPat',pat)}catch(_){}
-  Object.values(els).forEach(x=>x.style.transition='transform .55s cubic-bezier(.3,1.2,.5,1),height .55s cubic-bezier(.3,1.2,.5,1)');layout();setTimeout(()=>Object.values(els).forEach(x=>x.style.transition=''),600);showFx()};
+  const old={};Object.entries(els).forEach(([id,x])=>old[id]=[x._x,x._y]);
+  Object.values(els).forEach(x=>x.style.transition='height .9s cubic-bezier(.3,1.1,.5,1)');layout();setTimeout(()=>Object.values(els).forEach(x=>x.style.transition=''),1700);
+  Object.entries(els).forEach(([id,x],i)=>{const o=old[id];if(o)dance(x,o[0],o[1],x._x,x._y,i)});showFx()};
+// アクスタが自分で動いていく：その場でキュキュッと揺れてから、ピョンピョン跳ねて新しい位置へ。ときどきクルンと回る
+function dance(d,ox,oy,nx,ny,i){
+  const T=(x,y,e)=>`translate(${x}px,${y}px) translate(-50%,-100%) ${e}`,L=(a,b,t)=>a+(b-a)*t,far=Math.hypot(nx-ox,ny-oy);
+  const delay=i*90+Math.random()*80,dur=1150+Math.random()*250,n=far<20?1:far<120?2:3,hop=Math.min(46,18+far*.12),side=i%2?1:-1;
+  const f=[{offset:0,transform:T(ox,oy,'rotate(0deg) scale(1,1)')},
+    {offset:.05,transform:T(ox,oy,`rotate(${-9*side}deg) scale(1,1)`)},{offset:.1,transform:T(ox,oy,`rotate(${9*side}deg) scale(1,1)`)},
+    {offset:.15,transform:T(ox,oy,`rotate(${-6*side}deg) scale(1,1)`)},{offset:.2,transform:T(ox,oy,'rotate(0deg) scale(1.05,.92)')}];
+  for(let j=1;j<=n;j++){const a=.2+(j-.5)/n*.68,b=.2+j/n*.68,tm=(j-.5)/n,tl=j/n;
+    f.push({offset:a,transform:T(L(ox,nx,tm),L(oy,ny,tm)-hop,`rotate(${(j%2?6:-6)*side}deg) scale(.97,1.06)`),easing:'ease-in'});
+    f.push({offset:b,transform:T(L(ox,nx,tl),L(oy,ny,tl),'rotate(0deg) scale(1.07,.9)'),easing:'ease-out'})}
+  f.forEach((k,j)=>{if(!k.easing&&j>0)k.easing='ease-out'});
+  f.push({offset:.95,transform:T(nx,ny,'rotate(0deg) scale(.97,1.04)')},{offset:1,transform:T(nx,ny,'rotate(0deg) scale(1,1)')});
+  d.animate(f,{duration:dur,delay,fill:'backwards'});
+  if(i%3==1){const r=d.querySelector('.rot');r.animate([{transform:'scaleX(var(--sx,1)) rotateY(0deg)'},{transform:'scaleX(var(--sx,1)) rotateY(360deg)'}],{duration:dur*.34,delay:delay+dur*(.2+.68*(.5/n)-.17),easing:'ease-in-out'})}
+}
 geo();drawBase();order.forEach((id,i)=>{if(owned.has(id))place(id,250+i*170)});count();
 addEventListener('resize',layout);
 // reflection follows device tilt (gyro) or mouse
