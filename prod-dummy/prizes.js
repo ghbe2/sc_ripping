@@ -67,6 +67,7 @@ mine: [
   { label:"pixiv",    desc:"イラストまとめ",       url:"https://www.pixiv.net/users/122385675" },
   { label:"Patreon",  desc:"高画質・限定イラスト", url:"https://www.patreon.com/sugarcage" },
   { label:"SUZURI",   desc:"Tシャツ・グッズ",      url:"https://suzuri.jp/be2" },
+  { label:"LINE",     desc:"LINEスタンプ",         url:"https://line.me/S/shop/sticker/author/5768540/top?lang=ja" },
   { label:"Etsy",     desc:"壁紙セット",           url:"https://www.etsy.com/shop/SugarCage" },
 ],
 };

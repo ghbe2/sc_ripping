@@ -1148,7 +1148,7 @@ const SVC={suno:"Suno",spotify:"Spotify",youtube:"YouTube",x:"X",pixiv:"pixiv",s
 const mainLink=c=>c?Object.values(c.links||{})[0]||"":"";
 let cStack=[],cPrev="scCarton",cAudio=null;
 // コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
-const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
+const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI","LINE"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
 function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")||k.startsWith("m:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
 const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)))||(!xlDone("m:SUZURI")&&WORKS.some(w=>w.exp&&/sticker/.test(w.exp)&&owned(w)));

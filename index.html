@@ -1148,7 +1148,7 @@ const SVC={suno:"Suno",spotify:"Spotify",youtube:"YouTube",x:"X",pixiv:"pixiv",s
 const mainLink=c=>c?Object.values(c.links||{})[0]||"":"";
 let cStack=[],cPrev="scCarton",cAudio=null;
 // コラボ相手のX（8人）とSugar CageのX・SUZURIは、一度飛ぶまでバッジ。コラボ相手は初回に銀1枚
-const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI"];
+const XL_C=()=>Object.keys(COLLABS).filter(id=>!COLLABS[id].hidden),XL_M=["X","SUZURI","LINE"];
 const xlDone=k=>!!me.xl[k],xlPendC=()=>XL_C().filter(id=>!xlDone("c:"+id)),xlPendM=()=>XL_M.filter(l=>!xlDone("m:"+l));
 function xlTap(k){if(me.xl[k])return;me.xl[k]=1;if(k.startsWith("c:")||k.startsWith("m:")){gainSilver();xlCoinQ++;xlAway=false;}else saveMe();xlPaint();}
 const xlOwnedExpPend=()=>xlPendC().some(id=>WORKS.some(w=>w.collab===id&&w.exp&&owned(w)))||(!xlDone("m:SUZURI")&&WORKS.some(w=>w.exp&&/sticker/.test(w.exp)&&owned(w)));
@@ -1244,7 +1244,7 @@ function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){
     if(!key)return;a.dataset.xl=key;let d=a.querySelector(".xlnb");if(!xlDone(key)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
     if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap(key);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
-const BUILD="1797654432";// 公開のたびに変わる。景品ページが古いまま表示されないように
+const BUILD="1797671678";// 公開のたびに変わる。景品ページが古いまま表示されないように
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);}
