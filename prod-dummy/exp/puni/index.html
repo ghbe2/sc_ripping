@@ -13,6 +13,7 @@ body.none #wrap{display:none}
 #view{overflow:hidden}
 #wrap::after{content:"";position:absolute;left:18%;right:18%;bottom:-2.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
 canvas{display:block;touch-action:none}
+#cv{opacity:0}
 #zones{position:absolute;inset:0;pointer-events:none;display:none}
 body.edit:not(.test) #zones{display:block}
 .z{position:absolute;border:2px dashed rgba(255,214,150,.8);border-radius:50%;background:rgba(255,190,120,.12);box-sizing:border-box;transform:translate(-50%,-50%)}
@@ -109,12 +110,13 @@ const U=n=>gl.getUniformLocation(pr,n),uP=U("P"),uQ=U("Q"),uAr=U("ar"),uG=U("G")
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 const tex=gl.createTexture();
 let AR=.5,alpha=null,aw=0,ah=0;
+let texReady=false;// 絵を読み込むまでは何も描かない（読み込み前の黒い四角を出さない）
 function setImage(src){document.body.classList.toggle("none",!src);if(!src){alpha=null;return}const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{
  gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  const c=document.createElement("canvas");aw=c.width=Math.max(1,im.width>>2);ah=c.height=Math.max(1,im.height>>2);const x=c.getContext("2d");x.drawImage(im,0,0,aw,ah);alpha=x.getImageData(0,0,aw,ah).data;
- AR=im.width/im.height;size()};im.src=src}
+ AR=im.width/im.height;size();if(!texReady){texReady=true;cv.style.transition="opacity .35s ease";cv.style.opacity=1}};im.src=src}
 function size(){const vh=view.clientHeight*.86,vw=view.clientWidth*.92;let h=vh,w=h*AR;if(w>vw){w=vw;h=w/AR}
  cv.style.width=w+"px";cv.style.height=h+"px";const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);gl.viewport(0,0,cv.width,cv.height);drawZones()}
 addEventListener("resize",size);new ResizeObserver(()=>size()).observe(view);if(window.visualViewport)visualViewport.addEventListener("resize",size);
@@ -220,7 +222,7 @@ new ResizeObserver(()=>{if(document.body.classList.contains("edit"))fitPanel()})
 $("bTest").onclick=()=>{const on=document.body.classList.toggle("test");$("bTest").classList.toggle("on",on)};
 setTimeout(()=>{$("hint").style.opacity=0},5000);
 // ---- 描画 ----
-function loop(){requestAnimationFrame(loop);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+function loop(){requestAnimationFrame(loop);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!texReady)return;
  stepPress();gl.uniform4fv(uP,P);gl.uniform4fv(uQ,Q);gl.uniform1f(uAr,AR);stepGrab();gl.uniform4f(uG,G[0],G[1],G[2],G[3]);gl.uniform4f(uGZ,GZ[0],GZ[1],GZ[2],GZ[3]);gl.uniform2f(uGB,B.x,B.y);gl.uniform1f(uGA,GA);
  gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}
 // ---- 複数体・保存 ----

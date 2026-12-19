@@ -464,7 +464,7 @@ function spine(k,side){
  const d=SN[k],isV=side==="v",nm=isV?d.v:d.s;
  const img='<div class="ph">'+esc(known(nm)?nm:d.sin)+'</div>';
  const ln=isV?d.vline:d.sline,ls=(isV?d.vside:d.sside)||"r";
- return '<div class="face sp '+side+'" style="--c:'+d.col+'"><div class="cap"><span>'+d.sin+(isV?'の章':'の書')+'</span></div><div class="bg"><div class="win">'+img+'</div></div>'+(ln?'<div class="line '+ls+'">'+esc(ln).replace(/(.)〈([^〉]+)〉/g,'<span class="rb">$1<span class="rt">$2</span></span>')+'</div>':'')+'<div class="cells">'+'<div></div>'.repeat(6)+'</div><div class="coin">'+PLN[k]+V+'</div><div class="rim"></div></div>';
+ return '<div class="face sp '+side+'" style="--c:'+d.col+'"><div class="bg"><div class="win">'+img+'</div></div>'+(ln?'<div class="line '+ls+'">'+esc(ln).replace(/(.)〈([^〉]+)〉/g,'<span class="rb">$1<span class="rt">$2</span></span>')+'</div>':'')+'<div class="cells">'+'<div></div>'.repeat(6)+'</div><div class="coin">'+PLN[k]+V+'</div><div class="cap"><span>'+d.sin+(isV?'の章':'の書')+'</span></div><div class="rim"></div></div>';// 背の題（光る文字）は後ろに置いて、下の面に光が隠れないようにする（iPhoneは重なり順をz-indexでなく並び順で決めることがある）
 }
 function bars(seed){let x=seed*9301+49297,o=[],p=0;for(let i=0;i<34;i++){x=(x*9301+49297)%233280;const w=1+x%3;o.push((i%2?"transparent":"#111")+" "+p+"px "+(p+w)+"px");p+=w}return "linear-gradient(90deg,"+o.join(",")+") 0 0/"+p+"px 100%"}
 function barcode(k,side){return '<div class="bc" style="--bars:'+bars(k*7+(side==="v"?3:5))+'"><i></i><span>ISBN 978-4-'+(side==="v"?"7":"9")+k+'-'+["","SVP","AVR","INV","IRA","LUX","GUL","ACD"][k]+'</span></div>'}
