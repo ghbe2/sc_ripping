@@ -166,9 +166,10 @@ function bindDrag(d,id){
 zoom.onclick=()=>zoom.classList.remove('on');
 
 // 台座の並び方を切り替える（文字なし：いまの並びを小さな六角で見せる）
-function patIcon(P){const xs=P.c.map(c=>c[0]),ys=P.c.map(c=>c[1]),mx=Math.max(...xs)+1,mn=Math.min(...ys),my=Math.max(...ys)-mn+1;
- const W=40,H=26,s=Math.min(W/mx,H/(my*.8)),r=Math.min(5,s*.42),hx=c=>{const cx=(c[0]+.5)*s+(W-mx*s)/2+2,cy=(c[1]-mn+.5)*s*.8+(H-my*s*.8)/2+2;let p="";for(let i=0;i<6;i++){const a=Math.PI/3*i;p+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)*.8).toFixed(1)}return p+"Z"};
- return '<svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="'+P.c.map(hx).join("")+'" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.2"/></svg>'}
+function patIcon(P){// 上の台座と同じ計算で並べる（六角の格子・平らな辺が上下）
+ const S3=Math.sqrt(3),q=.75,pts=P.c.map(([a,b])=>[1.5*a,S3*(b+a/2)*q]),X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X)-1,x1=Math.max(...X)+1,y0=Math.min(...Y)-S3/2*q,y1=Math.max(...Y)+S3/2*q,W=40,H=26,s=Math.min(W/(x1-x0),H/(y1-y0)),ox=2+(W-(x1-x0)*s)/2,oy=2+(H-(y1-y0)*s)/2;
+ const hx=([x,y])=>{const cx=ox+(x-x0)*s,cy=oy+(y-y0)*s,r=s*.9;let d="";for(let i=0;i<6;i++){const a=Math.PI/3*i;d+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)*q).toFixed(1)}return d+"Z"};
+ return '<svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="'+pts.map(hx).join("")+'" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.2"/></svg>'}
 const pb=document.createElement('button');pb.id='pat';pb.setAttribute('aria-label','台座の並び');pb.innerHTML=patIcon(PATS[pat]);document.getElementById('app').appendChild(pb);
 pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.onclick=e=>{e.stopPropagation();pat=(pat+1)%PATS.length;pb.innerHTML=patIcon(PATS[pat]);try{localStorage.setItem('dancerPat',pat)}catch(_){}
   Object.values(els).forEach(x=>x.style.transition='transform .55s cubic-bezier(.3,1.2,.5,1),height .55s cubic-bezier(.3,1.2,.5,1)');layout();setTimeout(()=>Object.values(els).forEach(x=>x.style.transition=''),600);showFx()};
