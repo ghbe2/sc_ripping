@@ -852,7 +852,7 @@ addEventListener("resize",fitLater);addEventListener("load",fitLater);fitLater()
 (function(){const R=document.documentElement;R.classList.add('ldg');const t0=performance.now(),bar=document.getElementById('ldb');
  const urls=new Set();const walk=o=>{if(!o)return;if(typeof o==='string'){if(o.startsWith('data:image'))urls.add(o);return}if(typeof o==='object')Object.values(o).forEach(walk)};
  try{walk(BAKE)}catch(e){}try{walk(DK)}catch(e){}try{walk(VIMG)}catch(e){}try{walk(VIMGS)}catch(e){}
- const jobs=[...urls].map(u=>{const i=new Image();i.src=u;return i.decode?i.decode().catch(()=>{}):Promise.resolve()});
+ window.__keep=[];const jobs=[...urls].map(u=>{const i=new Image();i.src=u;__keep.push(i);return i.decode?i.decode().catch(()=>{}):Promise.resolve()});
  jobs.push(...[...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0));
  jobs.push(document.fonts?document.fonts.ready:0,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)));
  let done=0;const N=jobs.length;jobs.forEach(j=>Promise.resolve(j).then(()=>{done++;bar.style.width=(done/N*100)+'%'}));
