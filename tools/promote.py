@@ -43,3 +43,14 @@ s=s.replace("async init(){","async init(){return false;",1)
 os.makedirs(os.path.join(R,"preview"),exist_ok=True)
 open(os.path.join(R,"preview","index.html"),"w",encoding="utf-8").write(s)
 print("wrote /preview/")
+
+# 4) 本番から確認用ページの名前を消す・検索除外の印は本番には付けない
+import glob as _g
+for f in [os.path.join(R,"index.html"),os.path.join(R,"preview","index.html"),os.path.join(R,"exp","guard.js")]+_g.glob(os.path.join(R,"exp","*","index.html")):
+    s=open(f,encoding="utf-8").read()
+    s=s.replace('/\\/prod-dummy\\//.test(location.pathname)||','').replace("（/prod-dummy/ は ?cd で見られる）","").replace("は /prod-dummy/ とローカルでだけ効く","はローカルでだけ効く")
+    if not f.endswith(os.path.join("preview","index.html")): s=s.replace('<meta name="robots" content="noindex,nofollow">','')
+    elif '<meta name="robots"' not in s: s=s.replace("<head>",'<head><meta name="robots" content="noindex,nofollow">',1)
+    assert "prod-dummy" not in s,f
+    open(f,"w",encoding="utf-8").write(s)
+print("sanitized")

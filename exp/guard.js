@@ -1,8 +1,8 @@
 /* 景品ページの入口：持っていない景品のページは開けない。
-   ?own ?all ?end ?test などの確認用の指定は /prod-dummy/ とローカルでだけ効く（本番では消す） */
+   ?own ?all ?end ?test などの確認用の指定はローカルでだけ効く（本番では消す） */
 (function(){
  var s=document.currentScript,ids=((s&&s.dataset.ids)||"").split(","),home=(s&&s.dataset.home)||"../../";
- var DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);
+ var DEBUG=!/(sugarcage\.pet|github\.io)$/.test(location.hostname);
  window.KUJI_DEBUG=DEBUG;
  var qs=new URLSearchParams(location.search);
  if(!DEBUG){var dirty=false;["own","all","end","test","debug","fresh"].forEach(function(k){if(qs.has(k)){qs.delete(k);dirty=true}});

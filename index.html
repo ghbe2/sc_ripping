@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex,nofollow">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sugar Cage RIP SERVICE</title><meta property="og:type" content="website"><meta property="og:title" content="Sugar Cage RIP SERVICE"><meta property="og:description" content="しゅがけ1万人記念のWebくじ"><meta property="og:url" content="https://ripping.sugarcage.pet/"><meta property="og:image" content="https://ripping.sugarcage.pet/assets/ogp.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ai_be2"><meta name="twitter:image" content="https://ripping.sugarcage.pet/assets/ogp.jpg">
@@ -457,7 +457,7 @@ body.cd #cd{display:block}
 
 </div>
 <script>/* デバッグ：?fresh で、このサイトの保存（箱・集めた景品・名前・見た記録など）を全部消して、完全に最初の状態から始める */
-window.KUJI_DEBUG=/\/prod-dummy\//.test(location.pathname)||!/(sugarcage\.pet|github\.io)$/.test(location.hostname);// 確認用の機能は本番では効かない
+window.KUJI_DEBUG=!/(sugarcage\.pet|github\.io)$/.test(location.hostname);// 確認用の機能は本番では効かない
 if(!KUJI_DEBUG){try{const r=+localStorage.getItem("kuji_reset_v2")||0,lt=Date.UTC(2026,11,19,11,0,0);if(!r||(r<lt&&Date.now()>=lt)){localStorage.clear();localStorage.setItem("kuji_reset_v2",String(Date.now()))}}catch(e){}}// 本番: 初回と、公開時刻をまたいだ最初の1回に、テスト中の保存（景品・名前・配置など）を全部消す
 if(KUJI_DEBUG&&/[?&]fresh\b/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname+location.search.replace(/[?&]fresh\b[^&]*/,"").replace(/^&/,"?")+location.hash)}</script>
 <script src="prizes.js"></script>
@@ -1244,7 +1244,7 @@ function xlFeat(doc){if(!doc||!doc.body)return;if(!doc.getElementById("xlcss")){
     if(!key)return;a.dataset.xl=key;let d=a.querySelector(".xlnb");if(!xlDone(key)&&!d)a.insertAdjacentHTML("beforeend",'<i class="xlnb"></i>');
     if(!a.__xl){a.__xl=1;a.addEventListener("click",()=>{xlTap(key);const x=a.querySelector(".xlnb");if(x)x.remove()});}});}
 // 体験ページ（各賞の部屋）を全面で開く
-const BUILD="1797643046";// 公開のたびに変わる。景品ページが古いまま表示されないように
+const BUILD="1797644366";// 公開のたびに変わる。景品ページが古いまま表示されないように
 function openExp(u){markSeen("i",ALLW().filter(w=>w.exp&&(w.exp===u||u.indexOf(w.exp)===0)));stopAudio();let v=$("expv");if(!v){v=document.createElement("div");v.id="expv";v.style.cssText="position:absolute;inset:0;z-index:99999;background:#000;display:flex";
   v.innerHTML='<iframe style="border:0;width:100%;height:100%" allow="autoplay; fullscreen"></iframe><button aria-label="close" style="position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.4)">×</button>';
   DEV.appendChild(v);}
@@ -1282,7 +1282,7 @@ function confetti(n){const cols=["#f6c9d3","#f2d690","#cfe7da","#ddd5f0"];const 
 let GOLDURL="";
 function boot(){PACK=makePack(false);GOLDPACK=makePack(true);GOLDURL=GOLDPACK.toDataURL("image/png");THIEFPACK=makeThiefPack();packCv=PACK;packURL=PACK.toDataURL("image/png");renderCardBack();renderTop();
   if(me.pend.length){startSelect();}else showIntro();}
-// 公開は 2026/12/19 20:00（日本時間）。それまでは本番ではカウントダウンだけ（/prod-dummy/ は ?cd で見られる）
+// 公開は 2026/12/19 20:00（日本時間）。それまでは本番ではカウントダウンだけ
 const CDT=KUJI_DEBUG&&new URLSearchParams(location.search).get("cd"),LAUNCH=CDT&&+CDT>0?Date.now()+CDT*1000:Date.UTC(2026,11,19,11,0,0);// ?cd=10 → 10秒後に終わる（確認用）
 if((!KUJI_DEBUG&&Date.now()<LAUNCH)||(KUJI_DEBUG&&/[?&]cd\b/.test(location.search))){document.body.classList.add("cd");
  const pad=n=>String(n).padStart(2,"0"),tick=()=>{let r=Math.max(0,LAUNCH-Date.now());if(r<=0&&(!KUJI_DEBUG||CDT>0)){if(KUJI_DEBUG){const q=new URLSearchParams(location.search);q.delete("cd");location.replace(location.pathname+(q.size?"?"+q:""))}else location.reload();return}
