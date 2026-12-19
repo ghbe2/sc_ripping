@@ -95,6 +95,7 @@ body.cal .stage .cells div.ob::before{content:"";position:absolute;inset:-80% -1
 /* 惑星記号のコインは使わない（棚の上の曜日の記号と混ざるため）。正しく収まった本は罪名の札が灯る */
 .coin{display:none!important}
 .cap span{transition:filter .6s ease}
+.cap span{padding:.2em .15em .3em;margin:-.2em -.15em -.3em}/* 光らせたとき文字の下が箱で切れないよう、文字の箱を少し広げる */
 .cap{transition:background-color .6s ease}
 .card.okc .cap span{filter:brightness(1.25) drop-shadow(0 0 3px rgba(255,214,140,.95)) drop-shadow(0 0 9px rgba(255,200,110,.55))}
 .card.okc .cap{background:radial-gradient(70% 90% at 50% 55%,rgba(255,205,110,.26),rgba(255,205,110,0) 72%)}
