@@ -767,6 +767,14 @@ const ZE="cubic-bezier(.4,0,.2,1)";
 function hiImgs(c,on){c.querySelectorAll("img[data-hi]").forEach(i=>{if(on){if(!i.dataset.lo)i.dataset.lo=i.src;i.src=i.dataset.hi}else if(i.dataset.lo){i.src=i.dataset.lo;delete i.dataset.lo}})}
 function cardTr(c,on,dur){const b=c.firstChild,t=on?"transform "+dur+"s "+ZE+",--d "+dur+"s "+ZE:"none";c.style.transition=t;b.style.transition=on?"transform "+dur+"s "+ZE:"none"}
 // 手元の本（拡大）と同じ見え方になる、棚の本の姿勢
+// 棚から出てきた本と手元の本を、見えている大きさ・位置でぴったり重ねてから入れ替える（ブラウザごとの遠近の差で一瞬サイズが変わらないように）
+function snapTo(c){try{const sel=zR%360===0?".f3.spv":".f3.sps",fa=c.querySelector(sel),fb=book.querySelector(sel);if(!fa||!fb)return;
+ const zs=book.parentElement;zs.style.transition="none";zs.style.transform="none";
+ const a=fa.getBoundingClientRect(),b=fb.getBoundingClientRect(),zr=zs.getBoundingClientRect();if(!a.height||!b.height)return;
+ const sc=a.height/b.height,bx=b.left+b.width/2,by=b.top+b.height/2,dx=a.left+a.width/2-bx,dy=a.top+a.height/2-by;
+ if(Math.abs(sc-1)<.004&&Math.abs(dx)<.6&&Math.abs(dy)<.6)return;
+ zs.style.transformOrigin=(bx-zr.left)+"px "+(by-zr.top)+"px";zs.style.transform="translate("+dx+"px,"+dy+"px) scale("+sc+")";void zs.offsetWidth;
+ zs.style.transition="transform .45s cubic-bezier(.4,0,.2,1)";zs.style.transform="none";setTimeout(()=>{zs.style.transition=""},500)}catch(e){}}
 function bigPose(c,theta){
  const Hh=parseFloat(book.style.height),Dz=parseFloat(book.style.getPropertyValue("--d"));
  const cur=book.style.transform;book.style.transform="none";const br=book.getBoundingClientRect();book.style.transform=cur;
@@ -793,7 +801,7 @@ function openZ(k){if(!cards[k]._own){rock(cards[k],false);return}const tk=++ztok
  // 棚の本が霧の向こうを通って手元まで出てくる
  hiImgs(c,true);c.classList.remove("mv");cardTr(c,true,.6);void c.offsetWidth;bigPose(c,c._R);
  const ready=Promise.race([Promise.all([fontLoad(book.textContent),...[...book.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0)]),new Promise(r=>setTimeout(r,1500))]);
- setTimeout(()=>ready.then(()=>{if(zk!==k||tk!==ztok)return;z.classList.remove("closing");book.classList.remove("fade");
+ setTimeout(()=>ready.then(()=>{if(zk!==k||tk!==ztok)return;snapTo(c);z.classList.remove("closing");book.classList.remove("fade");
   setTimeout(()=>{if(zk!==k||tk!==ztok)return;c.style.visibility="hidden";cardTr(c,false);homePose(c,c._R);hiImgs(c,false);if(!zd)book.style.transition=""},380)}),600);
  const r0=zR,cl0=()=>$("zoom").classList.contains("closing");setTimeout(()=>{if(zk===k&&zR===r0&&!zd&&!cl0()){book.style.transform="rotateY("+(zR-22)+"deg)";setTimeout(()=>{if(zk===k&&zR===r0&&!zd&&!cl0())book.style.transform="rotateY("+zR+"deg)"},650)}},1550);
 }
