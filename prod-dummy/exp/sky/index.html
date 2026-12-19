@@ -130,7 +130,7 @@ let X=exPos();setInterval(()=>X=exPos(),30000);
 function ball(x,y,r,c){const g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 // DOM
 PL.forEach(p=>{const d=document.createElement("div");d.className="pl";d.id="p_"+p.id;d.innerHTML=`<img src="${p.img}" alt="">`;d.style.display="none";layer.appendChild(d);
- const a=document.createElement("div");a.className="ar";a.id="a_"+p.id;a.innerHTML=`<div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
+ const a=document.createElement("div");a.className="ar";a.id="a_"+p.id;a.innerHTML=`<div class="b" style="background-image:url(${p.img})"></div><div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
 // イラストなしの惑星（地球・木星・天王星・海王星）にも▲だけの印
 ["Earth",...EX.map(e=>e.body)].forEach(b=>{const a=document.createElement("div");a.className="ar";a.id="a_x_"+b;a.innerHTML=`<div class="t"></div>`;a.style.display="none";layer.appendChild(a)});
 function edgeAr(ar,v,q,B,W,H){if(q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H){ar.style.display="none";return}let dx=dot(v,B.r),dy=-dot(v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx),T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2,t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg)`}
@@ -187,7 +187,7 @@ function frame(){
   else{el.style.display="none";// 画面の端に方向の印
    let dx=dot(p.v,B.r),dy=-dot(p.v,B.u);if(q.z<=0&&Math.hypot(dx,dy)<1e-3)dx=1;const ang=Math.atan2(dy,dx);
    const T=180,Bt=H-200,cy=(T+Bt)/2,hx=W/2-40,hy=(Bt-T)/2;const t=Math.min(Math.abs(hx/Math.cos(ang)),Math.abs(hy/Math.sin(ang)));
-   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg)`}});
+   ar.style.display="block";ar.style.transform=`translate(${W/2+Math.cos(ang)*t}px,${cy+Math.sin(ang)*t}px)`;ar.querySelector(".t").style.transform=`rotate(${ang*180/Math.PI+90}deg) translateY(-34px)`}});
  if(qs.has("test"))$("#test").textContent=P.map(p=>`${p.body.padEnd(8)} az${p.az.toFixed(0).padStart(4)} alt${p.alt.toFixed(0).padStart(4)}`).join("\n")+`\nsensor:${sensor} off:${azOff.toFixed(0)}`;
  requestAnimationFrame(frame)}
 if(qs.has("test"))$("#test").style.display="block";
