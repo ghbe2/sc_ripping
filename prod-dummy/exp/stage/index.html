@@ -19,6 +19,7 @@ html,body{margin:0;height:100%;background:#1c1238;font-family:"Hiragino Maru Got
 @keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #stage{position:absolute;inset:0}
 #base{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.tri{transform-box:fill-box;transform-origin:50% 50%}
 .tri .sh{fill:rgba(10,4,24,.35);filter:url(#sb)}
 .tri .side{fill:url(#acs);opacity:.45;stroke:none}
 .tri .lip{fill:none;stroke:rgba(255,255,255,.22);stroke-width:.8;stroke-linecap:round}
@@ -173,7 +174,11 @@ function patIcon(P){// 上の台座と同じ計算で並べる（六角の格子
 const pb=document.createElement('button');pb.id='pat';pb.setAttribute('aria-label','台座の並び');pb.innerHTML=patIcon(PATS[pat]);document.getElementById('app').appendChild(pb);
 pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.onclick=e=>{e.stopPropagation();pat=(pat+1)%PATS.length;pb.innerHTML=patIcon(PATS[pat]);try{localStorage.setItem('dancerPat',pat)}catch(_){}
   const old={};Object.entries(els).forEach(([id,x])=>old[id]=[x._x,x._y]);
+  // 古い台座はふわっと消し、新しい台座は少し遅れてポンと出す
+  const ghost=tris.cloneNode(true);ghost.removeAttribute('id');tris.parentNode.insertBefore(ghost,tris);ghost.querySelectorAll('clipPath').forEach(c=>c.remove());
+  ghost.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'}).onfinish=()=>ghost.remove();
   Object.values(els).forEach(x=>x.style.transition='height .9s cubic-bezier(.3,1.1,.5,1)');layout();setTimeout(()=>Object.values(els).forEach(x=>x.style.transition=''),1700);
+  [...tris.children].forEach((g,j)=>g.animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(1.06)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:520,delay:180+j*70,easing:'cubic-bezier(.3,1.3,.5,1)',fill:'backwards'}));
   Object.entries(els).forEach(([id,x],i)=>{const o=old[id];if(o)dance(x,o[0],o[1],x._x,x._y,i)});showFx()};
 // アクスタが自分で動いていく：その場でキュキュッと揺れてから、ピョンピョン跳ねて新しい位置へ。ときどきクルンと回る
 function dance(d,ox,oy,nx,ny,i){
