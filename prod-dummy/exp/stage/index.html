@@ -200,16 +200,13 @@ function beam(x,y,ang,len,w,col,a){const ex=x+Math.sin(ang)*len,ey=y+Math.cos(an
 function cone(x,y,ang,len,spread,col,a){for(let i=0;i<3;i++){const s=spread*(1+i*.45);beam(x,y,ang,len,len*Math.tan(s),col,a*(.5-i*.13))}
  const ex=x+Math.sin(ang)*len*.92,ey=y+Math.cos(ang)*len*.92,g=fc.createRadialGradient(ex,ey,0,ex,ey,len*.22);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');fc.globalAlpha=a*.35;fc.fillStyle=g;fc.beginPath();fc.ellipse(ex,ey,len*.22,len*.07,0,0,7);fc.fill()}
 (function fxLoop(now){const W=FX.clientWidth,H=FX.clientHeight;fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';
- const tt=now/1000,tl=(cur-50)/75,e=(now-FXT)/1000;FXK=Math.max(0,1-e/2.2);const k=FXK*FXK*(3-2*FXK);
- // スポットライト（左右の上から）
- const sw=Math.sin(tt*.6)*.12+tl*.35,burst=k*Math.sin(e*9)*.55;
- cone(-W*.08,-H*.04,.42+sw+burst,H*1.05,.07+k*.05,'rgba(255,214,250,.9)',.55+k*.4);
- cone(W*1.08,-H*.04,-.42+sw*.8-burst,H*1.05,.07+k*.05,'rgba(190,220,255,.9)',.5+k*.4);
- // レーザー：普段は細く弱く、切り替えの瞬間は本数が増えて素早く振れる
- const n=k>0.02?10:5,amp=.35+k*.75,spd=.7+k*7;
- [[W*.5,-6],[W*.1,-6],[W*.9,-6]].forEach(([x,y],j)=>{for(let i=0;i<n;i++){const ph=i/n*Math.PI*2+j*1.7;const a=Math.sin(tt*spd+ph)*amp+tl*.5+(j==1?.35:j==2?-.35:0);
-   const col=LC[(i+j*2+Math.floor(tt*(k>0.02?6:.4)))%LC.length];beam(x,y,a,H*1.2,1.1+k*1.6,col,(.10+k*.55)*(i%2?1:.7))}});
- // 切り替え直後のフラッシュ
- if(k>0){fc.globalAlpha=k*.25*Math.max(0,1-e*2.5);fc.fillStyle='#fff';fc.fillRect(0,0,W,H)}
+ const tt=now/1000,tl=(cur-50)/75,e=(now-FXT)/1000;FXK=Math.max(0,1-e/2.4);const k=FXK*FXK*(3-2*FXK);
+ // スポットライト（左右の上から）：普段はゆっくり、切り替えでは一度だけ大きく振れて中央へ寄る
+ const sw=Math.sin(tt*.5)*.1+tl*.35,burst=k*Math.sin(Math.min(1,e/1.6)*Math.PI)*.32;
+ cone(-W*.08,-H*.04,.42+sw-burst*.6,H*1.05,.07,'rgba(255,214,250,.9)',.5+k*.18);
+ cone(W*1.08,-H*.04,-.42+sw*.8+burst*.6,H*1.05,.07,'rgba(190,220,255,.9)',.46+k*.18);
+ // レーザー：切り替えのときだけ、細い光が扇のように一度ひらいて消える
+ if(k>0.01){const PAL=['rgba(255,190,240,1)','rgba(210,190,255,1)','rgba(180,220,255,1)'],open=Math.sin(Math.min(1,e/2)*Math.PI);
+  [[W*.5,-6,0],[W*.08,-6,.45],[W*.92,-6,-.45]].forEach(([x,y,b],j)=>{for(let i=0;i<3;i++){const a=b+(i-1)*.22*open+tl*.4;beam(x,y,a,H*1.15,.9,PAL[(i+j)%3],.34*k)}})}
  fc.globalAlpha=1;fc.globalCompositeOperation='source-over';requestAnimationFrame(fxLoop)})(performance.now());
 </script></body></html>
