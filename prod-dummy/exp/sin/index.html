@@ -584,8 +584,8 @@ function lights(stagger){
 function fogMask(){
  // 巻数の段から上下へ少しはみ出す（境目はノイズで波打つ）
  const t0=ch*.7,S=P.scale,EX=56,a=P.art;
- fog.style.bottom=-EX+"px";const EXX=Math.round((casee.clientWidth-stage.clientWidth)/2+20);fog.style.left=fog.style.right=-EXX+"px";document.documentElement.style.setProperty("--ws","url("+WS+")");
- const area="linear-gradient(180deg,rgba(0,0,0,"+a+") 0,rgba(0,0,0,"+a+") "+(t0-ch*.16)+"px,rgba(0,0,0,"+((1+a)/2)+") "+(t0-ch*.06)+"px,#000 "+(t0+2)+"px,#000 "+ch+"px,rgba(0,0,0,.72) "+(ch+EX*.3)+"px,rgba(0,0,0,.32) "+(ch+EX*.65)+"px,transparent 100%)";
+ const ET=Math.round(ch*.22);fog.style.top=-ET+"px";fog.style.bottom=-EX+"px";const EXX=Math.round((casee.clientWidth-stage.clientWidth)/2+20);fog.style.left=fog.style.right=-EXX+"px";document.documentElement.style.setProperty("--ws","url("+WS+")");
+ const area="linear-gradient(180deg,transparent 0,rgba(0,0,0,"+(a*.35)+") "+(ET*.45)+"px,rgba(0,0,0,"+a+") "+ET+"px,rgba(0,0,0,"+a+") "+(ET+t0-ch*.16)+"px,rgba(0,0,0,"+((1+a)/2)+") "+(ET+t0-ch*.06)+"px,#000 "+(ET+t0+2)+"px,#000 "+(ET+ch)+"px,rgba(0,0,0,.72) "+(ET+ch+EX*.3)+"px,rgba(0,0,0,.32) "+(ET+ch+EX*.65)+"px,transparent 100%)";// 上端も本の上で切れないよう、上へはみ出してから消す
  const side="linear-gradient(90deg,transparent 0,#000 "+EXX+"px,#000 calc(100% - "+EXX+"px),transparent 100%)";
  const st=fog.style,img="url("+M1+"),url("+M2+"),"+area+","+side,sz=S+"px "+S+"px,"+(S*1.7)+"px "+(S*1.7)+"px,100% 100%,100% 100%";
  st.webkitMaskImage=img;st.maskImage=img;st.webkitMaskSize=sz;st.maskSize=sz;st.webkitMaskRepeat="repeat,repeat,no-repeat,no-repeat";st.maskRepeat="repeat,repeat,no-repeat,no-repeat";
